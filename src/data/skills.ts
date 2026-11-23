@@ -16,12 +16,12 @@ export const skillGroups: SkillGroup[] = [
   {
     key: "backend",
     color: "agri",
-    items: ["Python", "FastAPI", "SQLAlchemy", "Alembic", "REST APIs", "JWT auth", "Server-Sent Events", "SMTP email"],
+    items: ["Python", "FastAPI", "GraphQL (Strawberry)", "SQLAlchemy", "Alembic", "REST APIs", "Redis", "Background jobs (ARQ)", "JWT auth", "Server-Sent Events", "SMTP email"],
   },
   {
     key: "data",
     color: "spark",
-    items: ["PostgreSQL", "XGBoost", "scikit-learn", "pandas", "Explainable AI"],
+    items: ["PostgreSQL", "MongoDB", "XGBoost", "scikit-learn", "pandas", "Explainable AI"],
   },
   {
     key: "devops",
@@ -31,6 +31,6 @@ export const skillGroups: SkillGroup[] = [
   {
     key: "quality",
     color: "primary",
-    items: ["pytest", "Vitest", "Testing Library", "ESLint", "Ruff", "i18n (EN / SI / TA)"],
+    items: ["pytest", "Vitest", "Playwright", "axe accessibility checks", "Testing Library", "ESLint", "Ruff", "mypy", "i18n (EN / SI / TA)"],
   },
 ];

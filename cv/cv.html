@@ -188,7 +188,7 @@
     <h2>TECHNICAL SKILLS</h2>
     <div class="skill"><h3>Languages</h3><p>Python • TypeScript • JavaScript • Java • SQL • Bash</p></div>
     <div class="skill"><h3>AI / ML</h3><p>XGBoost • Random Forest • scikit-learn • pandas • NumPy • Isolation Forest • Autoencoders • Explainable AI</p></div>
-    <div class="skill"><h3>Web &amp; Backend</h3><p>React • Next.js • Tailwind CSS • FastAPI • SQLAlchemy • Alembic • PostgreSQL • REST APIs • JWT</p></div>
+    <div class="skill"><h3>Web &amp; Backend</h3><p>React • Next.js • Tailwind CSS • FastAPI • GraphQL • SQLAlchemy • PostgreSQL • MongoDB • Redis • REST APIs</p></div>
     <div class="skill"><h3>DevOps &amp; Cloud</h3><p>Docker • nginx • GitHub Actions CI/CD • Azure VMs • Vercel • Ansible • Linux (Ubuntu Server)</p></div>
   </aside>
 
@@ -200,7 +200,7 @@
       <p class="lead">
         Final-year Computer Science and Technology undergraduate who designs, builds and deploys complete
         software products for real problems in Sri Lanka. I have built three <b>full-stack platforms</b> end
-        to end, covering the data model, REST API, React frontend, role-based dashboards, automated tests and
+        to end, covering the data model, REST and GraphQL APIs, React frontends, role-based dashboards, tests and
         CI/CD, each one usable in English, Sinhala and Tamil, and deployed SmartAgri to Azure. I pair web
         engineering with <b>machine learning</b>, from an explainable Random Forest + XGBoost crop recommender
         to my final-year research on AI-based anomaly detection in drug transactions.
@@ -334,15 +334,16 @@
           <h3>ConferenceHub: conference management platform</h3>
           <span class="when">Personal project · 2026</span>
         </div>
-        <p class="desc">Plan, publish and run conferences end to end</p>
+        <p class="desc">Plan, publish and run conferences end to end (v3 rewrite)</p>
         <p class="link">github.com/InduwaraIhalavithana/Conference-Manager</p>
         <ul>
-          <li>Event editor with live preview: cover image, agenda, speakers and an OpenStreetMap venue pin.</li>
-          <li>Attendees register without an account, confirm with a 6-digit email code and receive a QR ticket; a waitlist fills freed seats automatically.</li>
-          <li>Camera-based check-in desk with a live counter; organiser dashboard with a 14-day trend, plus an analytics page.</li>
-          <li>CI runs Ruff, migration up/down checks on PostgreSQL, pytest, ESLint, TypeScript, Vitest and a production build on every push.</li>
+          <li>Attendees register without an account, confirm with a 6-digit email code and get a QR ticket; a waitlist fills freed seats.</li>
+          <li>Check-in desk that keeps working offline, live Q&amp;A with upvotes, and anonymous session ratings after the event.</li>
+          <li>GraphQL API in strict layers (import-linter), atomic seat limits in MongoDB, Redis and an ARQ background worker.</li>
+          <li>CI runs Ruff, strict mypy, 168 pytest tests, ESLint, Vitest, Playwright with axe checks and Lighthouse on every pull request.</li>
         </ul>
-        <div class="stack"><b>Stack</b>React 18 · TypeScript · Vite · Leaflet · FastAPI · Alembic · PostgreSQL · Gmail SMTP · Docker · GitHub Actions</div>
+        <div class="stack"><b>Stack</b>Next.js 16 · TypeScript · GraphQL (Strawberry) · FastAPI · MongoDB · Redis · ARQ · Playwright · GitHub Actions</div>
+      </div>
       </div>
     </section>
 
