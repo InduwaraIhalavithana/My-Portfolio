@@ -60,18 +60,18 @@ export const en = {
         stats: ["User roles", "Languages", "Districts"],
       },
       "sharing-excess": {
-        tagline: "Surplus food, shared nearest-first",
+        tagline: "Food and essentials for people in need",
         context: "Personal project",
         summary:
-          "A food redistribution platform for Sri Lanka. Donors post surplus food with photos, a quantity and an expiry time; people in the same district see it first and can request all or part of it. The amount they ask for is held until the donor answers, and contact details are shared only after the donor accepts. Approved NGOs publish food drives and volunteer events.",
+          "A website that fights hunger and poverty in Sri Lanka, rebuilt as v3 on Django, HTMX and PostGIS. People give food and everyday essentials (clothes, school supplies, household and baby items) to those who need them most, nearby and free, with no money involved. People in the same district see things first; asking holds the amount for them until the donor answers, and contact details are shared only after a yes. Approved NGOs ask for food for the people they serve and run food drives.",
         highlights: [
-          "Nearest first: own district, then bordering districts, with the food that spoils soonest on top",
-          "Stock is held under a database row lock, so two people are never promised the same food",
-          "Donor, Recipient, NGO and Admin roles, with admin approval for every NGO",
-          "Live updates over Server-Sent Events, plus in-app and email alerts by district and food type",
-          "Map view, two-way ratings, guided tours and an installable PWA that fits 320 px screens",
+          "Nearest first with PostGIS: own district, then the districts next door, or by distance from where you are",
+          "Stock held under a database row lock and a check constraint, proven by race and property-based tests",
+          "Live stock and alerts over WebSockets, Web Push and email, with background jobs in Celery",
+          "Privacy built in: data download, account deletion, consents and scheduled clean-up, strict CSP, ZAP and CodeQL in CI",
+          "376 unit tests and 119 browser tests with axe accessibility checks in English, Sinhala and Tamil, light and dark",
         ],
-        stats: ["Backend tests", "Frontend tests", "Languages"],
+        stats: ["Unit tests", "Browser tests", "Languages"],
       },
       conferencehub: {
         tagline: "Run a conference end to end",

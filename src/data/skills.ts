@@ -11,17 +11,17 @@ export const skillGroups: SkillGroup[] = [
   {
     key: "frontend",
     color: "conf",
-    items: ["React", "TypeScript", "Next.js", "Vite", "Tailwind CSS", "React Router", "Leaflet", "PWA"],
+    items: ["React", "TypeScript", "Next.js", "Vite", "Tailwind CSS", "HTMX", "Alpine.js", "React Router", "Leaflet", "PWA"],
   },
   {
     key: "backend",
     color: "agri",
-    items: ["Python", "FastAPI", "GraphQL (Strawberry)", "SQLAlchemy", "Alembic", "REST APIs", "Redis", "Background jobs (ARQ)", "JWT auth", "Server-Sent Events", "SMTP email"],
+    items: ["Python", "Django", "FastAPI", "GraphQL (Strawberry)", "SQLAlchemy", "Alembic", "REST APIs", "Redis", "Celery", "Background jobs (ARQ)", "WebSockets (Channels)", "Server-Sent Events", "JWT auth", "SMTP email"],
   },
   {
     key: "data",
     color: "spark",
-    items: ["PostgreSQL", "MongoDB", "XGBoost", "scikit-learn", "pandas", "Explainable AI"],
+    items: ["PostgreSQL", "PostGIS", "MongoDB", "XGBoost", "scikit-learn", "pandas", "Explainable AI"],
   },
   {
     key: "devops",
@@ -31,6 +31,6 @@ export const skillGroups: SkillGroup[] = [
   {
     key: "quality",
     color: "primary",
-    items: ["pytest", "Vitest", "Playwright", "axe accessibility checks", "Testing Library", "ESLint", "Ruff", "mypy", "i18n (EN / SI / TA)"],
+    items: ["pytest", "Hypothesis", "Vitest", "Playwright", "axe accessibility checks", "Lighthouse CI", "Testing Library", "ESLint", "Ruff", "mypy", "SonarCloud", "i18n (EN / SI / TA)"],
   },
 ];

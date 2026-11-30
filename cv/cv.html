@@ -188,7 +188,7 @@
     <h2>TECHNICAL SKILLS</h2>
     <div class="skill"><h3>Languages</h3><p>Python • TypeScript • JavaScript • Java • SQL • Bash</p></div>
     <div class="skill"><h3>AI / ML</h3><p>XGBoost • Random Forest • scikit-learn • pandas • NumPy • Isolation Forest • Autoencoders • Explainable AI</p></div>
-    <div class="skill"><h3>Web &amp; Backend</h3><p>React • Next.js • Tailwind CSS • FastAPI • GraphQL • SQLAlchemy • PostgreSQL • MongoDB • Redis • REST APIs</p></div>
+    <div class="skill"><h3>Web &amp; Backend</h3><p>React • Next.js • Tailwind CSS • HTMX • Django • FastAPI • GraphQL • PostgreSQL + PostGIS • MongoDB • Redis • Celery</p></div>
     <div class="skill"><h3>DevOps &amp; Cloud</h3><p>Docker • nginx • GitHub Actions CI/CD • Azure VMs • Vercel • Ansible • Linux (Ubuntu Server)</p></div>
   </aside>
 
@@ -315,18 +315,18 @@
 
       <div class="entry">
         <div class="head">
-          <h3>Sharing Excess: food redistribution platform</h3>
+          <h3>Sharing Excess: fighting hunger and poverty</h3>
           <span class="when">Personal project · 2026</span>
         </div>
-        <p class="desc">Connects food donors with nearby recipients and NGOs</p>
+        <p class="desc">Free food and essentials for people in need, nearest first (v3 rebuild)</p>
         <p class="link">github.com/InduwaraIhalavithana/Sharing-Excess</p>
         <ul>
-          <li>Donors post surplus food, people nearby see it first and can request all or part of it; stock is held until the donor responds.</li>
-          <li>Designed Donor, Recipient, NGO and Admin roles, with NGO events, ratings, a map view and guided tours.</li>
-          <li>Delivers live notifications over <b>Server-Sent Events</b>; ships as an installable PWA, responsive down to 320 px.</li>
-          <li>Backed by <b>245 automated tests</b> (187 pytest, 58 Vitest), including a check that every UI string exists in all three languages.</li>
+          <li>Donors give food, clothes, school and household items; people nearby see them first and the amount they ask for is held.</li>
+          <li>Donor, Recipient, NGO and Admin roles; nearest-first search with <b>PostGIS</b>; stock held under a row lock and a check constraint.</li>
+          <li>Live updates over <b>WebSockets</b>, Web Push and email with <b>Celery</b> jobs; privacy rights, strict CSP, ZAP and CodeQL in CI.</li>
+          <li>Backed by <b>495 automated tests</b> (376 pytest, 119 Playwright with axe), in English, Sinhala and Tamil, light and dark.</li>
         </ul>
-        <div class="stack"><b>Stack</b>React 19 · TypeScript · TanStack Query · Zod · Leaflet · FastAPI · SQLAlchemy · PostgreSQL · Docker · GitHub Actions</div>
+        <div class="stack"><b>Stack</b>Django · HTMX · Alpine.js · Tailwind CSS · PostgreSQL · PostGIS · Redis · Celery · Channels · Docker · GitHub Actions</div>
       </div>
 
       <div class="entry">
