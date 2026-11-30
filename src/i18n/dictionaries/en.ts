@@ -77,13 +77,14 @@ export const en = {
         tagline: "Run a conference end to end",
         context: "Personal project",
         summary:
-          "A platform for running a conference from the first announcement to the last rating, rebuilt as v3 on GraphQL, MongoDB and Next.js. Organisers publish multi-day events with tracks, speakers and a venue map. Attendees register without an account, confirm with a 6-digit email code and get a QR ticket; the waitlist fills freed seats automatically. At the door any phone scans tickets, even offline, and during the event ticket holders ask the speakers questions live.",
+          "A platform for running a conference from the first announcement to the last rating, rebuilt as v3 on GraphQL, MongoDB and Next.js. Organisers publish multi-day events with tracks, speakers and a venue map. Attendees register without an account, confirm with a 6-digit email code and get a QR ticket; the waitlist fills freed seats automatically. At the door any phone scans tickets, even offline, and during the event ticket holders ask the speakers questions live. Running events appear as “Happening now”, and emails an hour before and at the start keep people on time.",
         highlights: [
           "Registration without an account: a 6-digit email code, a QR ticket, saved sessions and calendar links",
           "Offline check-in desk: scans wait on the device and sync later, with live numbers from every desk",
           "Live Q&A with upvotes and organiser moderation, plus anonymous session ratings after the event",
           "GraphQL API in strict layers checked in CI, atomic seat limits in MongoDB, Redis and a background worker",
-          "168 API tests, Playwright and accessibility tests, and Lighthouse 90+ on every pull request",
+          "Help on every page: 19 step-by-step guides, searchable answers, and a language switch that keeps your place",
+          "176 API tests, 81 browser tests with accessibility checks, and Lighthouse 90+ on every pull request",
         ],
         stats: ["Roles", "Backend tests", "Languages"],
       },
