@@ -6,6 +6,7 @@ import { foundationsExtras } from "./extras-foundations";
 import { fullstackExtras } from "./extras-fullstack";
 import { foundationsText } from "./foundations";
 import { fullstackText } from "./fullstack";
+import { lessonsExtras, lessonsText } from "./lessons";
 import { proExtras, proText } from "./pro";
 import { toolboxSi } from "./toolbox";
 
@@ -14,6 +15,7 @@ const merged = mergeTracks(
   [fullstackText, fullstackExtras],
   [aiText, aiExtras],
   [proText, proExtras],
+  [lessonsText, lessonsExtras],
 );
 
 export const guideSi: GuideText = {
@@ -26,7 +28,7 @@ export const guideSi: GuideText = {
     eyebrow: "නොමිලේ ඉදිරිපත් කිරීම් මාලාව",
     title: "Full-stack හෝ AI/ML ඉංජිනේරුවෙකු වීමට ඔබ දැනගත යුතු දේ",
     intro:
-      "මූලික කරුණුවල සිට අපහසු මාතෘකා දක්වා පියවරෙන් පියවර රැගෙන යන කෙටි ස්ලයිඩ මාලා 30ක්. සෑම අදහසක් සමඟම රූපයක්, සැබෑ උදාහරණයක් සහ එය භාවිත කළ යුතු අවස්ථා දැක්වේ. සෑම මාලාවක්ම සාරාංශයකින් සහ කෙටි ප්‍රශ්නාවලියකින් අවසන් වේ.",
+      "මූලික කරුණුවල සිට අපහසු මාතෘකා දක්වා පියවරෙන් පියවර රැගෙන යන කෙටි ස්ලයිඩ මාලා 31ක්. සෑම අදහසක් සමඟම රූපයක්, සැබෑ උදාහරණයක් සහ එය භාවිත කළ යුතු අවස්ථා දැක්වේ. සෑම මාලාවක්ම සාරාංශයකින් සහ කෙටි ප්‍රශ්නාවලියකින් අවසන් වේ.",
     stats: { topics: "ස්ලයිඩ", tracks: "මාර්ග", languages: "භාෂා" },
     tracks: { all: "සියල්ල", foundations: "මූලික අඩිතාලම", fullstack: "Full-stack", ai: "AI / ML / DL", pro: "ඉංජිනේරුවෙකු ලෙස වැඩ කිරීම" },
     trackIntro: {

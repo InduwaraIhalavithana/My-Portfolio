@@ -62,7 +62,7 @@ export function CoverSlide({
 }) {
   const s = deckStyle[deck.color];
   return (
-    <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[1fr_1.1fr]">
+    <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
       <div>
         <Rise>
           <p className={cn("font-mono text-sm font-bold tracking-wide uppercase", s.text)}>
@@ -213,7 +213,7 @@ export function TopicSlide({
         </div>
       </Rise>
 
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1fr_1.05fr]">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
         <div className="space-y-3">
           {hasPicture && (
             <Rise i={1}>

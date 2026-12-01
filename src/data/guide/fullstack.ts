@@ -19,6 +19,7 @@ export const fullstack: readonly GuideSection[] = [
       { id: "accessibility", priority: "must", emoji: "♿", visual: "table" },
       { id: "browser-storage", priority: "should", emoji: "🗄️", compare: ["Cookie", "localStorage", "sessionStorage"] },
       { id: "web-performance", priority: "should", emoji: "⚡", compare: ["LCP", "INP", "CLS"] },
+      { id: "design-tokens", priority: "should", emoji: "🎨", code: ":root { --color-brand: #0f766e; --space-4: 1rem; }\n.dark { --color-brand: #5eead4; }\n.button { background: var(--color-brand); padding: var(--space-4); }" },
     ],
   },
   {
@@ -28,7 +29,7 @@ export const fullstack: readonly GuideSection[] = [
     emoji: "⚛️",
     color: "conf",
     quiz: [3, 1, 2, 0],
-    tools: ["Next.js", "React Router", "TanStack Query", "Zustand", "React Hook Form + Zod", "Vue / Svelte / Angular"],
+    tools: ["Next.js", "React Router", "TanStack Query", "Zustand", "React Hook Form + Zod", "Vue / Svelte / Angular", "HTMX + Alpine.js"],
     topics: [
       { id: "components-props", priority: "must", emoji: "🍪", visual: "tree", code: "function Price({ amount }: { amount: number }) {\n  return <p>Rs. {amount}</p>;\n}\n\n<Price amount={250} />" },
       { id: "state-hooks", priority: "must", emoji: "🏏", visual: "cycle", code: "const [count, setCount] = useState(0);\n<button onClick={() => setCount(count + 1)}>{count}</button>" },
@@ -40,6 +41,8 @@ export const fullstack: readonly GuideSection[] = [
       { id: "rendering-modes", priority: "must", emoji: "🍲", compare: ["CSR", "SSR", "SSG", "ISR"] },
       { id: "nextjs", priority: "should", emoji: "🏎️", visual: "layers" },
       { id: "i18n", priority: "good", emoji: "🌐", visual: "table" },
+      { id: "server-driven-ui", priority: "should", emoji: "🍽️", compare: ["Client-rendered", "Server-driven"], code: "<input name=\"q\" hx-get=\"/listings\"\n       hx-target=\"#rows\"\n       hx-trigger=\"keyup changed delay:300ms\">\n<div id=\"rows\"></div>" },
+      { id: "pwa-offline", priority: "good", emoji: "📶", visual: "flow" },
     ],
   },
   {
@@ -49,7 +52,7 @@ export const fullstack: readonly GuideSection[] = [
     emoji: "🍳",
     color: "agri",
     quiz: [1, 3, 0, 2],
-    tools: ["FastAPI", "Django", "NestJS", "Express / Hono", "Spring Boot", "Go + Gin"],
+    tools: ["FastAPI", "Django", "NestJS", "Express / Hono", "Spring Boot", "Go + Gin", "Strawberry GraphQL", "Celery / ARQ"],
     topics: [
       { id: "api-cli-mcp", priority: "must", emoji: "🪟", compare: ["API", "CLI", "MCP"] },
       { id: "http-methods-status", priority: "must", emoji: "🚦", visual: "table", compare: ["GET", "POST", "PUT / PATCH", "DELETE"] },
@@ -63,6 +66,11 @@ export const fullstack: readonly GuideSection[] = [
       { id: "rate-limiting", priority: "should", emoji: "🎟️" },
       { id: "message-queues", priority: "should", emoji: "🎫", visual: "flow" },
       { id: "realtime", priority: "should", emoji: "📻", compare: ["Polling", "WebSockets", "SSE", "Webhooks"] },
+      { id: "idempotency", priority: "should", emoji: "🛗", visual: "flow" },
+      { id: "retries-backoff", priority: "should", emoji: "📞", visual: "table" },
+      { id: "scheduled-jobs", priority: "should", emoji: "⏰", visual: "flow" },
+      { id: "generated-types", priority: "good", emoji: "🔑", visual: "flow" },
+      { id: "graphql-dataloader", priority: "good", emoji: "🧺", visual: "flow" },
     ],
   },
   {
@@ -72,7 +80,7 @@ export const fullstack: readonly GuideSection[] = [
     emoji: "🔑",
     color: "spark",
     quiz: [2, 0, 3, 1],
-    tools: ["Auth.js", "Clerk", "Auth0", "Supabase Auth", "Keycloak", "Firebase Auth"],
+    tools: ["Auth.js", "Clerk", "Auth0", "Supabase Auth", "Keycloak", "Firebase Auth", "django-allauth"],
     topics: [
       { id: "password-storage", priority: "must", emoji: "👆", visual: "flow", code: "hashed = bcrypt.hashpw(password.encode(), bcrypt.gensalt())\nbcrypt.checkpw(attempt.encode(), hashed)  # True or False" },
       { id: "sessions-jwt", priority: "must", emoji: "🎫", compare: ["Session", "JWT"] },
@@ -81,6 +89,8 @@ export const fullstack: readonly GuideSection[] = [
       { id: "rbac-abac", priority: "should", emoji: "🛂", compare: ["RBAC", "ABAC"] },
       { id: "mfa", priority: "good", emoji: "📲" },
       { id: "oauth-sso", priority: "should", emoji: "🏨", visual: "flow", compare: ["OAuth 2.0", "OpenID Connect", "SSO"] },
+      { id: "cookie-sessions-csrf", priority: "must", emoji: "🍪", visual: "table" },
+      { id: "email-codes", priority: "good", emoji: "✉️", visual: "flow" },
     ],
   },
   {
@@ -90,7 +100,7 @@ export const fullstack: readonly GuideSection[] = [
     emoji: "📚",
     color: "primary",
     quiz: [1, 2, 3, 0],
-    tools: ["PostgreSQL", "MySQL", "SQLite", "MongoDB", "Redis", "Prisma / Drizzle / SQLAlchemy"],
+    tools: ["PostgreSQL", "MySQL", "SQLite", "MongoDB", "Redis", "Prisma / Drizzle / SQLAlchemy", "PostGIS", "Beanie"],
     topics: [
       { id: "sql-nosql", priority: "must", emoji: "🗃️", compare: ["SQL", "NoSQL"] },
       { id: "sql-joins", priority: "must", emoji: "🤝", visual: "table", code: "SELECT o.id, u.name, o.total\nFROM orders o\nJOIN users u ON u.id = o.user_id\nWHERE o.total > 1000;" },
@@ -104,6 +114,10 @@ export const fullstack: readonly GuideSection[] = [
       { id: "connection-pooling", priority: "good", emoji: "🚕" },
       { id: "replication-sharding", priority: "good", emoji: "📚", compare: ["Replication", "Sharding"] },
       { id: "cap", priority: "good", emoji: "☎️", compare: ["Consistency", "Availability", "Partition tolerance"] },
+      { id: "check-constraints", priority: "should", emoji: "🚧", code: "ALTER TABLE listing\n  ADD CONSTRAINT stock_not_negative CHECK (stock >= 0);" },
+      { id: "overselling", priority: "should", emoji: "🎟️", compare: ["Row lock", "Atomic update"], code: "-- atomic update\nUPDATE listing SET stock = stock - 1\nWHERE id = 42 AND stock >= 1;\n-- 1 row changed = yours, 0 rows = sold out" },
+      { id: "geospatial", priority: "good", emoji: "📍", code: "SELECT title FROM listing\nWHERE ST_DWithin(place, :me, 5000)\nORDER BY place <-> :me;" },
+      { id: "time-series", priority: "good", emoji: "⏱️", visual: "table" },
     ],
   },
   {
@@ -113,7 +127,7 @@ export const fullstack: readonly GuideSection[] = [
     emoji: "🏗️",
     color: "share",
     quiz: [0, 3, 2, 1],
-    tools: ["Docker Compose", "Turborepo / Nx", "RabbitMQ", "Kafka", "Kong", "OpenTelemetry"],
+    tools: ["Docker Compose", "Turborepo / Nx", "RabbitMQ", "Kafka", "Kong", "OpenTelemetry", "import-linter"],
     topics: [
       { id: "monolith-microservices", priority: "must", emoji: "🏬", compare: ["Monolith", "Microservices", "Modular monolith"] },
       { id: "layered", priority: "should", emoji: "🍰", visual: "layers", compare: ["MVC", "Layered", "Clean architecture"] },
@@ -121,6 +135,8 @@ export const fullstack: readonly GuideSection[] = [
       { id: "event-driven", priority: "good", emoji: "📢", visual: "flow", compare: ["Request-response", "Event-driven"] },
       { id: "api-gateway", priority: "good", emoji: "🚪", visual: "flow" },
       { id: "twelve-factor", priority: "good", emoji: "📋", visual: "table" },
+      { id: "enforced-boundaries", priority: "should", emoji: "🚧", visual: "layers" },
+      { id: "sync-async-servers", priority: "good", emoji: "🍳", compare: ["Sync workers", "Async server"] },
     ],
   },
   {

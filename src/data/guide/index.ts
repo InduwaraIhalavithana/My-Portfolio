@@ -23,10 +23,10 @@ export type RoleId = (typeof roleIds)[number];
 
 // Suggested learning order for each role, as section ids. Section names come from the dictionary.
 export const rolePaths: Record<RoleId, readonly string[]> = {
-  fullstack: ["programming", "dsa", "tools", "frontend", "react", "backend", "databases", "auth", "testing", "security", "devops", "architecture", "system-design", "sdlc", "teamwork"],
-  ai: ["programming", "tools", "backend", "data", "classic-ml", "evaluation", "llm", "mlops", "responsible-ai", "sdlc", "teamwork"],
-  ml: ["programming", "math", "data", "classic-ml", "evaluation", "deep-learning", "mlops", "responsible-ai", "sdlc", "teamwork"],
-  dl: ["programming", "math", "data", "evaluation", "deep-learning", "llm", "mlops", "sdlc", "teamwork"],
+  fullstack: ["programming", "dsa", "tools", "frontend", "react", "backend", "databases", "auth", "testing", "security", "devops", "architecture", "system-design", "sdlc", "teamwork", "lessons"],
+  ai: ["programming", "tools", "backend", "data", "classic-ml", "evaluation", "llm", "mlops", "responsible-ai", "sdlc", "teamwork", "lessons"],
+  ml: ["programming", "math", "data", "classic-ml", "evaluation", "deep-learning", "mlops", "responsible-ai", "sdlc", "teamwork", "lessons"],
+  dl: ["programming", "math", "data", "evaluation", "deep-learning", "llm", "mlops", "sdlc", "teamwork", "lessons"],
 };
 
 export const roleColor: Record<RoleId, TrackId> = { fullstack: "fullstack", ai: "ai", ml: "ai", dl: "ai" };
