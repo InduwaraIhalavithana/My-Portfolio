@@ -122,6 +122,14 @@ describe.each([
     expect(sentences.filter(([, v]) => !script.test(v as string))).toEqual([]);
   });
 
+  // Catches one stray letter of the other language typed inside a word, which looks almost right on screen.
+  it("never mixes in letters of the other script", () => {
+    const other = script.test("අ") ? /[஀-௿]/ : /[඀-෿]/;
+    // The i18n slide shows the same words in every language on purpose.
+    const mixed = leaves(g).filter(([p, v]) => typeof v === "string" && other.test(v) && !p.startsWith("topics.i18n."));
+    expect(mixed).toEqual([]);
+  });
+
   it("keeps the {placeholders} the UI fills in", () => {
     for (const key of ["slides", "slideOf"] as const) {
       const want = guideEn.ui[key].match(/\{\w+\}/g)?.sort();

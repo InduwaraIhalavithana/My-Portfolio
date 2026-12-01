@@ -6,6 +6,7 @@ import { foundationsExtras } from "./extras-foundations";
 import { fullstackExtras } from "./extras-fullstack";
 import { foundationsText } from "./foundations";
 import { fullstackText } from "./fullstack";
+import { lessonsExtras, lessonsText } from "./lessons";
 import { proExtras, proText } from "./pro";
 import { toolboxEn } from "./toolbox";
 
@@ -14,6 +15,7 @@ const merged = mergeTracks(
   [fullstackText, fullstackExtras],
   [aiText, aiExtras],
   [proText, proExtras],
+  [lessonsText, lessonsExtras],
 );
 
 export const guideEn: GuideText = {
@@ -26,7 +28,7 @@ export const guideEn: GuideText = {
     eyebrow: "Free presentation series",
     title: "What you need to know to become a full-stack or AI/ML engineer",
     intro:
-      "30 short slide decks that take you from the fundamentals to the hard parts. Every idea comes with a picture, a real scenario and when to use it, and every deck ends with a recap and a quick quiz.",
+      "31 short slide decks that take you from the fundamentals to the hard parts. Every idea comes with a picture, a real scenario and when to use it, and every deck ends with a recap and a quick quiz.",
     stats: { topics: "Slides", tracks: "Tracks", languages: "Languages" },
     tracks: { all: "All", foundations: "Foundations", fullstack: "Full-stack", ai: "AI / ML / DL", pro: "Working as an engineer" },
     trackIntro: {

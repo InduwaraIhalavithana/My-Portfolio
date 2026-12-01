@@ -6,6 +6,7 @@ import { foundationsExtras } from "./extras-foundations";
 import { fullstackExtras } from "./extras-fullstack";
 import { foundationsText } from "./foundations";
 import { fullstackText } from "./fullstack";
+import { lessonsExtras, lessonsText } from "./lessons";
 import { proExtras, proText } from "./pro";
 import { toolboxTa } from "./toolbox";
 
@@ -14,6 +15,7 @@ const merged = mergeTracks(
   [fullstackText, fullstackExtras],
   [aiText, aiExtras],
   [proText, proExtras],
+  [lessonsText, lessonsExtras],
 );
 
 export const guideTa: GuideText = {
@@ -26,7 +28,7 @@ export const guideTa: GuideText = {
     eyebrow: "இலவச விளக்கக்காட்சித் தொடர்",
     title: "Full-stack அல்லது AI/ML பொறியாளராக நீங்கள் அறிய வேண்டியவை",
     intro:
-      "அடிப்படைகள் முதல் கடினமான பகுதிகள் வரை உங்களை அழைத்துச் செல்லும் 30 குறுகிய ஸ்லைடு தொகுப்புகள். ஒவ்வொரு கருத்துக்கும் ஒரு படம், ஓர் உண்மையான சூழ்நிலை, அதை எப்போது பயன்படுத்த வேண்டும் என்ற விளக்கம் உண்டு. ஒவ்வொரு தொகுப்பும் ஒரு சுருக்கத்துடனும் சிறிய வினாடி வினாவுடனும் முடிவடைகிறது.",
+      "அடிப்படைகள் முதல் கடினமான பகுதிகள் வரை உங்களை அழைத்துச் செல்லும் 31 குறுகிய ஸ்லைடு தொகுப்புகள். ஒவ்வொரு கருத்துக்கும் ஒரு படம், ஓர் உண்மையான சூழ்நிலை, அதை எப்போது பயன்படுத்த வேண்டும் என்ற விளக்கம் உண்டு. ஒவ்வொரு தொகுப்பும் ஒரு சுருக்கத்துடனும் சிறிய வினாடி வினாவுடனும் முடிவடைகிறது.",
     stats: { topics: "ஸ்லைடுகள்", tracks: "பாதைகள்", languages: "மொழிகள்" },
     tracks: { all: "அனைத்தும்", foundations: "அடிப்படைகள்", fullstack: "Full-stack", ai: "AI / ML / DL", pro: "பொறியாளராகப் பணியாற்றுதல்" },
     trackIntro: {

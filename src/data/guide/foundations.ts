@@ -168,7 +168,7 @@ export const foundations: readonly GuideSection[] = [
     emoji: "🔬",
     color: "agri",
     quiz: [1, 0, 3, 2],
-    tools: ["pytest", "Vitest", "Jest", "Playwright", "Testing Library", "k6"],
+    tools: ["pytest", "Vitest", "Jest", "Playwright", "Testing Library", "k6", "Hypothesis", "axe-core", "Lighthouse CI"],
     topics: [
       { id: "writing-tests", priority: "must", emoji: "✅", visual: "flow", code: "def test_total_adds_prices():\n    assert total([{\"price\": 100}, {\"price\": 50}]) == 150" },
       { id: "test-levels", priority: "must", emoji: "🔺", visual: "layers", compare: ["Unit", "Integration", "End-to-end"] },
@@ -176,6 +176,8 @@ export const foundations: readonly GuideSection[] = [
       { id: "mocks", priority: "should", emoji: "🥊", compare: ["Stub", "Mock"] },
       { id: "tdd", priority: "should", emoji: "🚥", visual: "cycle" },
       { id: "coverage", priority: "good", emoji: "🧹" },
+      { id: "property-race-tests", priority: "good", emoji: "🎲", compare: ["Property-based", "Race test"], code: "@given(st.lists(st.integers(1, 5)))\ndef test_stock_never_negative(orders):\n    stock = 10\n    for qty in orders:\n        stock = reserve(stock, qty)\n        assert stock >= 0" },
+      { id: "quality-gates", priority: "should", emoji: "🚦", visual: "flow" },
     ],
   },
   {
@@ -185,7 +187,7 @@ export const foundations: readonly GuideSection[] = [
     emoji: "🛡️",
     color: "spark",
     quiz: [2, 3, 1, 0],
-    tools: ["Dependabot", "Snyk", "OWASP ZAP", "Burp Suite", "HashiCorp Vault", "Let's Encrypt"],
+    tools: ["Dependabot", "Snyk", "OWASP ZAP", "Burp Suite", "HashiCorp Vault", "Let's Encrypt", "CodeQL", "pip-audit"],
     topics: [
       { id: "authn-authz", priority: "must", emoji: "🪪", compare: ["Authentication", "Authorization"] },
       { id: "hashing-encryption", priority: "must", emoji: "🔐", compare: ["Hashing", "Encryption"] },
@@ -196,6 +198,8 @@ export const foundations: readonly GuideSection[] = [
       { id: "sql-injection", priority: "must", emoji: "💉", visual: "flow", code: '# Unsafe\ndb.execute(f"SELECT * FROM users WHERE email = \'{email}\'")\n# Safe: the value is sent separately\ndb.execute("SELECT * FROM users WHERE email = %s", (email,))' },
       { id: "xss", priority: "must", emoji: "📌", visual: "flow" },
       { id: "csrf", priority: "should", emoji: "🎣", visual: "flow" },
+      { id: "csp", priority: "should", emoji: "📋", code: "Content-Security-Policy: default-src 'self';\n  img-src 'self' data:;\n  script-src 'self'" },
+      { id: "static-dynamic-scanning", priority: "should", emoji: "🔍", compare: ["Static (SAST)", "Dynamic (DAST)"] },
     ],
   },
 ];
