@@ -15,8 +15,8 @@ import { Button } from "@/components/ui/button";
 type SiteHeaderProps = {
   lang: Locale;
   nav: Dictionary["nav"];
-  /** Which page the header sits on; section links point back to the home page from the guide. */
-  page?: "home" | "guide";
+  /** Which page the header sits on; section links point back to the home page from the others. */
+  page?: "home" | "guide" | "case-study";
   /** Path after the language segment, kept when switching language. Defaults to the page's own. */
   path?: string;
 };

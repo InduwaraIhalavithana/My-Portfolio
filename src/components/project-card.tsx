@@ -1,7 +1,9 @@
 import Image from "next/image";
-import { Check, Play } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Check, Play } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { Accent, Project } from "@/data/projects";
+import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import { GitHubIcon } from "@/components/brand-icons";
 import { Button } from "@/components/ui/button";
@@ -15,11 +17,12 @@ const accentClasses: Record<Accent, { text: string; soft: string; border: string
 
 type ProjectCardProps = {
   project: Project;
+  lang: Locale;
   labels: Dictionary["projects"];
   flip?: boolean;
 };
 
-export function ProjectCard({ project, labels, flip = false }: ProjectCardProps) {
+export function ProjectCard({ project, lang, labels, flip = false }: ProjectCardProps) {
   const a = accentClasses[project.accent];
   const text = labels.items[project.slug];
 
@@ -83,6 +86,11 @@ export function ProjectCard({ project, labels, flip = false }: ProjectCardProps)
         </ul>
 
         <div className="mt-auto flex flex-wrap gap-2 pt-6">
+          <Button asChild>
+            <Link href={`/${lang}/projects/${project.slug}`} aria-label={`${labels.fullStory}: ${project.name}`}>
+              {labels.fullStory} <ArrowRight />
+            </Link>
+          </Button>
           <Button variant="outline" asChild>
             <a href={project.repo} target="_blank" rel="noreferrer">
               <GitHubIcon /> {labels.sourceCode}

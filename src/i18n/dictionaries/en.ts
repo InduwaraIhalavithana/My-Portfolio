@@ -35,10 +35,11 @@ export const en = {
     stats: ["Full-stack platforms", "Languages in every app", "Tests in one project", "User roles designed"],
   },
   projects: {
+    fullStory: "Read the full story",
     eyebrow: "Featured work",
     title: "Platforms I've built end to end",
     intro:
-      "Each one has a database, an API, a React frontend, role-based dashboards, tests and CI, and works in English, Sinhala and Tamil.",
+      "Each one has a database, an API, a web frontend, role-based dashboards, tests and CI, and works in English, Sinhala and Tamil.",
     sourceCode: "Source code",
     liveDemo: "Live demo",
     techStack: "Tech stack",
@@ -91,6 +92,7 @@ export const en = {
     },
   },
   labs: {
+    fullStory: "Read the full story",
     eyebrow: "Hands-on labs",
     title: "Labs and demos",
     intro: "Smaller, focused builds where I practise infrastructure and system administration on real machines.",
