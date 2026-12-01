@@ -1,6 +1,8 @@
-import { Check, Play, Wrench } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Check, Play, Wrench } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { labs } from "@/data/labs";
+import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import { GitHubIcon } from "@/components/brand-icons";
 import { ProjectSlideshow } from "@/components/project-slideshow";
@@ -11,7 +13,7 @@ import { Button } from "@/components/ui/button";
 // Step colours: orange for the manual way, green for the automated way.
 const stepColors = ["bg-share", "bg-agri"];
 
-export function Labs({ dict }: { dict: Dictionary }) {
+export function Labs({ dict, lang }: { dict: Dictionary; lang: Locale }) {
   const t = dict.labs;
 
   return (
@@ -89,6 +91,11 @@ export function Labs({ dict }: { dict: Dictionary }) {
                     </ul>
 
                     <div className="mt-auto flex flex-wrap gap-2 pt-6">
+                      <Button asChild>
+                        <Link href={`/${lang}/labs/${lab.slug}`} aria-label={`${t.fullStory}: ${lab.name}`}>
+                          {t.fullStory} <ArrowRight />
+                        </Link>
+                      </Button>
                       <Button variant="outline" asChild>
                         <a href={lab.repo} target="_blank" rel="noreferrer">
                           <GitHubIcon /> {t.sourceCode}

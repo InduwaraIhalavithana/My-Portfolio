@@ -24,8 +24,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <SideRails nav={dict.nav} location={dict.common.location} />
       <main className="flex-1">
         <Hero dict={dict} />
-        <Projects dict={dict} />
-        <Labs dict={dict} />
+        <Projects dict={dict} lang={lang} />
+        <Labs dict={dict} lang={lang} />
         <Skills dict={dict} />
         <Research dict={dict} />
         <GuideTeaser dict={dict} lang={lang} />

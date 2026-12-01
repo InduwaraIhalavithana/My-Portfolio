@@ -1,0 +1,230 @@
+import type { CaseStudyText } from "./types";
+
+// English case studies. Every reason here is taken from the project's README or decision records.
+export const caseEn: CaseStudyText = {
+  back: "Back to the home page",
+  problem: "The problem",
+  solution: "The solution",
+  tools: "Technology, and why I used it",
+  toolsIntro: "What each tool does here and why it was picked, in plain words.",
+  challenges: "Hard parts and how they were solved",
+  hard: "What was hard",
+  fix: "What fixed it",
+  limits: "Good to know",
+  screens: { projects: "Screenshots", labs: "Slides" },
+  screensNote: {
+    projects: "Select a picture to see it full size.",
+    labs: "From the lab presentation. Select a slide to see it full size.",
+  },
+  openImage: "Open full size",
+  links: "Links and further reading",
+  next: "Next",
+  linkLabels: {
+    gallery: "All screenshots",
+    docs: "Full documentation",
+    decisions: "Why each tool: decision records",
+    rules: "Business rules and their tests",
+    quality: "Speed and accessibility results",
+    security: "Security notes",
+    api: "API reference",
+    playbook: "The Ansible playbook",
+    troubleshooting: "Troubleshooting table",
+  },
+  items: {
+    smartagri: {
+      problem: [
+        "Choosing the right crop depends on soil, rainfall, temperature, season and district all at once. Small farmers often have nobody to ask.",
+        "After planting, a farmer has to remember when to water, fertilise and watch for pests.",
+        "Finding a buyer and agreeing on a price is a separate struggle at the end.",
+      ],
+      solution: [
+        "The farmer enters soil and climate values. SmartAgri suggests the best three of 41 crops and says why.",
+        "Choosing a crop creates a task list for the whole season, with growth, fertiliser, pest and disease guides.",
+        "Live weather and a 7-day forecast for all 25 districts help plan the week.",
+        "The harvest is sold in a built-in marketplace: negotiate, confirm, pay (simulated), deliver and rate.",
+      ],
+      tools: [
+        "Builds the pages people click on. The same parts, such as cards and menus, are reused on every screen instead of being written again.",
+        "The server behind the pages, in Python. It checks every value sent in, and the crop model is Python too, so both sides speak one language.",
+        "Two models vote together. Random Forest is easy to explain, and XGBoost covers its weak spots, so the answer is stronger than either alone.",
+        "Stores farms, crops, tasks and orders. These belong to each other, and a relational database keeps those links correct.",
+        "A weather service that supplies live conditions and forecasts for every district, so farmers do not type the weather in by hand.",
+        "Docker packs each part with everything it needs, so it runs the same on any computer. nginx is the single front door.",
+        "Runs the tests on every change and builds the release only if they pass, so broken code is caught early.",
+        "A rented computer in the cloud that put the platform on the internet with a real HTTPS address.",
+      ],
+      challenges: [
+        {
+          problem: "A recommendation nobody understands is hard to trust.",
+          fix: "The app follows the paths inside the Random Forest and turns them into reasons such as “your rainfall is within the ideal range”.",
+        },
+        {
+          problem: "A shorter “quick predict” form got the top crop right only about 47% of the time.",
+          fix: "It was removed. The full form, with soil nutrients and climate, reaches about 90% on the project's test data.",
+        },
+        {
+          problem: "The crop model and the main website have very different needs.",
+          fix: "They run as two separate services, so the model does not need the database and either one can change alone.",
+        },
+      ],
+      limits: [
+        "A university group project, built by a team of four.",
+        "The training data is synthetic, based on published crop guides rather than field measurements. Treat it as decision support, not expert advice.",
+        "Payments are simulated. The online demo is paused to save cloud credit; the demo video shows it working.",
+      ],
+      shots: [
+        "Home page",
+        "Crop recommendation, with the reasons behind it",
+        "Crop guide: every stage from land preparation to harvest",
+        "Land owner dashboard with weather warnings",
+        "Cultivation tracker: progress and weekly tasks",
+        "Live weather and the 7-day forecast",
+      ],
+    },
+    "sharing-excess": {
+      problem: [
+        "Good food and useful things are thrown away while families nearby go without.",
+        "Giving through phone calls and chat groups is messy: the same item gets promised to two people.",
+        "Posting an address or phone number in public is not safe.",
+      ],
+      solution: [
+        "A donor posts a photo, how much there is and until when. It is live at once.",
+        "People in the same district see it first, then the districts next door.",
+        "Asking holds that amount straight away, so nobody else can be promised it.",
+        "Phone numbers and the pickup address appear only after the donor says yes.",
+      ],
+      tools: [
+        "The Python framework behind the site. It comes with accounts, forms and an admin panel, so far less had to be written by hand.",
+        "Let pages update small parts without heavy JavaScript. Pages load fast on cheap phones and still work if scripts fail.",
+        "The database keeps stock exact even when many people ask together. PostGIS adds real map distances, so “nearest first” is true.",
+        "Do slow jobs such as emails and photos in the background, so nobody waits for a page. Failed jobs are tried again.",
+        "Keeps a line open to the browser, so stock and requests change on screen without reloading.",
+        "Sends a notification even when the site is closed. It is an open standard, so no outside company account is needed.",
+        "Playwright opens real browsers and clicks through the site; axe checks that people with disabilities can use it.",
+        "Docker runs the whole site the same way anywhere. GitHub Actions tests every change before it is accepted.",
+      ],
+      challenges: [
+        {
+          problem: "Fifty people ask for the last ten portions at the same moment.",
+          fix: "The database locks that row while it counts. In a load test exactly 10 were given and 40 people were told it was gone.",
+        },
+        {
+          problem: "Sinhala and Tamil fonts made every page heavier, even in English.",
+          fix: "Each language now loads only its own font, which saves English pages about 180 KB.",
+        },
+        {
+          problem: "People's data must stay theirs.",
+          fix: "Anyone can download their data, withdraw consent or delete their account, and old records are cleaned up on a schedule.",
+        },
+      ],
+      limits: [
+        "A personal project. The screenshots show demo data, not real people.",
+        "It runs on your own computer with Docker and is not hosted online yet.",
+        "The site does not check food quality or supervise handovers.",
+      ],
+      shots: [
+        "Home page",
+        "Map of what is shared in each district",
+        "Find page: filters and live “Just shared”",
+        "A listing: how much is left and for how long",
+        "Donor dashboard: accept or decline requests",
+        "Home page in Sinhala, dark theme",
+      ],
+    },
+    conferencehub: {
+      problem: [
+        "Small organisers run events with forms, spreadsheets and paper lists that do not know about each other.",
+        "Events get overbooked, or seats stay empty when people cancel late.",
+        "Queues build up at the door, and venue internet often fails at the worst time.",
+      ],
+      solution: [
+        "Organisers publish one page with the agenda, speakers and a venue map.",
+        "Attendees register without an account: a 6-digit email code, then a QR ticket.",
+        "When a seat frees up, the waitlist fills it automatically.",
+        "Any phone scans tickets at the door, even offline. During the event people ask questions live, and afterwards they rate the sessions.",
+      ],
+      tools: [
+        "Builds each public page on the server, so it opens fast and search engines can read it. TypeScript catches mistakes before the code runs.",
+        "The page asks for exactly the data it needs in one request, instead of calling several addresses to show one conference.",
+        "Hosts the API in Python and handles what GraphQL does not suit, such as file uploads and calendar files.",
+        "A conference with its days, talks and speakers is stored as one document, the same way it is shown. Text in three languages fits naturally.",
+        "A very fast memory store for sign-in sessions, request limits and passing live updates between screens.",
+        "Sends emails and timed reminders in a separate process, using the same code style as the API. Failed emails are retried.",
+        "Keep the sign-in where scripts on the page cannot read it, so a bad script cannot carry the session away.",
+        "Playwright tests the site in a real browser. Lighthouse scores speed and accessibility, and a score below 90 blocks the change.",
+      ],
+      challenges: [
+        {
+          problem: "Two people take the last seat at the same time.",
+          fix: "A seat is taken in one single step that works only while seats are left, so overbooking cannot happen.",
+        },
+        {
+          problem: "The internet drops while tickets are being scanned.",
+          fix: "The desk keeps scans on the device and sends them when the connection returns.",
+        },
+        {
+          problem: "A slow mail server made people wait, and failed emails were lost.",
+          fix: "Emails moved to a background worker that tries three times.",
+        },
+      ],
+      limits: [
+        "A personal project. The people and conferences in the screenshots are demo data.",
+        "It runs on your own computer and is not hosted online.",
+        "MongoDB and GraphQL suited the project, and were also chosen to learn them after three projects on PostgreSQL.",
+      ],
+      shots: [
+        "Home page with a countdown to the next event",
+        "A conference page with registration",
+        "Conference editor in three languages",
+        "Check-in desk: scan with any camera",
+        "Live Q&A, sorted by votes",
+        "Analytics: sign-ups and arrivals",
+      ],
+    },
+    "network-automation": {
+      problem: [
+        "Setting up one server by hand is easy. A hundred servers mean a hundred logins and a hundred edits.",
+        "Every manual edit is a chance for a typo, and one typo can cut a server off the network.",
+      ],
+      solution: [
+        "First, the manual way: write a settings file on the server and apply it, to see what the work involves.",
+        "Then the automated way: a second machine sends the settings with one command, without anyone logging in to the server.",
+        "Finally, check the new address to prove that it worked.",
+      ],
+      tools: [
+        "Sends the same instructions to one machine or a thousand. Nothing has to be installed on the servers, and running it twice does no harm.",
+        "Ubuntu's built-in way to set network addresses: one short text file and one command to apply it.",
+        "A simple text format that people can read. Both Netplan and Ansible use it, so there is only one format to learn.",
+        "A secure, encrypted connection between the machines. With keys, no login password is typed each time.",
+        "A free operating system that is common on real servers, so the practice carries over to real work.",
+        "Runs two pretend computers on one laptop, so mistakes are safe and no extra hardware is needed.",
+      ],
+      challenges: [
+        {
+          problem: "Installing Ubuntu hung for hours because Windows Hyper-V was running underneath VirtualBox.",
+          fix: "Turned off Hyper-V and the related Windows features, then installed with the network unplugged.",
+        },
+        {
+          problem: "The cloned machine kept the old network card IDs, so its settings did not match.",
+          fix: "Gave it a new machine ID and a clean network file.",
+        },
+        {
+          problem: "Ansible timed out waiting for the admin password prompt of the newer sudo-rs.",
+          fix: "Switched the server back to the classic sudo.",
+        },
+      ],
+      limits: [
+        "Built for the university course CST 436-2 System Administration and Maintenance.",
+        "The playbook adds an address before anything is removed, so Ansible never cuts its own connection.",
+      ],
+      shots: [
+        "Why manual setup doesn't scale",
+        "Netplan: one computer, one settings file",
+        "Ansible: one command, many machines",
+        "Which tool, when?",
+        "The lab: two computers on one laptop",
+        "What to remember",
+      ],
+    },
+  },
+};

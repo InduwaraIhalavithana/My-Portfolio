@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/data/site";
+import { caseStudies } from "@/data/case-studies";
 import { guideSections } from "@/data/guide";
 import { locales } from "@/i18n/config";
 
@@ -7,6 +8,7 @@ import { locales } from "@/i18n/config";
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages = [
     { path: "", priority: 1 },
+    ...caseStudies.map((c) => ({ path: `/${c.kind}/${c.slug}`, priority: 0.8 })),
     { path: "/guide", priority: 0.9 },
     ...guideSections.map((s) => ({ path: `/guide/${s.id}`, priority: 0.7 })),
   ];
