@@ -198,7 +198,7 @@ export const foundationsExtras: TrackExtras = {
     },
     "stacks-queues": {
       example: "Text editor එකක undo යනු stack එකකි; මුද්‍රණාලයක රැඳී සිටින ඇණවුම් queue එකකි.",
-      use: ["Stack: undo, back බොත්තම, කැදැලි function කැඳවීම්", "Queue: පැමිණි පිළිවෙළටම කළ යුතු කාර්යයන්"],
+      use: ["Stack: undo, back බොත්තම, එකක් තුළ එකක් ඇති function කැඳවීම්", "Queue: පැමිණි පිළිවෙළටම කළ යුතු කාර්යයන්"],
     },
     "linked-lists": {
       example: "අනෙක් ගීත මාරු නොකර, ගීත දෙකක් අතරට අලුත් ගීතයක් ඇතුළු කළ හැකි සංගීත playlist එකක්.",
@@ -207,7 +207,7 @@ export const foundationsExtras: TrackExtras = {
     },
     recursion: {
       example: "Folder තුළ ඇති folder වල පවා ඇති සියලු ගොනු ගණන් කිරීම.",
-      use: ["කැදැලි දත්ත: folder, tree, menu", "තමන්ගේම කුඩා පිටපත්වලට බෙදිය හැකි ගැටලු"],
+      use: ["එකක් තුළ එකක් ඇති දත්ත: folder, tree, menu", "තමන්ගේම කුඩා පිටපත්වලට බෙදිය හැකි ගැටලු"],
       labels: ["factorial(3)", "3 × factorial(2)", "2 × factorial(1)", "1 → නවතින්න"],
     },
     "binary-search": {
@@ -261,7 +261,7 @@ export const foundationsExtras: TrackExtras = {
     "code-review": {
       example: "ඔබේ නව endpoint එකේ, මකා දැමීමට පෙර පරිශීලකයාගේ භූමිකාව පරීක්ෂා කිරීමට ඔබට අමතක වූ බව සගයෙක් දකියි.",
       use: ["ප්‍රධාන branch එකට යන සෑම වෙනසක්ම", "කේත පදනමක් ඉක්මනින් ඉගෙන ගැනීම"],
-      labels: ["Pull request එකක් විවෘත කරන්න", "සගයා සමාලෝචනය කරයි", "යෝජනා නිවැරදි කරන්න", "Merge කරන්න"],
+      labels: ["Pull request එකක් විවෘත කරන්න", "සගයා සමාලෝචනය කරයි", "අදහස්වලට අනුව නිවැරදි කරන්න", "Merge කරන්න"],
     },
     solid: {
       example: "Invoice class එක කරන්නේ මුළු එකතුව ගණනය කිරීම පමණි; එය මුද්‍රණය කිරීම සහ ඊමේල් කිරීම වෙනම class මගින් කරයි.",
@@ -360,7 +360,7 @@ export const foundationsExtras: TrackExtras = {
       labels: ["Auth පරීක්ෂාව", "Logging", "Rate limit", "ඔබේ route එක"],
     },
     mediator: {
-      use: ["නැතහොත් සියල්ලම එකිනෙකා සමඟ කතා කරන කොටස් රැසක් ඇති විට", "Chat කාමර සහ පියවරෙන් පියවර පෝරම"],
+      use: ["එසේ නොවුවහොත් එකිනෙකා සමඟ කෙලින්ම කතා කිරීමට සිදුවන කොටස් රැසක් ඇති විට", "Chat කාමර සහ පියවරෙන් පියවර පෝරම"],
       labels: ["ගුවන් යානය A", "පාලන කුළුණ", "ගුවන් යානය B"],
     },
     memento: {
@@ -447,7 +447,7 @@ export const foundationsExtras: TrackExtras = {
       use: ["Merge: බෙදාගත් branch සඳහා", "Rebase: ඔබේම local branch සඳහා පමණි"],
     },
     branching: {
-      example: "මාසිකව නිකුතු කරන බැංකු යෙදුමකට Git Flow භාවිත කළ හැකිය; දිනකට 20 වරක් deploy කරන startup එකක් trunk-based ක්‍රමය භාවිත කරයි.",
+      example: "මාසිකව නිකුත් කරන බැංකු යෙදුමකට Git Flow භාවිත කළ හැකිය; දිනකට 20 වරක් deploy කරන startup එකක් trunk-based ක්‍රමය භාවිත කරයි.",
       use: ["Git Flow: කාලසටහන්ගත නිකුතු", "Trunk-based: අඛණ්ඩ deployment"],
     },
 
@@ -500,7 +500,7 @@ export const foundationsExtras: TrackExtras = {
     },
     owasp: {
       use: ["නිකුත් කිරීමට පෙර පරීක්ෂා ලැයිස්තුවක්", "ආරක්ෂාව පිළිබඳ සම්මුඛ ප්‍රශ්න"],
-      table: { head: ["අවදානම", "උදාහරණය"], rows: [["කැඩුණු ප්‍රවේශ පාලනය", "අනෙක් පරිශීලකයින්ගේ ඇණවුම් දැකීම"], ["Injection", "පෝරමයකට SQL ටයිප් කිරීම"], ["දුර්වල authentication", "මුරපද අනුමාන කිරීම්වලට සීමාවක් නැත"], ["වැරදි සැකසුම්", "Production හි debug mode ක්‍රියාත්මකව තිබීම"]] },
+      table: { head: ["අවදානම", "උදාහරණය"], rows: [["බිඳවැටුණු ප්‍රවේශ පාලනය", "අනෙක් පරිශීලකයින්ගේ ඇණවුම් දැකීම"], ["Injection", "පෝරමයකට SQL ටයිප් කිරීම"], ["දුර්වල authentication", "මුරපද අනුමාන කිරීම්වලට සීමාවක් නැත"], ["වැරදි සැකසුම්", "Production හි debug mode ක්‍රියාත්මකව තිබීම"]] },
     },
     "sql-injection": {
       example: "Login පෝරමයකට ' OR 1=1 -- ටයිප් කිරීමෙන්, ප්‍රහාරකයෙක් පළමු පරිශීලකයා ලෙස login වේ.",
