@@ -70,7 +70,7 @@ export const en = {
           "Stock held under a database row lock and a check constraint, proven by race and property-based tests",
           "Live stock and alerts over WebSockets, Web Push and email, with background jobs in Celery",
           "Privacy built in: data download, account deletion, consents and scheduled clean-up, strict CSP, ZAP and CodeQL in CI",
-          "376 unit tests and 119 browser tests with axe accessibility checks in English, Sinhala and Tamil, light and dark",
+          "385 unit tests and 170 browser tests with axe accessibility checks in English, Sinhala and Tamil, light and dark",
         ],
         stats: ["Unit tests", "Browser tests", "Languages"],
       },
