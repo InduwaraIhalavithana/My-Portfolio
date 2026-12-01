@@ -138,7 +138,7 @@ export const fullstackExtras: TrackExtras = {
       table: { head: ["තිරය", "පළල", "පේළියකට card"], rows: [["දුරකථනය", "< 768px", "1"], ["ටැබ්ලට්", "768px+", "2"], ["ලැප්ටොප්", "1024px+", "3"]] },
     },
     "dom-events": {
-      example: "“Add to cart” click කළ විට, පිටුව නැවත load නොකර, කරත්තයේ ඇති අයිතම ගණන යාවත්කාලීන වේ.",
+      example: "“Add to cart” click කළ විට, පිටුව නැවත load නොකර, shopping cart එකේ ඇති අයිතම ගණන යාවත්කාලීන වේ.",
       use: ["පිටුවක් අන්තර්ක්‍රියාකාරී කිරීම", "React ඔබ වෙනුවෙන් කරන්නේ කුමක්දැයි තේරුම් ගැනීම"],
       labels: ["පරිශීලකයා click කරයි", "Event එක ක්‍රියාත්මක වේ", "JavaScript ධාවනය වේ", "පිටුව යාවත්කාලීන වේ"],
     },
@@ -151,7 +151,7 @@ export const fullstackExtras: TrackExtras = {
       use: ["Auth සඳහා cookie", "කුඩා පරිශීලක මනාපයන් සඳහා localStorage"],
     },
     "web-performance": {
-      example: "4 MB ප්‍රධාන රූපයක් 200 KB දක්වා සම්පීඩනය කිරීමෙන් LCP තත්පර 5 සිට 2 දක්වා අඩු කළ හැකිය.",
+      example: "4 MB ප්‍රධාන රූපයක් 200 KB දක්වා සම්පීඩනය කිරීමෙන් LCP තත්පර 5 සිට තත්පර 2 ට අඩු අගයක් දක්වා අඩු කළ හැකිය.",
       use: ["නිකුත් කිරීමට පෙර සහ විශාල වෙනස්කම්වලින් පසු", "Lighthouse හෝ PageSpeed Insights මගින් පරීක්ෂා කරන්න"],
     },
 
@@ -180,7 +180,7 @@ export const fullstackExtras: TrackExtras = {
       use: ["Controlled: සජීවී තහවුරු කිරීම සහ ආකෘතිකරණය", "Uncontrolled: සරල පෝරම"],
     },
     "state-management": {
-      example: "Login වූ පරිශීලකයා Context තුළ, සාප්පු කරත්තය Zustand තුළ, නිෂ්පාදන ලැයිස්තුව React Query තුළ.",
+      example: "Login වූ පරිශීලකයා Context තුළ, shopping cart එක Zustand තුළ, නිෂ්පාදන ලැයිස්තුව React Query තුළ.",
       use: ["එකිනෙකට දුරින් ඇති component රැසකට එකම දත්ත අවශ්‍ය වන විට", "සරලව ආරම්භ කරන්න; අපහසු වූ විට පමණක් library එකක් එක් කරන්න"],
     },
     "spa-mpa": {
@@ -332,7 +332,7 @@ export const fullstackExtras: TrackExtras = {
     },
     cap: {
       example: "බැංකුවක් consistency තෝරා ගනී (සැකයක් ඇත්නම් නවතින්න); සමාජ මාධ්‍ය feed එකක් availability තෝරා ගනී (ටිකක් පරණ පළ කිරීම් පෙන්වුවද කමක් නැත).",
-      use: ["බෙදා හරින ලද දත්ත සමුදා", "පද්ධති නිර්මාණ සම්මුඛ පරීක්ෂණ"],
+      use: ["Server රැසක් පුරා බෙදා තැබූ දත්ත සමුදා", "පද්ධති නිර්මාණ සම්මුඛ පරීක්ෂණ"],
     },
 
     // Architecture
@@ -439,7 +439,7 @@ export const fullstackExtras: TrackExtras = {
     },
     "design-marketplace": {
       use: ["Transactions සහ භූමිකා පුහුණු වීම", "සාප්පු, වෙන් කිරීම් සහ බෙදා හැරීමේ යෙදුම්"],
-      labels: ["පිරික්සන්න + සොයන්න", "කරත්තය", "Checkout (තොගය lock කරන්න)", "ගෙවන්න", "ඇණවුම"],
+      labels: ["පිරික්සන්න + සොයන්න", "Shopping cart", "Checkout (තොගය lock කරන්න)", "ගෙවන්න", "ඇණවුම"],
     },
   },
 };

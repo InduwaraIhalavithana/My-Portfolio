@@ -62,7 +62,7 @@ export function CoverSlide({
 }) {
   const s = deckStyle[deck.color];
   return (
-    <div className="grid items-center gap-8 lg:grid-cols-[1fr_1.1fr]">
+    <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[1fr_1.1fr]">
       <div>
         <Rise>
           <p className={cn("font-mono text-sm font-bold tracking-wide uppercase", s.text)}>
@@ -70,7 +70,7 @@ export function CoverSlide({
           </p>
         </Rise>
         <Rise i={1}>
-          <h1 className="mt-2 text-4xl leading-tight font-bold sm:text-5xl">{text.title}</h1>
+          <h1 className="mt-2 text-3xl leading-tight font-bold wrap-break-word min-[480px]:text-4xl sm:text-5xl">{text.title}</h1>
         </Rise>
         <Rise i={2}>
           <p className="mt-3 text-lg text-muted-foreground">{text.intro}</p>
@@ -92,7 +92,7 @@ export function CoverSlide({
           <p className="mb-3 text-sm font-bold">
             {ui.youWillLearn} · {fill(ui.slides, { count: deck.topics.length })}
           </p>
-          <ol className="grid gap-1.5 sm:grid-cols-2">
+          <ol className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
             {deck.topics.map((t, i) => (
               <li key={t.id}>
                 <button
@@ -131,7 +131,7 @@ function topicVisual({ topic, text, color }: { topic: GuideTopic; text: TopicTex
 function CompareCards({ names, notes, color }: { names: readonly string[]; notes: readonly string[]; color: GuideSection["color"] }) {
   const tones = ["bg-conf/10 border-conf/40", "bg-share/10 border-share/40", "bg-spark/10 border-spark/40", "bg-agri/10 border-agri/40", "bg-primary/10 border-primary/40"];
   return (
-    <div className={cn("grid gap-2", names.length === 2 ? "sm:grid-cols-2" : names.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2")}>
+    <div className={cn("grid grid-cols-1 gap-2", names.length === 2 ? "sm:grid-cols-2" : names.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2")}>
       {names.map((n, i) => (
         <Rise key={n} i={i + 2}>
           <div className={cn("h-full rounded-xl border-2 p-3", tones[i % tones.length])}>
@@ -197,9 +197,9 @@ export function TopicSlide({
 
   return (
     <div className="space-y-5">
-      <Rise className="flex items-start gap-4">
+      <Rise className="flex flex-col items-start gap-3 sm:flex-row sm:gap-4">
         <Bubble emoji={topic.emoji} color={color} size="md" />
-        <div className="min-w-0">
+        <div className="w-full min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <span className={cn("font-mono text-xs font-bold", s.text)}>
               {index + 1}/{total}
@@ -208,12 +208,12 @@ export function TopicSlide({
               {ui.priority[topic.priority]}
             </span>
           </div>
-          <h2 className="mt-1 text-2xl leading-tight font-bold sm:text-3xl">{text.title}</h2>
-          <p className="mt-2 text-base leading-relaxed sm:text-lg">{text.line}</p>
+          <h2 className="mt-1 text-2xl leading-tight font-bold wrap-break-word sm:text-3xl">{text.title}</h2>
+          <p className="mt-2 text-base leading-relaxed wrap-break-word sm:text-lg">{text.line}</p>
         </div>
       </Rise>
 
-      <div className="grid gap-5 lg:grid-cols-[1fr_1.05fr]">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1fr_1.05fr]">
         <div className="space-y-3">
           {hasPicture && (
             <Rise i={1}>
@@ -290,7 +290,7 @@ export function ToolboxSlide({ deck, text, ui }: { deck: GuideSection; text: Sec
           <p className="mt-1 text-muted-foreground">{ui.toolboxIntro}</p>
         </div>
       </Rise>
-      <div className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+      <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {deck.tools.map((name, i) => (
           <Rise key={name} i={i + 1}>
             <div className="group h-full rounded-2xl border bg-card p-4 transition-all hover:-translate-y-0.5 hover:shadow-md">
@@ -384,7 +384,7 @@ export function QuizSlide({
           {ui.quizSkip} →
         </button>
       </Rise>
-      <div className="mt-5 grid gap-4 lg:grid-cols-2">
+      <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-2">
         {questions.map((q, qi) => {
           const p = picked[qi];
           const right = deck.quiz[qi];

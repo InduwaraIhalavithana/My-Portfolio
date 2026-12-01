@@ -281,7 +281,7 @@ export const foundationsText: TrackText = {
     facade: {
       title: "Facade",
       line: "සංකීර්ණ කොටස් රැසක් ඉදිරියේ ඇති එක් සරල පිවිසුමකි.",
-      analogy: "හෝටලයක පිළිගැනීමේ මේසය: ඔබ අසන්නේ එක් තැනකින් පමණි; ඔවුන් නිවාස පාලන, කුස්සිය සහ බිල්පත් අංශ සමඟ කටයුතු කරයි.",
+      analogy: "හෝටලයක පිළිගැනීමේ මේසය: ඔබ අසන්නේ එක් තැනකින් පමණි; ඔවුන් කාමර සේවා, කුස්සිය සහ බිල්පත් අංශ සමඟ කටයුතු කරයි.",
       example: "place_order() එක තොග, ගෙවීම් සහ ඊමේල් සේවා පිටුපසින් කැඳවයි.",
     },
     flyweight: {
@@ -557,7 +557,7 @@ export const foundationsText: TrackText = {
       title: "OWASP Top 10",
       line: "වෙබ් යෙදුම්වල බහුලවම දක්නට ලැබෙන ආරක්ෂක අවදානම් දහයේ ප්‍රසිද්ධ ලැයිස්තුවයි.",
       analogy: "සොරුන් නිවෙස්වලට ඇතුළු වන බහුලම ක්‍රම දහයේ ලැයිස්තුවක්.",
-      example: "කැඩුණු ප්‍රවේශ පාලනය, injection, දුර්වල authentication, වැරදි සැකසුම්.",
+      example: "බිඳවැටුණු ප්‍රවේශ පාලනය, injection, දුර්වල authentication, වැරදි සැකසුම්.",
     },
     "sql-injection": {
       title: "SQL injection",
