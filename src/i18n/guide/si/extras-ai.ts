@@ -39,12 +39,15 @@ export const aiExtras: TrackExtras = {
         "Classification ලේබලයක් පුරෝකථනය කරයි; regression අංකයක් පුරෝකථනය කරයි.",
         "Trees → Random Forest (bagging) → XGBoost (boosting) ලෙස ක්‍රමයෙන් ශක්තිමත් වේ.",
         "k-means කණ්ඩායම් කරයි, PCA සංක්ෂිප්ත කරයි, Isolation Forest අසාමාන්‍ය දේ හඳුනා ගනී.",
+        "TF-IDF පෙළ අංක බවට පත් කරයි. නිර්දේශ පද්ධති භාණ්ඩවල ලක්ෂණ හෝ සමාන පරිශීලකයින්ගේ රුචිකත්වයන් භාවිත කරයි.",
       ],
       quiz: [
         { q: "හෙට ලැබෙන වර්ෂාපතනය mm වලින් පුරෝකථනය කිරීම කුමක්ද?", options: ["Clustering", "Classification", "Reinforcement learning", "Regression"], why: "Output එක අංකයකි." },
         { q: "Random Forest මගින් trees රැසක් ඒකාබද්ධ කරන්නේ කෙසේද?", options: ["Boosting මගින්", "Bagging සහ ඡන්දය මගින්", "Backpropagation මගින්", "PCA මගින්"], why: "අහඹු සාම්පල මත පුහුණු කළ trees එකට ඡන්දය දෙයි." },
         { q: "ලේබල් නොමැතිව පාරිභෝගිකයින් කණ්ඩායම් කිරීම කුමක්ද?", options: ["Supervised learning", "Regression", "Unsupervised learning", "Transfer learning"], why: "ඉගෙන ගැනීමට පිළිතුරු නැත; ඇත්තේ රටා පමණි." },
         { q: "ගොවිතැන් දත්ත වගුවක් සඳහා බොහෝ විට ශක්තිමත් පළමු තේරීම කුමක්ද?", options: ["XGBoost හෝ Random Forest", "Transformer එකක්", "CNN එකක්", "RNN එකක්"], why: "වගු දත්ත මත tree ensembles පරාජය කිරීම ඉතා අපහසුය." },
+        { q: "TF-IDF අඩු බරක් දෙන්නේ කුමන වචනවලටද?", options: ["දුර්ලභ වචන", "දිගු වචන", "සෑම ලේඛනයකම පොදු වචන", "වාක්‍යයක අවසානයේ ඇති වචන"], why: "\"සහ\" වැනි වචන සෑම තැනකම ඇති බැවින්, ඒවා එක් ලේඛනයක් ගැන කියන්නේ ස්වල්පයකි." },
+        { q: "\"ඔබ වැනි රුචිකත්වයක් ඇති අය මෙයටද කැමති වුණා\" යනු…", options: ["Content-based filtering", "Collaborative filtering", "k-means clustering", "Linear regression"], why: "Collaborative filtering සමාන පරිශීලකයින් කැමති වූ දේවලින් ඉගෙන ගනී." },
       ],
     },
     evaluation: {
@@ -69,12 +72,15 @@ export const aiExtras: TrackExtras = {
         "Loss මගින් දෝෂය මනියි; backprop සහ gradient descent මගින් එය අඩු කරයි.",
         "රූප සඳහා CNN, පෙළ (සහ තවත් බොහෝ දේ) සඳහා Transformer.",
         "Transfer learning: කලින් පුහුණු කළ model එකකින් ආරම්භ කරන්න.",
+        "Classification රූපය නම් කරයි, detection කොටු අඳියි, segmentation pixels ලේබල් කරයි. Diffusion ආකෘති noise ඉවත් කරමින් රූප සාදයි.",
       ],
       quiz: [
         { q: "දෝෂයට එක් එක් weight එක කොපමණ දායක වූවාද යන්න ගණනය කරන පියවර කුමක්ද?", options: ["Dropout", "Backpropagation", "Tokenisation", "Normalisation"], why: "Backprop මගින් දෝෂය ස්ථර හරහා ආපසු යවයි." },
         { q: "සියලු පුහුණු දත්ත හරහා එක් සම්පූර්ණ වටයක් හඳුන්වන්නේ කුමක් ලෙසද?", options: ["Batch එකක්", "පියවරක්", "ස්ථරයක්", "Epoch එකක්"], why: "එක් epoch එකක් = සෑම උදාහරණයක්ම එක් වරක් දැකීම." },
         { q: "GPT, Claude සහ BERT යන සියල්ල කුමක්ද?", options: ["Transformers", "CNN", "Decision trees", "RNN"], why: "ඒවා attention මත ගොඩනගා ඇත." },
         { q: "ඔබ සතුව ඇත්තේ කොළ ඡායාරූප 500ක් පමණි. හොඳම ආරම්භය කුමක්ද?", options: ["මුල සිටම අතිවිශාල model එකක් පුහුණු කිරීම", "Linear regression භාවිත කිරීම", "කලින් පුහුණු කළ රූප model එකක් fine-tune කිරීම", "තවත් දත්ත කිසිසේත් එකතු නොකිරීම"], why: "Transfer learning මගින් විශාල model එකක් දැනටමත් දන්නා දේ නැවත භාවිත කරයි." },
+        { q: "ඡායාරූපයක සෑම මෝටර් රථයක් වටාම කොටුවක් ඇඳීම…", options: ["Classification", "Segmentation", "Object detection", "Regression"], why: "Detection මඟින් සොයා ගන්නා සෑම වස්තුවකටම කොටුවක් සහ ලේබලයක් ලබා දෙයි." },
+        { q: "අද පෙළෙන් රූප සාදන මෙවලම් බොහොමයක් වන්නේ…", options: ["Diffusion ආකෘති", "Decision trees", "k-NN ආකෘති", "රේඛීය ආකෘති"], why: "ඒවා අහඹු noise වලින් ආරම්භ කර, රූපයක් මතු වන තුරු පියවරෙන් පියවර එය ඉවත් කරයි." },
       ],
     },
     llm: {
@@ -84,12 +90,15 @@ export const aiExtras: TrackExtras = {
         "Prompting → RAG → fine-tuning: මෙම පිළිවෙළටම උත්සාහ කරන්න.",
         "Agents නැවත නැවත ක්‍රියා කරයි: සිතන්න, මෙවලමක් භාවිත කරන්න, පරීක්ෂා කරන්න, නැවත කරන්න.",
         "Evals, guardrails සහ වියදම් පාලනය මගින් demo එකක් සැබෑ නිෂ්පාදනයක් බවට පත් කරයි.",
+        "හොඳ ප්‍රමාණයේ chunks සහ හොඳම ඒවා කිහිපය පමණක් තබා ගන්නා reranker එකක් සමඟ RAG වඩා හොඳින් ක්‍රියා කරයි.",
       ],
       quiz: [
         { q: "Chatbot එකක් ඔබේ විශ්වවිද්‍යාල අත්පොතේ තොරතුරුවලින් පිළිතුරු දිය යුතුය. භාවිත කළ යුත්තේ කුමක්ද?", options: ["RAG", "ඉහළ temperature එකක්", "අඩු tokens", "CNN එකක්"], why: "නිවැරදි පිටු සොයා, ඒවායේ තොරතුරුවලින් පිළිතුරු දීමට model එකට ඉඩ දෙන්න." },
         { q: "නිශ්චිත කරුණු සහ කේත සඳහා temperature අගය කෙබඳු විය යුතුද?", options: ["හැකි තරම් ඉහළ", "අහඹු", "හරියටම 2.0", "අඩු"], why: "අඩු temperature = පුරෝකථනය කළ හැකි පිළිතුරු." },
         { q: "LoRA යනු කුමක්ද?", options: ["Vector සෙවීමේ ක්‍රමයක්", "Prompts ගබඩා කිරීමේ ක්‍රමයක්", "කුඩා අමතර weights භාවිතයෙන් අඩු වියදමින් fine-tune කිරීමේ ක්‍රමයක්", "Tokens ගණන් කිරීමේ ක්‍රමයක්"], why: "එය සෑම weight එකක්ම නොව, කුඩා අමතර matrices පමණක් පුහුණු කරයි." },
         { q: "දත්ත කාන්දු කරන ලෙස model එකට නියෝග කරන, ලේඛනයක සඟවා ඇති පෙළ කුමක්ද?", options: ["Hallucination", "Prompt injection", "Quantisation", "Overfitting"], why: "Guardrails සහ මෙවලම් අවසර සැලකිල්ලෙන් සීමා කිරීම මගින් මෙයින් ආරක්ෂා වේ." },
+        { q: "RAG හි reranker එකක්…", options: ["ලේඛන chunks වලට බෙදයි", "සොයා ගත් chunks, හොඳම ඒවා මුලට එන පරිදි නැවත පෙළගස්වයි", "භාෂා ආකෘතිය පුහුණු කරයි", "Embeddings ගබඩා කරයි"], why: "වේගවත් සෙවීම ගැළපිය හැකි chunks රැසක් සොයයි; reranker එක ඒවා කියවා වඩාත් ප්‍රයෝජනවත් ඒවා තබා ගනී." },
+        { q: "ඔබ chunk ප්‍රමාණය වෙනස් කරයි. පිළිතුරු දියුණු වූ බව දැන ගන්නේ කෙසේද?", options: ["අනුමාන කිරීමෙන්", "ආකෘතියෙන් එයට හොඳ යැයි හැඟේදැයි ඇසීමෙන්", "ඔබේ evals නැවත ධාවනය කිරීමෙන්", "විශාල GPU එකක් භාවිතයෙන්"], why: "Evals නියත ප්‍රශ්න මත පිළිතුරු මනින බැවින්, පෙර සහ පසු සැසඳිය හැක." },
       ],
     },
     mlops: {

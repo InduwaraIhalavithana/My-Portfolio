@@ -6,6 +6,9 @@ import { foundationsExtras } from "./extras-foundations";
 import { fullstackExtras } from "./extras-fullstack";
 import { foundationsText } from "./foundations";
 import { fullstackText } from "./fullstack";
+import { industryText } from "./industry";
+import { qualityText } from "./quality";
+import { basicsText } from "./basics";
 import { lessonsExtras, lessonsText } from "./lessons";
 import { proExtras, proText } from "./pro";
 import { toolboxSi } from "./toolbox";
@@ -16,6 +19,9 @@ const merged = mergeTracks(
   [aiText, aiExtras],
   [proText, proExtras],
   [lessonsText, lessonsExtras],
+  [industryText, { sections: {}, topics: {} }],
+  [qualityText, { sections: {}, topics: {} }],
+  [basicsText, { sections: {}, topics: {} }],
 );
 
 export const guideSi: GuideText = {
@@ -58,7 +64,7 @@ export const guideSi: GuideText = {
     youWillLearn: "මෙම මාලාවෙන් ඉගෙන ගන්නා දේ",
     recapTitle: "සාරාංශය: මේවා මතක තබා ගන්න",
     quizTitle: "දැනුම පරීක්ෂාව",
-    quizIntro: "කෙටි ප්‍රශ්න හතරක්. මෙය අනිවාර්ය නොවේ, නමුත් ඉගෙන ගත් දේ මතකයේ රඳවා ගැනීමට උපකාරී වේ.",
+    quizIntro: "කෙටි ප්‍රශ්න කිහිපයක්. මෙය අනිවාර්ය නොවේ, නමුත් ඉගෙන ගත් දේ මතකයේ රඳවා ගැනීමට උපකාරී වේ.",
     quizSkip: "ප්‍රශ්නාවලිය මඟ හරින්න",
     check: "පිළිතුර බලන්න",
     correct: "නිවැරදියි!",

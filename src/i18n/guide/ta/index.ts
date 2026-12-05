@@ -6,6 +6,9 @@ import { foundationsExtras } from "./extras-foundations";
 import { fullstackExtras } from "./extras-fullstack";
 import { foundationsText } from "./foundations";
 import { fullstackText } from "./fullstack";
+import { industryText } from "./industry";
+import { qualityText } from "./quality";
+import { basicsText } from "./basics";
 import { lessonsExtras, lessonsText } from "./lessons";
 import { proExtras, proText } from "./pro";
 import { toolboxTa } from "./toolbox";
@@ -16,6 +19,9 @@ const merged = mergeTracks(
   [aiText, aiExtras],
   [proText, proExtras],
   [lessonsText, lessonsExtras],
+  [industryText, { sections: {}, topics: {} }],
+  [qualityText, { sections: {}, topics: {} }],
+  [basicsText, { sections: {}, topics: {} }],
 );
 
 export const guideTa: GuideText = {
@@ -58,7 +64,7 @@ export const guideTa: GuideText = {
     youWillLearn: "இந்தத் தொகுப்பில் கற்பவை",
     recapTitle: "சுருக்கம்: இவற்றை நினைவில் வையுங்கள்",
     quizTitle: "அறிவுச் சோதனை",
-    quizIntro: "நான்கு சிறிய கேள்விகள். கட்டாயமில்லை, ஆனால் கருத்துகள் நினைவில் நிற்க உதவும்.",
+    quizIntro: "சில சிறிய கேள்விகள். கட்டாயமில்லை, ஆனால் கருத்துகள் நினைவில் நிற்க உதவும்.",
     quizSkip: "வினாடி வினாவைத் தவிர்",
     check: "விடையைச் சரிபார்",
     correct: "சரி!",

@@ -6,6 +6,9 @@ import { foundationsExtras } from "./extras-foundations";
 import { fullstackExtras } from "./extras-fullstack";
 import { foundationsText } from "./foundations";
 import { fullstackText } from "./fullstack";
+import { industryText } from "./industry";
+import { qualityText } from "./quality";
+import { basicsText } from "./basics";
 import { lessonsExtras, lessonsText } from "./lessons";
 import { proExtras, proText } from "./pro";
 import { toolboxEn } from "./toolbox";
@@ -16,6 +19,9 @@ const merged = mergeTracks(
   [aiText, aiExtras],
   [proText, proExtras],
   [lessonsText, lessonsExtras],
+  [industryText, { sections: {}, topics: {} }],
+  [qualityText, { sections: {}, topics: {} }],
+  [basicsText, { sections: {}, topics: {} }],
 );
 
 export const guideEn: GuideText = {
@@ -58,7 +64,7 @@ export const guideEn: GuideText = {
     youWillLearn: "In this deck",
     recapTitle: "Recap: remember these",
     quizTitle: "Knowledge check",
-    quizIntro: "Four quick questions. Optional, but it helps the ideas stick.",
+    quizIntro: "A few quick questions. Optional, but it helps the ideas stick.",
     quizSkip: "Skip quiz",
     check: "Check answer",
     correct: "Correct!",
