@@ -39,12 +39,15 @@ export const aiExtras: TrackExtras = {
         "Classification predicts a label; regression predicts a number.",
         "Trees → Random Forest (bagging) → XGBoost (boosting).",
         "k-means groups, PCA compresses, Isolation Forest spots the odd one out.",
+        "TF-IDF turns text into numbers. Recommenders use item features or the tastes of similar users.",
       ],
       quiz: [
         { q: "Predicting tomorrow's rainfall in mm is…", options: ["Clustering", "Classification", "Reinforcement learning", "Regression"], why: "The output is a number." },
         { q: "Random Forest combines many trees using…", options: ["Boosting", "Bagging and voting", "Backpropagation", "PCA"], why: "Trees trained on random samples vote together." },
         { q: "Grouping customers with no labels is…", options: ["Supervised learning", "Regression", "Unsupervised learning", "Transfer learning"], why: "There are no answers to learn from, only patterns." },
         { q: "For a table of farm data, a strong first choice is often…", options: ["XGBoost or Random Forest", "A Transformer", "A CNN", "An RNN"], why: "Tree ensembles are hard to beat on tabular data." },
+        { q: "TF-IDF gives less weight to words that are…", options: ["Rare", "Long", "Common in every document", "At the end of a sentence"], why: "Words like \"the\" appear everywhere, so they say little about one document." },
+        { q: "\"People with taste like yours also liked this\" is…", options: ["Content-based filtering", "Collaborative filtering", "k-means clustering", "Linear regression"], why: "Collaborative filtering learns from what similar users liked." },
       ],
     },
     evaluation: {
@@ -69,12 +72,15 @@ export const aiExtras: TrackExtras = {
         "Loss measures error; backprop and gradient descent reduce it.",
         "CNNs for images, Transformers for text (and more).",
         "Transfer learning: start from a pretrained model.",
+        "Classification names the image, detection draws boxes, segmentation labels pixels. Diffusion models create images by removing noise.",
       ],
       quiz: [
         { q: "Which step works out how much each weight caused the error?", options: ["Dropout", "Backpropagation", "Tokenisation", "Normalisation"], why: "Backprop sends the error backwards through the layers." },
         { q: "One full pass through all training data is…", options: ["A batch", "A step", "A layer", "An epoch"], why: "An epoch = every example seen once." },
         { q: "GPT, Claude and BERT are all…", options: ["Transformers", "CNNs", "Decision trees", "RNNs"], why: "They're built on attention." },
         { q: "You have only 500 leaf photos. Best start?", options: ["Train a huge model from zero", "Use linear regression", "Fine-tune a pretrained image model", "Collect no more data"], why: "Transfer learning reuses what a big model already knows." },
+        { q: "Drawing a box around every car in a photo is…", options: ["Classification", "Segmentation", "Object detection", "Regression"], why: "Detection gives a box and a label for each object it finds." },
+        { q: "Most of today's text-to-image tools are…", options: ["Diffusion models", "Decision trees", "k-NN models", "Linear models"], why: "They start from random noise and remove it step by step until a picture appears." },
       ],
     },
     llm: {
@@ -84,12 +90,15 @@ export const aiExtras: TrackExtras = {
         "Try prompting → RAG → fine-tuning, in that order.",
         "Agents loop: think, use a tool, check, repeat.",
         "Evals, guardrails and cost control turn demos into products.",
+        "RAG works better with well-sized chunks and a reranker that keeps only the best few.",
       ],
       quiz: [
         { q: "A chatbot must answer from your university handbook. Use…", options: ["RAG", "A bigger temperature", "Fewer tokens", "A CNN"], why: "Retrieve the right pages, then let the model answer from them." },
         { q: "For exact facts and code, temperature should be…", options: ["As high as possible", "Random", "Exactly 2.0", "Low"], why: "Low temperature = predictable answers." },
         { q: "LoRA is a way to…", options: ["Search vectors", "Store prompts", "Fine-tune cheaply with small add-on weights", "Count tokens"], why: "It trains small extra matrices instead of every weight." },
         { q: "Hidden text in a document telling the model to leak data is…", options: ["Hallucination", "Prompt injection", "Quantisation", "Overfitting"], why: "Guardrails and careful tool permissions defend against it." },
+        { q: "In RAG, a reranker…", options: ["Splits documents into chunks", "Reorders the found chunks so the best come first", "Trains the language model", "Stores the embeddings"], why: "Fast search finds many likely chunks; the reranker reads them and keeps the most useful." },
+        { q: "You change the chunk size. How do you know the answers improved?", options: ["Guess", "Ask the model if it feels better", "Run your evals again", "Use a bigger GPU"], why: "Evals measure answers on fixed questions, so you can compare before and after." },
       ],
     },
     mlops: {
