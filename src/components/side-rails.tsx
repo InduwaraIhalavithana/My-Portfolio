@@ -83,8 +83,9 @@ export function SideRails({ nav, location }: SideRailsProps) {
             <a key={id} href={`#${id}`} aria-label={label} className="group flex items-center gap-3">
               <span
                 className={cn(
-                  "font-mono text-xs opacity-0 transition-opacity group-hover:opacity-100",
-                  isActive && "text-primary opacity-100",
+                  "rounded-md bg-background/90 px-1.5 font-mono text-xs opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100",
+                  // The active label stays on screen only where the page margin has room for it.
+                  isActive && "text-primary min-[100rem]:opacity-100",
                 )}
               >
                 {label}

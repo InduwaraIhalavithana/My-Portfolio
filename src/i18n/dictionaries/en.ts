@@ -29,7 +29,7 @@ export const en = {
     greeting: "Hi, I'm",
     role: "Full-stack & AI/ML engineer",
     tagline:
-      "I find problems that affect people's lives and build the software that solves them: full-stack platforms and AI for farming, food sharing and safer medicine, in English, Sinhala and Tamil.",
+      "I find problems that affect people's lives and build software to solve them: full-stack platforms for farming and food sharing, in English, Sinhala and Tamil, and AI research for safer medicine.",
     seeProjects: "See my projects",
     portraitAlt: "Portrait of Induwara Ihalavithana",
     stats: ["Full-stack platforms", "Languages in every app", "Tests in one project", "User roles designed"],
@@ -220,7 +220,7 @@ export const en = {
       "I became a software engineer to help people. I see what is happening in the world and in my own country, people struggling with problems that should not exist, and I keep asking the same question: ",
     p1Strong: "what would actually fix this?",
     p1End: " Then I build it and put it live.",
-    p2: "That is how my work started: farmers guessing what to plant, good food thrown away while families go without, counterfeit medicine reaching state hospitals. Each answer goes the whole way, from data model and AI to interface, tests and deployment, in Sinhala and Tamil as well as English so it reaches everyone. I also share what I have learned: a free study guide of 31 slide decks for students who want to become full-stack or AI/ML engineers.",
+    p2: "That is how my work started: farmers guessing what to plant, good food thrown away while families go without, counterfeit medicine reaching state hospitals. My platforms go the whole way, from data model and AI to interface, tests and deployment, in Sinhala and Tamil as well as English so they reach everyone. The medicine work is ongoing research. I also share what I have learned: a free study guide of 31 slide decks for students who want to become full-stack or AI/ML engineers.",
     motto: "Whatever I can help with, I want to.",
     educationLabel: "Education",
     degree: "BSc (Hons) in Computer Science and Technology",
