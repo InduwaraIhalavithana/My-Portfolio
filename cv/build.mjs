@@ -20,21 +20,29 @@ const browser = browsers.find((b) => existsSync(b));
 if (!browser) throw new Error("No Edge or Chrome found to render the CV.");
 
 mkdirSync(dirname(output), { recursive: true });
-rmSync(output, { force: true });
 // A throw-away profile keeps the browser from handing off to an already-open window,
 // so the call only returns once the PDF is written.
 const profile = mkdtempSync(join(tmpdir(), "cv-browser-"));
-execFileSync(browser, [
-  "--headless",
-  `--user-data-dir=${profile}`,
-  "--disable-gpu",
-  "--no-pdf-header-footer",
-  `--print-to-pdf=${output}`,
-  pathToFileURL(source).href,
-]);
+const plain = join(root, "cv", "Induwara-Ihalavithana-CV-plain.pdf");
+
+async function render(url, target) {
+  rmSync(target, { force: true });
+  execFileSync(browser, [
+    "--headless",
+    `--user-data-dir=${profile}`,
+    "--disable-gpu",
+    "--no-pdf-header-footer",
+    `--print-to-pdf=${target}`,
+    url,
+  ]);
 // On Windows the launcher can return before the PDF lands; wait for it.
-const deadline = Date.now() + 30_000;
-while (!existsSync(output) && Date.now() < deadline) await new Promise((r) => setTimeout(r, 250));
-if (!existsSync(output)) throw new Error("The browser did not write the PDF.");
+  const deadline = Date.now() + 30_000;
+  while (!existsSync(target) && Date.now() < deadline) await new Promise((r) => setTimeout(r, 250));
+  if (!existsSync(target)) throw new Error("The browser did not write the PDF.");
+  console.log(`CV written to ${target}`);
+}
+
+// The designed CV goes on the site; the plain one is for job portals and is not published.
+await render(pathToFileURL(source).href, output);
+await render(`${pathToFileURL(source).href}?plain`, plain);
 rmSync(profile, { recursive: true, force: true });
-console.log(`CV written to ${output}`);

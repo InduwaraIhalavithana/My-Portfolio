@@ -8,6 +8,8 @@
   Type: Space Grotesk for the name and headings, Geist for body text (the site's fonts), from cv/fonts.
   The sheet is full: anything new means something shorter. Overflow is clipped silently, so
   check the end of both columns after a change.
+  `npm run cv` also builds cv/...-plain.pdf (one column, no photo, same content re-ordered by the
+  script at the end) for job portals; it must stay on one page too.
 -->
 <html lang="en">
 <head>
@@ -40,8 +42,8 @@
   body {
     margin: 0;
     font-family: var(--text);
-    font-size: 9pt;
-    line-height: 1.44;
+    font-size: 9.2pt;
+    line-height: 1.42;
     color: var(--body);
   }
   a { color: inherit; text-decoration: none; }
@@ -93,12 +95,12 @@
   }
   .skill { margin-bottom: 1.3mm; }
   .skill h3 { margin: 0 0 0.3mm; font-size: 9.2pt; font-weight: 600; color: #fff; }
-  .skill p { font-size: 8.4pt; line-height: 1.34; }
+  .skill p { font-size: 8.6pt; line-height: 1.34; }
 
   /* ---------- Main column ---------- */
   main { padding: 0 9mm 6mm 8mm; }
   .topbar { height: 4mm; margin: 0 -9mm 4mm -8mm; background: var(--teal); }
-  main section { margin-bottom: 4mm; }
+  main section { margin-bottom: 3.4mm; }
   main h2 {
     margin: 0 0 2.2mm;
     padding-bottom: 0.8mm;
@@ -112,17 +114,17 @@
   .lead { font-size: 9.2pt; line-height: 1.45; }
 
   .entry + .entry { margin-top: 3mm; }
-  .ps { margin-top: 0.5mm; color: var(--muted); font-size: 8.6pt; }
+  .ps { margin-top: 0.5mm; font-size: 8.9pt; }
   .plain { font-size: 8.5pt; line-height: 1.5; }
   aside .plain b { color: #fff; }
   .head { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
   main h3 { margin: 0; font-size: 10.4pt; line-height: 1.32; font-weight: 600; color: #1f6aa5; }
   .when { flex-shrink: 0; font-size: 8.4pt; font-weight: 600; color: var(--muted); }
-  .course { margin-top: 0.7mm; font-size: 9pt; line-height: 1.45; }
+  .course { margin-top: 0.7mm; font-size: 9.2pt; line-height: 1.45; }
   .course b { color: var(--navy); }
   .course a { color: var(--blue); }
-  h3 a { margin-left: 1.6mm; font-family: var(--text); font-size: 7.8pt; font-weight: 400; color: var(--muted); }
-  .authors { margin-top: 1.4mm; font-size: 8.6pt; color: var(--muted); }
+  h3 a { margin-left: 1.6mm; font-family: var(--text); font-size: 8.4pt; font-weight: 400; color: var(--blue); text-decoration: underline; }
+  .authors { margin-top: 1mm; font-size: 8.8pt; color: var(--body); }
   main ul { margin: 1mm 0 0; padding-left: 13px; }
   main li { margin-bottom: 0.6mm; }
   main li::marker { color: var(--blue); }
@@ -131,11 +133,38 @@
     padding: 0.8mm 2.4mm;
     border-radius: 1.4mm;
     background: #f4f6f9;
-    font-size: 7.9pt;
+    font-size: 8.4pt;
     line-height: 1.4;
-    color: var(--muted);
+    color: var(--body);
   }
   .stack b { margin-right: 1.2mm; font-size: 7.2pt; letter-spacing: 0.8px; text-transform: uppercase; color: var(--navy); }
+
+  /* ---------- Plain variant: one column, no photo, for screening software ---------- */
+  .plain-cv .sheet { display: block; height: auto; overflow: visible; padding: 6mm 13mm 7mm; }
+  .plain-cv main { padding: 0; }
+  .plain-cv .topbar, .plain-cv .photo { display: none; }
+  .plain-cv header { margin-bottom: 3mm; }
+  .plain-cv header .name { color: var(--navy); font-size: 18pt; }
+  .plain-cv header .name br { display: none; }
+  .plain-cv header .tagline, .plain-cv header .tagline b { display: inline; margin: 0; color: var(--ink); font-family: var(--text); font-size: 9.4pt; }
+  .plain-cv header .tagline b::after { content: " · "; }
+  .plain-cv header .contact { margin-top: 1.2mm; }
+  .plain-cv header .contact div { display: inline-block; margin: 0 4mm 0.4mm 0; font-size: 8.8pt; }
+  .plain-cv header .contact b { display: inline; margin-right: 1.5mm; color: var(--navy); font-size: 8pt; }
+  .plain-cv main section { margin-bottom: 1.5mm; }
+  .plain-cv main h2 { margin-bottom: 1.4mm; }
+  .plain-cv .entry + .entry { margin-top: 1.8mm; }
+  .plain-cv main section:last-child { margin-bottom: 0; }
+  .plain-cv main .plain br { display: none; }
+  .plain-cv main .plain { display: inline; margin-right: 5mm; font-size: 9pt; }
+  .plain-cv main p.plain b { color: var(--ink); }
+  .plain-cv main p.plain b:not(:first-child) { margin-left: 3mm; }
+  .plain-cv .skill { margin: 0; }
+  .plain-cv .skill h3, .plain-cv .skill p { display: inline; font-family: var(--text); font-size: 9pt; color: var(--body); }
+  .plain-cv .skill h3 { color: var(--ink); }
+  .plain-cv .skill h3::after { content: ": "; }
+  .plain-cv main h3 a { text-decoration: none; }
+  .plain-cv .stack { display: none; } /* the skills list above already names them */
 </style>
 </head>
 <body>
@@ -143,8 +172,8 @@
 <div class="sheet">
   <aside>
     <img class="photo" src="../public/images/induwara.webp" alt="">
-    <h1 class="name">Pawara<br>Induwara<br>Ihalavithana</h1>
-    <p class="tagline"><b>Software Engineer</b><b class="second">Full-Stack &amp; AI/ML</b>Final-year Computer Science undergraduate</p>
+    <h1 class="name">Pawara <br>Induwara <br>Ihalavithana</h1>
+    <p class="tagline"><b>Computer Science Undergraduate</b><b class="second">Full-Stack &amp; AI/ML</b>Final year · Graduating 2027</p>
 
     <h2>CONTACT</h2>
     <div class="contact">
@@ -200,7 +229,7 @@
         <div class="head"><h3>SmartAgri <a href="https://github.com/Ravindu08/SmartAgri">GitHub</a></h3><span class="when">University project · Team of 4 · 2026</span></div>
         <p class="ps">AI crop advice, farm tracking and a marketplace, so farmers need not guess crops or hunt for buyers.</p>
         <ul>
-          <li>Did most of the build: ML service, Trader and Admin modules, marketplace, CI/CD and <b>Azure</b> deployment.</li>
+          <li>Built the ML service, Trader and Admin modules and marketplace, and set up CI/CD and <b>Azure</b> deployment.</li>
           <li>Trained a <b>Random Forest + XGBoost</b> ensemble with explained results: <b>90.7% top-1</b>, <b>98.8% top-3</b> accuracy on 41 crops.</li>
           <li><b>827 passing tests</b> (pytest, Vitest, Playwright), plus ZAP and Docker smoke tests in CI.</li>
         </ul>
@@ -244,10 +273,32 @@
     <section>
       <h2>Other Work</h2>
       <p class="course"><b>Network Automation Lab</b> (CST 436-2): an idempotent <b>Ansible</b> playbook that sets IPs and DNS over SSH on Ubuntu Server. <a href="https://github.com/InduwaraIhalavithana/Network-Automation-Lab">GitHub</a></p>
-      <p class="course"><b>Free Study Guide</b>: 31 slide decks and 358 topics in three languages, on my <b>Next.js</b> portfolio. <a href="https://induwara-ihalavithana.vercel.app/en/guide">Open</a></p>
     </section>
   </main>
 </div>
 
+<script>
+  // Same content as the designed CV, re-ordered into one column for screening software.
+  if (location.search === "?plain") {
+    document.body.classList.add("plain-cv");
+    const side = document.querySelector("aside");
+    const main = document.querySelector("main");
+    const header = document.createElement("header");
+    header.append(side.querySelector(".name"), side.querySelector(".tagline"), side.querySelector(".contact"));
+    main.prepend(header);
+    const skills = document.createElement("section");
+    const title = [...side.querySelectorAll("h2")].find((h) => h.textContent === "TECHNICAL SKILLS");
+    skills.append(title, ...side.querySelectorAll(".skill"));
+    header.nextElementSibling.nextElementSibling.after(skills);
+    const rest = document.createElement("section");
+    const h = document.createElement("h2");
+    h.textContent = "Languages and Activities";
+    rest.append(h, ...side.querySelectorAll("p.plain"));
+    main.append(rest);
+    // Printed copies must show where each project lives.
+    for (const a of main.querySelectorAll("h3 a, .course a")) a.textContent = a.href.replace("https://", "");
+    side.remove();
+  }
+</script>
 </body>
 </html>
