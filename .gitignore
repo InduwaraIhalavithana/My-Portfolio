@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# CV copies with referee contact details: never commit
+/cv/private/
+/cv/_private.html

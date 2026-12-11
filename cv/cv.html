@@ -1,15 +1,17 @@
 <!doctype html>
 <!--
   Source of the CV PDF. Rebuild with:  npm run cv
-  Output: public/cv/Induwara-Ihalavithana-CV.pdf (linked from the site).
-  Layout: ONE fixed A4 sheet, a navy sidebar + white main column (Chrome leaves print margins
-  unpainted, so a flowing layout cannot keep the sidebar full-height).
+  Output: public/cv/Induwara-Ihalavithana-CV.pdf (linked from the site) is the PLAIN one-column version,
+  re-ordered by the script at the end; cv/...-designed.pdf is the two-column design.
+  Layout: TWO fixed A4 sheets, each a navy sidebar + white main column, split by hand (Chrome
+  leaves print margins unpainted, so a flowing layout cannot keep the sidebar full-height).
+  Sheet 1: profile, education, SmartAgri, Sharing Excess. Sheet 2: ConferenceHub, research, other work,
+  references.
   Fonts are fixed-weight files: variable fonts become Type 3 in the PDF, which CV scanners read badly.
   Type: Space Grotesk for the name and headings, Geist for body text (the site's fonts), from cv/fonts.
-  The sheet is full: anything new means something shorter. Overflow is clipped silently, so
-  check the end of both columns after a change.
-  `npm run cv` also builds cv/...-plain.pdf (one column, no photo, same content re-ordered by the
-  script at the end) for job portals; it must stay on one page too.
+  Overflow is clipped silently: check the end of both columns on both sheets after a change.
+  Referee phone and email are NOT in this file: they live in cv/private/referees.json (gitignored),
+  and the build adds them only to the copies it writes to cv/private/.
 -->
 <html lang="en">
 <head>
@@ -56,7 +58,9 @@
     grid-template-columns: var(--sidebar) 1fr;
     height: 297mm;
     overflow: hidden;
+    break-after: page;
   }
+  .sheet:last-of-type { break-after: auto; }
 
   /* ---------- Sidebar ---------- */
   aside { padding: 8mm 5.5mm 6mm 6.5mm; background: var(--navy); color: #d5dfed; }
@@ -100,7 +104,7 @@
   /* ---------- Main column ---------- */
   main { padding: 0 9mm 6mm 8mm; }
   .topbar { height: 4mm; margin: 0 -9mm 4mm -8mm; background: var(--teal); }
-  main section { margin-bottom: 3.4mm; }
+  main section { margin-bottom: 4mm; }
   main h2 {
     margin: 0 0 2.2mm;
     padding-bottom: 0.8mm;
@@ -113,7 +117,7 @@
   }
   .lead { font-size: 9.2pt; line-height: 1.45; }
 
-  .entry + .entry { margin-top: 3mm; }
+  .entry + .entry { margin-top: 3.4mm; }
   .ps { margin-top: 0.5mm; font-size: 8.9pt; }
   .plain { font-size: 8.5pt; line-height: 1.5; }
   aside .plain b { color: #fff; }
@@ -126,7 +130,7 @@
   h3 a { margin-left: 1.6mm; font-family: var(--text); font-size: 8.4pt; font-weight: 400; color: var(--blue); text-decoration: underline; }
   .authors { margin-top: 1mm; font-size: 8.8pt; color: var(--body); }
   main ul { margin: 1mm 0 0; padding-left: 13px; }
-  main li { margin-bottom: 0.6mm; }
+  main li { margin-bottom: 0.8mm; }
   main li::marker { color: var(--blue); }
   .stack {
     margin-top: 1mm;
@@ -141,7 +145,8 @@
 
   /* ---------- Plain variant: one column, no photo, for screening software ---------- */
   .plain-cv .sheet { display: block; height: auto; overflow: visible; padding: 6mm 13mm 7mm; }
-  .plain-cv main { padding: 0; }
+  .plain-cv main { padding: 0; line-height: 1.37; }
+  .plain-cv main li { margin-bottom: 0.2mm; }
   .plain-cv .topbar, .plain-cv .photo { display: none; }
   .plain-cv header { margin-bottom: 3mm; }
   .plain-cv header .name { color: var(--navy); font-size: 18pt; }
@@ -164,12 +169,30 @@
   .plain-cv .skill h3 { color: var(--ink); }
   .plain-cv .skill h3::after { content: ": "; }
   .plain-cv main h3 a { text-decoration: none; }
-  .plain-cv .stack { display: none; } /* the skills list above already names them */
+  .refs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(60mm, 1fr)); gap: 6mm; }
+  .referee p { margin: 0; font-size: 8.8pt; line-height: 1.45; }
+  .referee h3 { margin-bottom: 0.6mm; }
+  /* Fill both pages: sheet 1 has less text, so it gets more room than sheet 2. */
+  body:not(.plain-cv) .first main :is(li, .ps, .course, .lead) { font-size: 9.7pt; line-height: 1.5; }
+  body:not(.plain-cv) .first main section { margin-bottom: 5.4mm; }
+  body:not(.plain-cv) .first .entry + .entry { margin-top: 5mm; }
+  body:not(.plain-cv) .sheet:not(.first) main :is(li, .ps, .authors) { font-size: 9.5pt; line-height: 1.5; }
+  body:not(.plain-cv) .sheet:not(.first) main section { margin-bottom: 4.6mm; }
+  body:not(.plain-cv) .first main li { margin-bottom: 1mm; }
+  .sheet aside .skill { margin-bottom: 2.6mm; }
+  .sheet aside :is(.skill p, .plain) { font-size: 9.2pt; line-height: 1.46; }
+  .sheet aside h2 { margin-top: 5.5mm; }
+  .plain-cv .sheet { break-after: auto; }
+  .plain-cv .referee, .plain-cv main li, .plain-cv .stack { break-inside: avoid; }
+  .plain-cv .stack { break-before: avoid; }
+  .plain-cv .head, .plain-cv .ps { break-after: avoid; } /* a project may continue on page 2, its title may not be left alone */
+  .plain-cv main h2 { break-after: avoid; }
 </style>
 </head>
 <body>
 
-<div class="sheet">
+<!-- ======================= Sheet 1 ======================= -->
+<div class="sheet first">
   <aside>
     <img class="photo" src="../public/images/induwara.webp" alt="">
     <h1 class="name">Pawara <br>Induwara <br>Ihalavithana</h1>
@@ -186,19 +209,14 @@
     </div>
 
     <h2>TECHNICAL SKILLS</h2>
-    <div class="skill"><h3>Languages</h3><p>Python, TypeScript, JavaScript, SQL, Bash, Java (coursework)</p></div>
-    <div class="skill"><h3>Frontend</h3><p>React, Next.js, Tailwind CSS, HTMX</p></div>
-    <div class="skill"><h3>Backend</h3><p>FastAPI, Django, GraphQL, REST, WebSockets, Celery</p></div>
-    <div class="skill"><h3>Databases</h3><p>PostgreSQL, PostGIS, MongoDB, Redis</p></div>
-    <div class="skill"><h3>DevOps &amp; cloud</h3><p>Docker, nginx, GitHub Actions CI/CD, Azure, Linux, Git</p></div>
-    <div class="skill"><h3>Testing</h3><p>pytest, Vitest, Playwright, k6, OWASP ZAP</p></div>
-    <div class="skill"><h3>AI / ML</h3><p>scikit-learn, XGBoost, Random Forest, pandas, NumPy</p></div>
+    <div class="skill"><h3>Languages</h3><p>Python, TypeScript, JavaScript, SQL, Java</p></div>
+    <div class="skill"><h3>Frontend</h3><p>React, Next.js, Tailwind CSS</p></div>
+    <div class="skill"><h3>Backend &amp; APIs</h3><p>FastAPI, Django, GraphQL, REST</p></div>
+    <div class="skill"><h3>Databases</h3><p>PostgreSQL, MongoDB, Redis</p></div>
+    <div class="skill"><h3>DevOps &amp; tools</h3><p>Docker, GitHub Actions, Linux, Git</p></div>
 
-    <h2>LANGUAGES</h2>
-    <p class="plain"><b>Sinhala</b> Native<br><b>English</b> Professional working</p>
-
-    <h2>ACTIVITIES</h2>
-    <p class="plain">Member, University Tennis Team, UWU</p>
+    <h2 class="core">CORE STRENGTHS</h2>
+    <p class="plain core">Problem solving<br>AI software solutions<br>Automated testing<br>Trilingual interfaces</p>
   </aside>
 
   <main>
@@ -207,9 +225,9 @@
     <section>
       <h2>Profile</h2>
       <p class="lead">
-        Final-year Computer Science undergraduate seeking a <b>software engineering internship</b>. I build complete,
-        tested software, from data model and API to interface, security and CI/CD, with <b>machine learning</b> where
-        it helps.
+        Final-year Computer Science undergraduate seeking a <b>software engineering internship</b>. I enjoy
+        <b>problem solving</b> and building <b>AI software solutions</b>: tested, full-stack, from data model and API to
+        interface and security.
       </p>
     </section>
 
@@ -217,62 +235,130 @@
       <h2>Education</h2>
       <div class="entry">
         <div class="head"><h3>BSc (Hons) in Computer Science and Technology</h3><span class="when">Expected 2027</span></div>
-        <p class="course">Uva Wellassa University of Sri Lanka · Final year</p>
-        <p class="course"><b>Coursework:</b> Software Engineering, OOP, Data Structures &amp; Algorithms, Databases, Operating Systems, Computer Networks, Cloud Computing, Machine Learning</p>
+        <p class="course">Uva Wellassa University of Sri Lanka · Faculty of Applied Sciences · Final year</p>
+        <p class="course"><b>Software:</b> Software Engineering, Object-Oriented Programming, Web Application Development, Databases</p>
+        <p class="course"><b>AI &amp; Data:</b> Machine Learning, Deep Learning, Artificial Intelligence, Data Science</p>
+        <p class="course"><b>Systems:</b> Data Structures &amp; Algorithms, Operating Systems, Computer Networks, Computer Systems Architecture, Parallel &amp; Distributed Computing, Cloud Computing, Information Security</p>
       </div>
     </section>
 
-    <section>
+    <section id="projects">
       <h2>Projects</h2>
-
       <div class="entry">
-        <div class="head"><h3>SmartAgri <a href="https://github.com/Ravindu08/SmartAgri">GitHub</a></h3><span class="when">University project · Team of 4 · 2026</span></div>
-        <p class="ps">AI crop advice, farm tracking and a marketplace, so farmers need not guess crops or hunt for buyers.</p>
+        <div class="head"><h3>SmartAgri <a href="https://github.com/Ravindu08/SmartAgri">GitHub</a></h3><span class="when">Group project · Jun – Dec 2026</span></div>
+        <p class="ps">AI crop advice, farm tracking and a marketplace for farmers. My part:</p>
         <ul>
-          <li>Built the ML service, Trader and Admin modules and marketplace, and set up CI/CD and <b>Azure</b> deployment.</li>
-          <li>Trained a <b>Random Forest + XGBoost</b> ensemble with explained results: <b>90.7% top-1</b>, <b>98.8% top-3</b> accuracy on 41 crops.</li>
-          <li><b>827 passing tests</b> (pytest, Vitest, Playwright), plus ZAP and Docker smoke tests in CI.</li>
+          <li><b>Crop recommendation:</b> a <b>Random Forest + XGBoost</b> soft-voting ensemble that suggests the best three of 41 crops from 11 soil, climate and location inputs.</li>
+          <li><b>Explainable AI:</b> each result shows reasons read from the Random Forest's decision paths.</li>
+          <li><b>Crop guidance</b> for every stage: growth, fertiliser, pests, disease and harvest.</li>
+          <li><b>Crop tracking:</b> an automatic task schedule for each crop, saved with the status of every task.</li>
+          <li>Live weather and a 7-day forecast for 25 districts through a <b>third-party API</b> (Open-Meteo), and yield and selling-price calculators.</li>
+          <li><b>UI design:</b> light/dark mode, a Sinhala, Tamil and English language switcher and a "Need Help" guided tour.</li>
         </ul>
-        <div class="stack"><b>Stack</b>React · TypeScript · FastAPI · PostgreSQL · Redis · Celery · XGBoost · Docker · Azure</div>
+        <div class="stack"><b>Stack</b>React · FastAPI · PostgreSQL · scikit-learn · XGBoost · Open-Meteo</div>
       </div>
-
       <div class="entry">
-        <div class="head"><h3>Sharing Excess <a href="https://github.com/InduwaraIhalavithana/Sharing-Excess">GitHub</a></h3><span class="when">Personal project · 2026</span></div>
+        <div class="head"><h3>Sharing Excess <a href="https://github.com/InduwaraIhalavithana/Sharing-Excess">GitHub</a></h3><span class="when">Individual project · Jul – Nov 2026</span></div>
         <p class="ps">A free platform where donors post extra food and essentials and people nearby request them.</p>
         <ul>
-          <li>Rebuilt a FastAPI and React app as a <b>Django modular monolith</b> with HTMX, four roles and <b>PostGIS</b> nearest-first search.</li>
-          <li>Prevented overselling with row locks: in a <b>k6</b> race, 50 people requested 10 portions and exactly 10 were held.</li>
-          <li><b>p95 of 150 ms or less</b> on home and search with 200 visitors; <b>555 passing tests</b>, 96% unit coverage.</li>
+          <li>Rebuilt a FastAPI and React app as a <b>Django modular monolith</b> with HTMX, with <b>role-based access</b> for Donor, Recipient, NGO and Admin and <b>PostGIS</b> nearest-first search.</li>
+          <li>Solved a <b>concurrency</b> problem with <b>row locks</b> and a database constraint: in a <b>k6</b> test, 50 people raced for 10 portions and exactly 10 were held.</li>
+          <li>Load-tested 200 visitors: home and search at <b>p95 of 150 ms or less</b>, after splitting gunicorn from uvicorn and adding caching.</li>
+          <li>Built live updates (<b>WebSockets</b>), Web Push and <b>Celery</b> background jobs.</li>
+          <li><b>Security:</b> two-step sign-in, strict CSP, data export and account deletion.</li>
+          <li><b>555 automated tests</b> (385 pytest, 170 Playwright with accessibility checks), 96% unit coverage, CodeQL and ZAP scans in CI.</li>
         </ul>
-        <div class="stack"><b>Stack</b>Django 6 · HTMX · Tailwind · PostgreSQL/PostGIS · Redis · Celery · Channels · Docker · nginx</div>
+        <div class="stack"><b>Stack</b>Django 6 · HTMX · Alpine.js · Tailwind · PostgreSQL/PostGIS · Redis · Celery · Channels · Docker · nginx</div>
       </div>
+    </section>
+  </main>
+</div>
 
+<!-- ======================= Sheet 2 ======================= -->
+<div class="sheet">
+  <aside>
+    <h2>AI / ML</h2>
+    <div class="skill"><h3>Machine learning</h3><p>scikit-learn, XGBoost, pandas, NumPy</p></div>
+    <div class="skill"><h3>Research</h3><p>Isolation Forest, Autoencoders, Hyperledger Fabric</p></div>
+
+    <h2>ENGINEERING PRACTICE</h2>
+    <div class="skill"><h3>Testing</h3><p>pytest, Playwright, Vitest, k6</p></div>
+    <div class="skill"><h3>Security</h3><p>JWT, MFA, CSRF protection, OWASP ZAP</p></div>
+    <div class="skill"><h3>Design</h3><p>Layered architecture, concurrency control, caching</p></div>
+
+    <h2>LANGUAGES</h2>
+    <p class="plain"><b>Sinhala</b> Native<br><b>English</b> Professional working</p>
+
+    <h2>ACTIVITIES</h2>
+    <p class="plain">Member, University Tennis Team, UWU</p>
+
+    <h2>INTERESTS</h2>
+    <p class="plain">Competitive tennis, AI hardware</p>
+  </aside>
+
+  <main>
+    <div class="topbar"></div>
+
+    <section class="more">
+      <h2>More Projects</h2>
       <div class="entry">
-        <div class="head"><h3>ConferenceHub <a href="https://github.com/InduwaraIhalavithana/Conference-Manager">GitHub</a></h3><span class="when">Personal project · 2026</span></div>
-        <p class="ps">Runs a conference from registration and QR tickets to check-in and ratings.</p>
+        <div class="head"><h3>ConferenceHub <a href="https://github.com/InduwaraIhalavithana/Conference-Manager">GitHub</a></h3><span class="when">Individual project · Jul – Nov 2026</span></div>
+        <p class="ps">One platform that runs a conference from registration to check-in and ratings.</p>
         <ul>
-          <li>Rewrote a React app in <b>Next.js 16</b> with a typed <b>GraphQL</b> API on FastAPI and MongoDB.</li>
-          <li>Seats are never overbooked (<b>MongoDB transactions</b>, automatic waitlist); the check-in desk <b>works offline</b>.</li>
-          <li><b>301 passing tests</b>, strict mypy, and Lighthouse 90+ required in CI.</li>
+          <li>Rewrote a React and PostgreSQL app in <b>Next.js 16</b> with a typed <b>GraphQL API</b> on <b>FastAPI</b> and <b>MongoDB</b>, with the architecture layers enforced in CI.</li>
+          <li>Prevented overbooking with atomic updates inside <b>MongoDB transactions</b> and an automatic waitlist.</li>
+          <li>Built email-code registration, QR tickets and a check-in desk that <b>works offline</b> and syncs later.</li>
+          <li>Built live Q&amp;A with <b>Server-Sent Events</b> and <b>Redis</b>, and background jobs with ARQ.</li>
+          <li><b>301 automated tests</b> (176 pytest, 44 Vitest, 81 Playwright), strict type checks and Lighthouse 90+ required in CI.</li>
         </ul>
-        <div class="stack"><b>Stack</b>Next.js 16 · TypeScript · GraphQL · FastAPI · MongoDB · Redis · ARQ · Docker</div>
+        <div class="stack"><b>Stack</b>Next.js 16 · TypeScript · GraphQL · FastAPI · MongoDB · Redis · ARQ · Tailwind · Docker · GitHub Actions</div>
       </div>
     </section>
 
     <section>
       <h2>Research</h2>
       <div class="entry">
-        <h3>Blockchain and AI-Driven Pharmaceutical Supply Chain Framework for Secure Drug Traceability and Transaction Anomaly Detection</h3>
-        <p class="authors">Final-year group research, ongoing · Poster and proposal presented, 2026 · Supervisor: Prof. E.M.U.W.J.B. Ekanayake, AIDICA Lab</p>
+        <div class="head"><h3>Blockchain and AI-Driven Pharmaceutical Supply Chain Framework for Secure Drug Traceability and Transaction Anomaly Detection</h3></div>
+        <p class="authors">Group project · 2026 – present · Poster and proposal presented<br>M.R.T. Gimhan, <b>P.I. Ihalavithana</b>, N. Farook · Supervisor: Prof. E.M.U.W.J.B. Ekanayake, AIDICA Lab</p>
         <ul>
-          <li><b>AI lead</b> for a proposed <b>Hyperledger Fabric</b> traceability system: data preparation, feature engineering, and developing and validating <b>Isolation Forest</b> and <b>Autoencoder</b> anomaly detection.</li>
+          <li><b>Problem:</b> paper records can be forged; in 2023 about 22,500 substandard immunoglobulin vials reached Sri Lankan state hospitals.</li>
+          <li><b>Proposed solution:</b> a <b>Hyperledger Fabric</b> ledger with GS1 identifiers, plus anomaly detection on transactions that alerts people for review.</li>
+          <li><b>My role (AI lead):</b> data preparation, feature engineering, and developing and validating the <b>Isolation Forest</b> and <b>Autoencoder</b> models, measured by precision, recall, F1 and AUC.</li>
         </ul>
       </div>
     </section>
 
     <section>
       <h2>Other Work</h2>
-      <p class="course"><b>Network Automation Lab</b> (CST 436-2): an idempotent <b>Ansible</b> playbook that sets IPs and DNS over SSH on Ubuntu Server. <a href="https://github.com/InduwaraIhalavithana/Network-Automation-Lab">GitHub</a></p>
+      <div class="entry">
+        <div class="head"><h3>Portfolio and Free Study Guide <a href="https://induwara-ihalavithana.vercel.app/en/guide">Open</a></h3><span class="when">Individual project · Oct – Dec 2026</span></div>
+        <p class="ps">My website, with a free study guide of what I have been studying.</p>
+        <ul>
+          <li><b>31 slide decks and 358 topics</b> with quizzes, on full-stack, AI, machine learning and deep learning.</li>
+          <li>Available in <b>three languages</b>, with automated tests and CI.</li>
+        </ul>
+        <div class="stack"><b>Stack</b>Next.js 16 · TypeScript · Tailwind · MDX · Vercel</div>
+      </div>
+      <div class="entry">
+        <div class="head"><h3>Network Automation Lab <a href="https://github.com/InduwaraIhalavithana/Network-Automation-Lab">GitHub</a></h3><span class="when">Individual project · Nov 2026</span></div>
+        <p class="ps">Configuring servers one by one is slow and error-prone.</p>
+        <ul>
+          <li>Wrote an idempotent <b>Ansible</b> playbook that sets IPs and DNS over SSH, and compared it with manual setup in Netplan.</li>
+        </ul>
+        <div class="stack"><b>Stack</b>Ansible · Ubuntu Server · Netplan · VirtualBox · SSH</div>
+      </div>
+    </section>
+
+    <section class="references">
+      <h2>References</h2>
+      <div class="refs-grid">
+        <div class="referee">
+          <h3>Ms. D M A Sewwandi</h3>
+          <p>Lecturer (Probationary) · SmartAgri project supervisor</p>
+          <p>Department of Computer Science and Informatics, Faculty of Applied Sciences, Uva Wellassa University of Sri Lanka</p>
+          <p data-ref="sewwandi">Contact details available on request</p>
+        </div>
+      </div>
     </section>
   </main>
 </div>
@@ -281,23 +367,36 @@
   // Same content as the designed CV, re-ordered into one column for screening software.
   if (location.search === "?plain") {
     document.body.classList.add("plain-cv");
-    const side = document.querySelector("aside");
-    const main = document.querySelector("main");
+    const page = document.createElement("style");
+    page.textContent = "@page { margin: 8mm 0; }";
+    document.head.append(page);
+    const sheets = [...document.querySelectorAll(".sheet")];
+    const [side, side2] = document.querySelectorAll("aside");
+    const [main, main2] = document.querySelectorAll("main");
     const header = document.createElement("header");
     header.append(side.querySelector(".name"), side.querySelector(".tagline"), side.querySelector(".contact"));
     main.prepend(header);
-    const skills = document.createElement("section");
-    const title = [...side.querySelectorAll("h2")].find((h) => h.textContent === "TECHNICAL SKILLS");
-    skills.append(title, ...side.querySelectorAll(".skill"));
-    header.nextElementSibling.nextElementSibling.after(skills);
-    const rest = document.createElement("section");
-    const h = document.createElement("h2");
-    h.textContent = "Languages and Activities";
-    rest.append(h, ...side.querySelectorAll("p.plain"));
-    main.append(rest);
+    const section = (title, nodes) => {
+      const box = document.createElement("section");
+      const heading = document.createElement("h2");
+      heading.textContent = title;
+      box.append(heading, ...nodes);
+      return box;
+    };
+    const profile = header.nextElementSibling.nextElementSibling;
+    profile.after(section("Technical Skills", [...side.querySelectorAll(".skill"), ...side2.querySelectorAll(".skill")]));
+    const strengths = document.createElement("p");
+    strengths.textContent = "Problem solving · AI software solutions · Automated testing · Trilingual interfaces";
+    profile.after(section("Core Strengths", [strengths]));
+    main.querySelector("#projects").append(...main2.querySelectorAll(".more .entry"));
+    main2.querySelector(".more").remove();
+    const references = main2.querySelector(".references");
+    main.append(...main2.querySelectorAll("section:not(.references)"));
+    main.append(section("Languages, Activities and Interests", side2.querySelectorAll("p.plain")), references);
     // Printed copies must show where each project lives.
     for (const a of main.querySelectorAll("h3 a, .course a")) a.textContent = a.href.replace("https://", "");
     side.remove();
+    sheets[1].remove();
   }
 </script>
 </body>

@@ -1,7 +1,7 @@
 // Renders cv/cv.html to public/cv/Induwara-Ihalavithana-CV.pdf with a local Edge or Chrome.
 // Usage: node cv/build.mjs
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, rmSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -23,7 +23,7 @@ mkdirSync(dirname(output), { recursive: true });
 // A throw-away profile keeps the browser from handing off to an already-open window,
 // so the call only returns once the PDF is written.
 const profile = mkdtempSync(join(tmpdir(), "cv-browser-"));
-const plain = join(root, "cv", "Induwara-Ihalavithana-CV-plain.pdf");
+const designed = join(root, "cv", "Induwara-Ihalavithana-CV-designed.pdf");
 
 async function render(url, target) {
   rmSync(target, { force: true });
@@ -42,7 +42,28 @@ async function render(url, target) {
   console.log(`CV written to ${target}`);
 }
 
-// The designed CV goes on the site; the plain one is for job portals and is not published.
-await render(pathToFileURL(source).href, output);
-await render(`${pathToFileURL(source).href}?plain`, plain);
-rmSync(profile, { recursive: true, force: true });
+// The plain one-column CV is the main one (site and applications): screening software reads it best.
+// The designed two-column CV is kept for handing to people.
+const page = pathToFileURL(source).href;
+await render(`${page}?plain`, output);
+await render(page, designed);
+
+// Copies with referee phone and email, for applications only. cv/private/ is gitignored.
+const contacts = join(root, "cv", "private", "referees.json");
+if (existsSync(contacts)) {
+  let html = readFileSync(source, "utf8");
+  for (const [id, details] of Object.entries(JSON.parse(readFileSync(contacts, "utf8")))) {
+    const slot = new RegExp(`(<p data-ref="${id}">)[^<]*(</p>)`);
+    if (!slot.test(html)) throw new Error(`No referee slot "${id}" in cv.html.`);
+    html = html.replace(slot, `$1${details}$2`);
+  }
+  const copy = join(root, "cv", "_private.html");
+  writeFileSync(copy, html);
+  try {
+    const own = pathToFileURL(copy).href;
+    await render(`${own}?plain`, join(root, "cv", "private", "Induwara-Ihalavithana-CV.pdf"));
+    await render(own, join(root, "cv", "private", "Induwara-Ihalavithana-CV-designed.pdf"));
+  } finally {
+    rmSync(copy, { force: true });
+  }
+}

@@ -85,7 +85,7 @@ export const caseEn: CaseStudyText = {
         },
       ],
       limits: [
-        "A university group project, built by a team of four.",
+        "A university group project, built by a team of four. My part: crop recommendation, crop guidance, crop tracking, yield and selling-price estimation, the weather page and the interface design, including light and dark mode, the language switcher and the Need Help button. The rest is the team's work.",
         "The training data is synthetic, based on published crop guides rather than field measurements. Treat it as decision support, not expert advice.",
         "Payments are simulated. The online demo is paused to save cloud credit; the demo video, recorded before the latest upgrade, shows it working.",
       ],
