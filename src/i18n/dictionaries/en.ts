@@ -50,7 +50,7 @@ export const en = {
         tagline: "From crop choice to market sale",
         context: "University group project",
         summary:
-          "An agriculture platform that takes a Sri Lankan farmer from choosing a crop to selling the harvest. A machine-learning model recommends the three best crops for a plot from its soil, climate and location, and explains why each one was picked. Land owners then track their farms and cultivation tasks, and sell to traders through a built-in marketplace. My part: crop recommendation, crop guidance, crop tracking, yield and selling-price estimation, the weather page and the interface design, including light and dark mode, the language switcher and the Need Help button. The rest is the team's work.",
+          "An agriculture platform that takes a Sri Lankan farmer from choosing a crop to selling the harvest. A machine-learning model recommends the three best crops for a plot from its soil, climate and location, and explains why each one was picked. Land owners then track their farms and cultivation tasks, and sell to traders through a built-in marketplace. My part: crop recommendation, crop guidance, crop tracking, yield and selling-price estimation, the weather page and the interface design, including light and dark mode, the language switcher and the Need Help button. I also deployed it to Azure. The rest is the team's work.",
         highlights: [
           "Random Forest + XGBoost crop recommendation: the top 3 of 41 Sri Lankan crops, each with a plain explanation",
           "Cultivation tracker that builds a task schedule for every crop, with growth, fertiliser and pest guides",

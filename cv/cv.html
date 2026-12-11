@@ -213,10 +213,11 @@
     <div class="skill"><h3>Frontend</h3><p>React, Next.js, Tailwind CSS</p></div>
     <div class="skill"><h3>Backend &amp; APIs</h3><p>FastAPI, Django, GraphQL, REST</p></div>
     <div class="skill"><h3>Databases</h3><p>PostgreSQL, MongoDB, Redis</p></div>
-    <div class="skill"><h3>DevOps &amp; tools</h3><p>Docker, GitHub Actions, Linux, Git</p></div>
+    <div class="skill"><h3>DevOps &amp; tools</h3><p>Docker, GitHub Actions CI/CD, Azure, Linux, Git</p></div>
+    <div class="skill"><h3>Process</h3><p>Agile/Scrum, SDLC</p></div>
 
     <h2 class="core">CORE STRENGTHS</h2>
-    <p class="plain core">Problem solving<br>AI software solutions<br>Automated testing<br>Trilingual interfaces</p>
+    <p class="plain core">Problem solving<br>AI software solutions<br>Automated testing<br>Trilingual interfaces<br>Teamwork<br>Communication<br>Project leadership</p>
   </aside>
 
   <main>
@@ -254,8 +255,9 @@
           <li><b>Crop tracking:</b> an automatic task schedule for each crop, saved with the status of every task.</li>
           <li>Live weather and a 7-day forecast for 25 districts through a <b>third-party API</b> (Open-Meteo), and yield and selling-price calculators.</li>
           <li><b>UI design:</b> light/dark mode, a Sinhala, Tamil and English language switcher and a "Need Help" guided tour.</li>
+          <li><b>Delivery:</b> deployed the platform to <b>Azure</b>; we worked in <b>Agile/Scrum</b> through the <b>SDLC</b>.</li>
         </ul>
-        <div class="stack"><b>Stack</b>React · FastAPI · PostgreSQL · scikit-learn · XGBoost · Open-Meteo</div>
+        <div class="stack"><b>Stack</b>React · FastAPI · PostgreSQL · scikit-learn · XGBoost · Open-Meteo · Azure</div>
       </div>
       <div class="entry">
         <div class="head"><h3>Sharing Excess <a href="https://github.com/InduwaraIhalavithana/Sharing-Excess">GitHub</a></h3><span class="when">Individual project · Jul – Nov 2026</span></div>
@@ -386,7 +388,7 @@
     const profile = header.nextElementSibling.nextElementSibling;
     profile.after(section("Technical Skills", [...side.querySelectorAll(".skill"), ...side2.querySelectorAll(".skill")]));
     const strengths = document.createElement("p");
-    strengths.textContent = "Problem solving · AI software solutions · Automated testing · Trilingual interfaces";
+    strengths.textContent = "Problem solving · AI software solutions · Automated testing · Trilingual interfaces · Teamwork · Communication · Project leadership";
     profile.after(section("Core Strengths", [strengths]));
     main.querySelector("#projects").append(...main2.querySelectorAll(".more .entry"));
     main2.querySelector(".more").remove();
