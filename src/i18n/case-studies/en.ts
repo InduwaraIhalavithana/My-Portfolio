@@ -50,7 +50,7 @@ export const caseEn: CaseStudyText = {
         "The server behind the pages, in Python. It checks every value sent in, and the crop model is Python too, so both sides speak one language.",
         "Two models vote together. Random Forest is easy to explain, and XGBoost covers its weak spots, so the answer is stronger than either alone.",
         "Stores farms, crops, tasks and orders. These belong to each other, and a relational database keeps those links correct.",
-        "A queue and a worker send e-mail and run the scheduled jobs, so nobody waits for them while using the app.",
+        "A queue and a worker send email and run the scheduled jobs, so nobody waits for them while using the app.",
         "Tells an open page that an order or alert has changed, so the screen updates without a reload.",
         "A weather service that supplies live conditions and forecasts for every district, so farmers do not type the weather in by hand.",
         "Docker packs each part with everything it needs, so it runs the same on any computer. nginx is the single front door.",
