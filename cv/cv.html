@@ -286,11 +286,11 @@
         <p class="ps"><b>Solution:</b> AI crop advice, farm tracking and a marketplace on one platform.</p>
         <ul>
           <li>Did most of the build: ML service, Trader and Admin modules, marketplace, CI/CD and <b>Azure</b> deployment (Docker, nginx, HTTPS).</li>
-          <li>Trained a calibrated <b>Random Forest + XGBoost</b> ensemble on 20,500 records: <b>90.7% top-1</b> and <b>98.8% top-3</b> accuracy across 41 crops on held-out data (5-fold CV 89.9%).</li>
-          <li>Served it as a separate FastAPI service that explains each recommendation from the model's decision paths.</li>
-          <li>Built orders from negotiation to simulated payment, delivery and ratings. CI runs 116 tests and a Docker smoke test.</li>
+          <li>Trained a <b>Random Forest + XGBoost</b> ensemble, served with an explanation for each result: <b>90.7% top-1</b> and <b>98.8% top-3</b> accuracy across 41 crops.</li>
+          <li>Added live updates, <b>Redis + Celery</b> alerts, admin two-step sign-in, data export and account deletion.</li>
+          <li><b>827 passing tests</b> (380 pytest, 83 Vitest, 364 Playwright), plus ZAP and Docker smoke tests in CI.</li>
         </ul>
-        <div class="stack"><b>Stack</b>React · FastAPI · PostgreSQL · SQLAlchemy · XGBoost · scikit-learn · Docker · Azure</div>
+        <div class="stack"><b>Stack</b>React · TypeScript · FastAPI · PostgreSQL · Redis · Celery · XGBoost · Docker · Azure</div>
       </div>
     </section>
 
