@@ -54,9 +54,9 @@ export const en = {
         highlights: [
           "Random Forest + XGBoost crop recommendation: the top 3 of 41 Sri Lankan crops, each with a plain explanation",
           "Cultivation tracker that builds a task schedule for every crop, with growth, fertiliser and pest guides",
-          "Marketplace with price negotiation, simulated checkout, PDF receipts and seller ratings",
+          "Marketplace with live order updates, price negotiation, simulated checkout, PDF receipts and seller ratings",
           "Land Owner, Trader and Admin roles; one account can hold two roles and switch live",
-          "7-day weather forecast and farm advice for all 25 districts",
+          "7-day forecast for all 25 districts, with weather alerts and task reminders from background jobs",
         ],
         stats: ["User roles", "Languages", "Districts"],
       },

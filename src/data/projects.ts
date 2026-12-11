@@ -25,7 +25,7 @@ export const projects: Project[] = [
     accent: "agri",
     cover: "/projects/smartagri-cover.jpg",
     demo: "https://lnkd.in/p/g42mwwTA",
-    stack: ["React", "FastAPI", "PostgreSQL", "XGBoost", "Docker", "GitHub Actions", "Azure"],
+    stack: ["React", "TypeScript", "FastAPI", "PostgreSQL", "XGBoost", "Redis", "Celery", "Playwright", "Docker", "GitHub Actions", "Azure"],
     stats: ["3", "3", "25"],
     repo: "https://github.com/Ravindu08/SmartAgri",
   },
