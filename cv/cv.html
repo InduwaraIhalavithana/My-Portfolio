@@ -9,6 +9,7 @@
   references.
   Fonts are fixed-weight files: variable fonts become Type 3 in the PDF, which CV scanners read badly.
   Type: Space Grotesk for the name and headings, Geist for body text (the site's fonts), from cv/fonts.
+  ?onepage is the plain version cut to one A4 page: class="long" is left out, data-one="..." replaces the text.
   Overflow is clipped silently: check the end of both columns on both sheets after a change.
   Referee phone and email are NOT in this file: they live in cv/private/referees.json (gitignored),
   and the build adds them only to the copies it writes to cv/private/.
@@ -177,7 +178,7 @@
   body:not(.plain-cv) .first main section { margin-bottom: 5.4mm; }
   body:not(.plain-cv) .first .entry + .entry { margin-top: 5mm; }
   body:not(.plain-cv) .sheet:not(.first) main :is(li, .ps, .authors) { font-size: 9.5pt; line-height: 1.5; }
-  body:not(.plain-cv) .sheet:not(.first) main section { margin-bottom: 4.6mm; }
+  body:not(.plain-cv) .sheet:not(.first) main section { margin-bottom: 3.6mm; }
   body:not(.plain-cv) .first main li { margin-bottom: 1mm; }
   .sheet aside .skill { margin-bottom: 2.6mm; }
   .sheet aside :is(.skill p, .plain) { font-size: 9.2pt; line-height: 1.46; }
@@ -187,6 +188,22 @@
   .plain-cv .stack { break-before: avoid; }
   .plain-cv .head, .plain-cv .ps { break-after: avoid; } /* a project may continue on page 2, its title may not be left alone */
   .plain-cv main h2 { break-after: avoid; }
+  /* ---------- One page ---------- */
+  .one .sheet { padding: 8mm 12mm 0; }
+  .one main { font-size: 9pt; line-height: 1.34; }
+  .one main :is(.lead, .course, .ps, li, .authors, .skill h3, .skill p) { font-size: 9pt; line-height: 1.34; }
+  .one header { margin-bottom: 2mm; }
+  .one main section { margin-bottom: 1.5mm; }
+  .one main h2 { margin-bottom: 1.1mm; font-size: 10.4pt; }
+  .one .entry + .entry { margin-top: 1.4mm; }
+  .one main ul { margin-top: 0.4mm; }
+  .one main li { margin-bottom: 0; }
+  .one .ps { margin-top: 0.3mm; }
+  .one .referee h3 { display: inline; margin-right: 2mm; font-size: 9.2pt; }
+  .one .referee p { display: inline; font-size: 9pt; }
+  .one .referee p + p::before { content: " · "; }
+  .one .refs-grid { display: block; }
+  .one .referee + .referee { margin-top: 0.8mm; }
 </style>
 </head>
 <body>
@@ -237,9 +254,9 @@
       <div class="entry">
         <div class="head"><h3>BSc (Hons) in Computer Science and Technology</h3><span class="when">Expected 2027</span></div>
         <p class="course">Uva Wellassa University of Sri Lanka · Faculty of Applied Sciences · Final year</p>
-        <p class="course"><b>Software:</b> Software Engineering, Object-Oriented Programming, Web Application Development, Databases</p>
-        <p class="course"><b>AI &amp; Data:</b> Machine Learning, Deep Learning, Artificial Intelligence, Data Science</p>
-        <p class="course"><b>Systems:</b> Data Structures &amp; Algorithms, Operating Systems, Computer Networks, Computer Systems Architecture, Parallel &amp; Distributed Computing, Cloud Computing, Information Security</p>
+        <p class="course" data-one="&lt;b>Coursework:&lt;/b> Software Engineering, OOP, Web Development, Databases, Data Structures, Operating Systems, Networks, Cloud, Security, Machine &amp;amp; Deep Learning"><b>Software:</b> Software Engineering, Object-Oriented Programming, Web Application Development, Databases</p>
+        <p class="course long"><b>AI &amp; Data:</b> Machine Learning, Deep Learning, Artificial Intelligence, Data Science</p>
+        <p class="course long"><b>Systems:</b> Data Structures &amp; Algorithms, Operating Systems, Computer Networks, Computer Systems Architecture, Parallel &amp; Distributed Computing, Cloud Computing, Information Security</p>
       </div>
     </section>
 
@@ -249,28 +266,28 @@
         <div class="head"><h3>SmartAgri <a href="https://github.com/Ravindu08/SmartAgri">GitHub</a></h3><span class="when">Group project · Jun – Dec 2026</span></div>
         <p class="ps">AI crop advice, farm tracking and a marketplace for farmers. My part:</p>
         <ul>
-          <li><b>Crop recommendation:</b> a <b>Random Forest + XGBoost</b> soft-voting ensemble that suggests the best three of 41 crops from 11 soil, climate and location inputs.</li>
-          <li><b>Explainable AI:</b> each result shows reasons read from the Random Forest's decision paths.</li>
-          <li><b>Crop guidance</b> for every stage: growth, fertiliser, pests, disease and harvest.</li>
-          <li><b>Crop tracking:</b> an automatic task schedule for each crop, saved with the status of every task.</li>
-          <li>Live weather and a 7-day forecast for 25 districts through a <b>third-party API</b> (Open-Meteo), and yield and selling-price calculators.</li>
-          <li><b>UI design:</b> light/dark mode, a Sinhala, Tamil and English language switcher and a "Need Help" guided tour.</li>
-          <li><b>Delivery:</b> deployed the platform to <b>Azure</b>; we worked in <b>Agile/Scrum</b> through the <b>SDLC</b>.</li>
+          <li data-one="&lt;b>Crop recommendation:&lt;/b> a &lt;b>Random Forest + XGBoost&lt;/b> ensemble that suggests the best three of 41 crops from 11 inputs, with &lt;b>explainable AI&lt;/b>."><b>Crop recommendation:</b> a <b>Random Forest + XGBoost</b> soft-voting ensemble that suggests the best three of 41 crops from 11 soil, climate and location inputs.</li>
+          <li class="long"><b>Explainable AI:</b> each result shows reasons read from the Random Forest's decision paths.</li>
+          <li class="long"><b>Crop guidance</b> for every stage: growth, fertiliser, pests, disease and harvest.</li>
+          <li class="long"><b>Crop tracking:</b> an automatic task schedule for each crop, saved with the status of every task.</li>
+          <li class="long">Live weather and a 7-day forecast for 25 districts through a <b>third-party API</b> (Open-Meteo), and yield and selling-price calculators.</li>
+          <li data-one="Crop guidance, task tracking, live weather (&lt;b>third-party API&lt;/b>), a guided tour and Sinhala, Tamil and English."><b>UI design:</b> light/dark mode, a Sinhala, Tamil and English language switcher and a "Need Help" guided tour.</li>
+          <li data-one="Deployed the platform to &lt;b>Azure&lt;/b>; worked in &lt;b>Agile/Scrum&lt;/b> through the &lt;b>SDLC&lt;/b>."><b>Delivery:</b> deployed the platform to <b>Azure</b>; we worked in <b>Agile/Scrum</b> through the <b>SDLC</b>.</li>
         </ul>
-        <div class="stack"><b>Stack</b>React · FastAPI · PostgreSQL · scikit-learn · XGBoost · Open-Meteo · Azure</div>
+        <div class="stack long"><b>Stack</b>React · FastAPI · PostgreSQL · scikit-learn · XGBoost · Open-Meteo · Azure</div>
       </div>
       <div class="entry">
-        <div class="head"><h3>Sharing Excess <a href="https://github.com/InduwaraIhalavithana/Sharing-Excess">GitHub</a></h3><span class="when">Individual project · Jul – Nov 2026</span></div>
+        <div class="head"><h3>Sharing Excess <a href="https://github.com/InduwaraIhalavithana/Sharing-Excess">GitHub</a></h3><span class="when">Group project Jun – Oct 2025 · rebuilt individually 2026</span></div>
         <p class="ps">A free platform where donors post extra food and essentials and people nearby request them.</p>
         <ul>
-          <li>Rebuilt a FastAPI and React app as a <b>Django modular monolith</b> with HTMX, with <b>role-based access</b> for Donor, Recipient, NGO and Admin and <b>PostGIS</b> nearest-first search.</li>
-          <li>Solved a <b>concurrency</b> problem with <b>row locks</b> and a database constraint: in a <b>k6</b> test, 50 people raced for 10 portions and exactly 10 were held.</li>
-          <li>Load-tested 200 visitors: home and search at <b>p95 of 150 ms or less</b>, after splitting gunicorn from uvicorn and adding caching.</li>
-          <li>Built live updates (<b>WebSockets</b>), Web Push and <b>Celery</b> background jobs.</li>
-          <li><b>Security:</b> two-step sign-in, strict CSP, data export and account deletion.</li>
-          <li><b>555 automated tests</b> (385 pytest, 170 Playwright with accessibility checks), 96% unit coverage, CodeQL and ZAP scans in CI.</li>
+          <li data-one="Rebuilt a FastAPI and React app as a &lt;b>Django modular monolith&lt;/b> with HTMX, &lt;b>role-based access&lt;/b> and &lt;b>PostGIS&lt;/b> search.">Rebuilt a FastAPI and React app as a <b>Django modular monolith</b> with HTMX, with <b>role-based access</b> for Donor, Recipient, NGO and Admin and <b>PostGIS</b> nearest-first search.</li>
+          <li data-one="Solved a &lt;b>concurrency&lt;/b> problem with &lt;b>row locks&lt;/b>: 50 people raced for 10 portions in &lt;b>k6&lt;/b> and exactly 10 were held.">Solved a <b>concurrency</b> problem with <b>row locks</b> and a database constraint: in a <b>k6</b> test, 50 people raced for 10 portions and exactly 10 were held.</li>
+          <li class="long">Load-tested 200 visitors: home and search at <b>p95 of 150 ms or less</b>, after splitting gunicorn from uvicorn and adding caching.</li>
+          <li class="long">Built live updates (<b>WebSockets</b>), Web Push and <b>Celery</b> background jobs.</li>
+          <li class="long"><b>Security:</b> two-step sign-in, strict CSP, data export and account deletion.</li>
+          <li data-one="&lt;b>555 automated tests&lt;/b> (96% unit coverage); &lt;b>p95 of 150 ms or less&lt;/b> with 200 visitors; CodeQL and ZAP in CI."><b>555 automated tests</b> (385 pytest, 170 Playwright with accessibility checks), 96% unit coverage, CodeQL and ZAP scans in CI.</li>
         </ul>
-        <div class="stack"><b>Stack</b>Django 6 · HTMX · Alpine.js · Tailwind · PostgreSQL/PostGIS · Redis · Celery · Channels · Docker · nginx</div>
+        <div class="stack long"><b>Stack</b>Django 6 · HTMX · Alpine.js · Tailwind · PostgreSQL/PostGIS · Redis · Celery · Channels · Docker · nginx</div>
       </div>
     </section>
   </main>
@@ -307,13 +324,13 @@
         <div class="head"><h3>ConferenceHub <a href="https://github.com/InduwaraIhalavithana/Conference-Manager">GitHub</a></h3><span class="when">Individual project · Jul – Nov 2026</span></div>
         <p class="ps">One platform that runs a conference from registration to check-in and ratings.</p>
         <ul>
-          <li>Rewrote a React and PostgreSQL app in <b>Next.js 16</b> with a typed <b>GraphQL API</b> on <b>FastAPI</b> and <b>MongoDB</b>, with the architecture layers enforced in CI.</li>
-          <li>Prevented overbooking with atomic updates inside <b>MongoDB transactions</b> and an automatic waitlist.</li>
-          <li>Built email-code registration, QR tickets and a check-in desk that <b>works offline</b> and syncs later.</li>
-          <li>Built live Q&amp;A with <b>Server-Sent Events</b> and <b>Redis</b>, and background jobs with ARQ.</li>
-          <li><b>301 automated tests</b> (176 pytest, 44 Vitest, 81 Playwright), strict type checks and Lighthouse 90+ required in CI.</li>
+          <li data-one="Rewrote a React app in &lt;b>Next.js 16&lt;/b> with a typed &lt;b>GraphQL API&lt;/b> on &lt;b>FastAPI&lt;/b> and &lt;b>MongoDB&lt;/b>.">Rewrote a React and PostgreSQL app in <b>Next.js 16</b> with a typed <b>GraphQL API</b> on <b>FastAPI</b> and <b>MongoDB</b>, with the architecture layers enforced in CI.</li>
+          <li data-one="Prevented overbooking with &lt;b>MongoDB transactions&lt;/b> and built a QR check-in desk that &lt;b>works offline&lt;/b>.">Prevented overbooking with atomic updates inside <b>MongoDB transactions</b> and an automatic waitlist.</li>
+          <li class="long">Built email-code registration, QR tickets and a check-in desk that <b>works offline</b> and syncs later.</li>
+          <li class="long">Built live Q&amp;A with <b>Server-Sent Events</b> and <b>Redis</b>, and background jobs with ARQ.</li>
+          <li data-one="&lt;b>301 automated tests&lt;/b>, strict type checks and Lighthouse 90+ required in CI."><b>301 automated tests</b> (176 pytest, 44 Vitest, 81 Playwright), strict type checks and Lighthouse 90+ required in CI.</li>
         </ul>
-        <div class="stack"><b>Stack</b>Next.js 16 · TypeScript · GraphQL · FastAPI · MongoDB · Redis · ARQ · Tailwind · Docker · GitHub Actions</div>
+        <div class="stack long"><b>Stack</b>Next.js 16 · TypeScript · GraphQL · FastAPI · MongoDB · Redis · ARQ · Tailwind · Docker · GitHub Actions</div>
       </div>
     </section>
 
@@ -321,11 +338,11 @@
       <h2>Research</h2>
       <div class="entry">
         <div class="head"><h3>Blockchain and AI-Driven Pharmaceutical Supply Chain Framework for Secure Drug Traceability and Transaction Anomaly Detection</h3></div>
-        <p class="authors">Group project · 2026 – present · Poster and proposal presented<br>M.R.T. Gimhan, <b>P.I. Ihalavithana</b>, N. Farook · Supervisor: Prof. E.M.U.W.J.B. Ekanayake, AIDICA Lab</p>
+        <p class="authors" data-one="Group project · 2026 – present · Poster and proposal presented&lt;br>With M.R.T. Gimhan and N. Farook · Supervisor: Prof. E.M.U.W.J.B. Ekanayake, AIDICA Lab">Group project · 2026 – present · Poster and proposal presented<br>M.R.T. Gimhan, <b>P.I. Ihalavithana</b>, N. Farook · Supervisor: Prof. E.M.U.W.J.B. Ekanayake, AIDICA Lab</p>
         <ul>
-          <li><b>Problem:</b> paper records can be forged; in 2023 about 22,500 substandard immunoglobulin vials reached Sri Lankan state hospitals.</li>
-          <li><b>Proposed solution:</b> a <b>Hyperledger Fabric</b> ledger with GS1 identifiers, plus anomaly detection on transactions that alerts people for review.</li>
-          <li><b>My role (AI lead):</b> data preparation, feature engineering, and developing and validating the <b>Isolation Forest</b> and <b>Autoencoder</b> models, measured by precision, recall, F1 and AUC.</li>
+          <li class="long"><b>Problem:</b> paper records can be forged; in 2023 about 22,500 substandard immunoglobulin vials reached Sri Lankan state hospitals.</li>
+          <li data-one="&lt;b>Proposed:&lt;/b> a &lt;b>Hyperledger Fabric&lt;/b> ledger with anomaly detection, against forged paper records in the drug supply."><b>Proposed solution:</b> a <b>Hyperledger Fabric</b> ledger with GS1 identifiers, plus anomaly detection on transactions that alerts people for review.</li>
+          <li data-one="&lt;b>My role (AI lead):&lt;/b> data preparation, then developing and validating the &lt;b>Isolation Forest&lt;/b> and &lt;b>Autoencoder&lt;/b> models."><b>My role (AI lead):</b> data preparation, feature engineering, and developing and validating the <b>Isolation Forest</b> and <b>Autoencoder</b> models, measured by precision, recall, F1 and AUC.</li>
         </ul>
       </div>
     </section>
@@ -334,20 +351,20 @@
       <h2>Other Work</h2>
       <div class="entry">
         <div class="head"><h3>Portfolio and Free Study Guide <a href="https://induwara-ihalavithana.vercel.app/en/guide">Open</a></h3><span class="when">Individual project · Oct – Dec 2026</span></div>
-        <p class="ps">My website, with a free study guide of what I have been studying.</p>
+        <p class="ps" data-one="31 slide decks and 358 topics with quizzes, in three languages (Next.js 16).">My website, with a free study guide of what I have been studying.</p>
         <ul>
-          <li><b>31 slide decks and 358 topics</b> with quizzes, on full-stack, AI, machine learning and deep learning.</li>
-          <li>Available in <b>three languages</b>, with automated tests and CI.</li>
+          <li class="long"><b>31 slide decks and 358 topics</b> with quizzes, on full-stack, AI, machine learning and deep learning.</li>
+          <li class="long">Available in <b>three languages</b>, with automated tests and CI.</li>
         </ul>
-        <div class="stack"><b>Stack</b>Next.js 16 · TypeScript · Tailwind · MDX · Vercel</div>
+        <div class="stack long"><b>Stack</b>Next.js 16 · TypeScript · Tailwind · MDX · Vercel</div>
       </div>
       <div class="entry">
-        <div class="head"><h3>Network Automation Lab <a href="https://github.com/InduwaraIhalavithana/Network-Automation-Lab">GitHub</a></h3><span class="when">Individual project · Nov 2026</span></div>
-        <p class="ps">Configuring servers one by one is slow and error-prone.</p>
+        <div class="head"><h3>Network Automation Lab <a href="https://github.com/InduwaraIhalavithana/Network-Automation-Lab">GitHub</a></h3><span class="when">Group project · Nov 2026</span></div>
+        <p class="ps" data-one="An idempotent Ansible playbook that sets server IPs and DNS over SSH.">Configuring servers one by one is slow and error-prone.</p>
         <ul>
-          <li>Wrote an idempotent <b>Ansible</b> playbook that sets IPs and DNS over SSH, and compared it with manual setup in Netplan.</li>
+          <li class="long">Wrote an idempotent <b>Ansible</b> playbook that sets IPs and DNS over SSH, and compared it with manual setup in Netplan.</li>
         </ul>
-        <div class="stack"><b>Stack</b>Ansible · Ubuntu Server · Netplan · VirtualBox · SSH</div>
+        <div class="stack long"><b>Stack</b>Ansible · Ubuntu Server · Netplan · VirtualBox · SSH</div>
       </div>
     </section>
 
@@ -357,8 +374,14 @@
         <div class="referee">
           <h3>Ms. D M A Sewwandi</h3>
           <p>Lecturer (Probationary) · SmartAgri project supervisor</p>
-          <p>Department of Computer Science and Informatics, Faculty of Applied Sciences, Uva Wellassa University of Sri Lanka</p>
+          <p data-one="Dept. of Computer Science and Informatics, Uva Wellassa University">Department of Computer Science and Informatics, Faculty of Applied Sciences, Uva Wellassa University of Sri Lanka</p>
           <p data-ref="sewwandi">Contact details available on request</p>
+        </div>
+        <div class="referee">
+          <h3>Mr. Nisal Thiwanka Nandasena</h3>
+          <p>Lecturer (Probationary) · Sharing Excess project supervisor</p>
+          <p data-one="Dept. of Computer Science and Informatics, Uva Wellassa University">Department of Computer Science and Informatics, Faculty of Applied Sciences, Uva Wellassa University of Sri Lanka, Badulla</p>
+          <p data-ref="nisal">Contact details available on request</p>
         </div>
       </div>
     </section>
@@ -367,7 +390,8 @@
 
 <script>
   // Same content as the designed CV, re-ordered into one column for screening software.
-  if (location.search === "?plain") {
+  const mode = new URLSearchParams(location.search);
+  if (mode.has("plain") || mode.has("onepage")) {
     document.body.classList.add("plain-cv");
     const page = document.createElement("style");
     page.textContent = "@page { margin: 8mm 0; }";
@@ -389,7 +413,9 @@
     profile.after(section("Technical Skills", [...side.querySelectorAll(".skill"), ...side2.querySelectorAll(".skill")]));
     const strengths = document.createElement("p");
     strengths.textContent = "Problem solving · AI software solutions · Automated testing · Trilingual interfaces · Teamwork · Communication · Project leadership";
-    profile.after(section("Core Strengths", [strengths]));
+    const core = section("Core Strengths", [strengths]);
+    core.id = "strengths";
+    profile.after(core);
     main.querySelector("#projects").append(...main2.querySelectorAll(".more .entry"));
     main2.querySelector(".more").remove();
     const references = main2.querySelector(".references");
@@ -399,6 +425,27 @@
     for (const a of main.querySelectorAll("h3 a, .course a")) a.textContent = a.href.replace("https://", "");
     side.remove();
     sheets[1].remove();
+  }
+  if (mode.has("onepage")) {
+    document.body.classList.add("one");
+    document.head.insertAdjacentHTML("beforeend", "<style>@page { margin: 0; }</style>");
+    for (const el of document.querySelectorAll("[data-one]")) el.innerHTML = el.dataset.one;
+    for (const el of document.querySelectorAll(".long, #strengths")) el.remove();
+    // Four skill rows instead of eleven.
+    const rows = [...document.querySelectorAll(".skill")];
+    const join = (title, wanted) => {
+      const parts = rows.filter((r) => wanted.includes(r.querySelector("h3").textContent));
+      parts[0].querySelector("h3").textContent = title;
+      parts[0].querySelector("p").textContent = parts.map((r) => r.querySelector("p").textContent).join(", ");
+      const box = parts[0].parentElement;
+      box.append(parts[0]);
+      parts.slice(1).forEach((r) => r.remove());
+    };
+    join("Languages & web", ["Languages", "Frontend", "Backend & APIs"]);
+    join("Data & DevOps", ["Databases", "DevOps & tools", "Process"]);
+    join("AI / ML", ["Machine learning", "Research"]);
+    join("Testing & security", ["Testing", "Security"]);
+    rows.find((r) => r.querySelector("h3").textContent === "Design").remove();
   }
 </script>
 </body>

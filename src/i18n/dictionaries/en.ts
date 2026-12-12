@@ -62,7 +62,7 @@ export const en = {
       },
       "sharing-excess": {
         tagline: "Food and essentials for people in need",
-        context: "Personal project",
+        context: "Group project, later rebuilt individually",
         summary:
           "A website that fights hunger and poverty in Sri Lanka, rebuilt as v3 on Django, HTMX and PostGIS. People give food and everyday essentials (clothes, school supplies, household and baby items) to those who need them most, nearby and free, with no money involved. People in the same district see things first; asking holds the amount for them until the donor answers, and contact details are shared only after a yes. Approved NGOs ask for food for the people they serve and run food drives.",
         highlights: [
