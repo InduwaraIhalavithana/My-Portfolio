@@ -73,7 +73,7 @@ export const caseEn: CaseStudyText = {
         },
         {
           problem: "A long-lived sign-in token kept in browser storage could be read by an injected script.",
-          fix: "It moved into an httpOnly cookie, the short-lived token stays in memory only, and admins can add an authenticator app.",
+          fix: "It moved into an httpOnly cookie, the short-lived token stays in memory only.",
         },
         {
           problem: "Deleting an account also removed the other person's order history.",
