@@ -52,6 +52,7 @@ Wording and facts are kept apart:
 | `src/i18n/dictionaries/si.ts`, `ta.ts` | Sinhala and Tamil text |
 | `src/data/site.ts` | Name, links, photo |
 | `src/data/projects.ts` | Project facts: links, covers, stack, stat values |
+| `src/data/case-studies.ts` | Case-study pages for each project |
 | `src/data/labs.ts` | Lab facts: repo link, cover and slides (in `public/labs`), demo post link, stack |
 | `src/data/research.ts` | Research facts: official title, authors, poster files |
 | `src/data/guide/` | Study guide structure: decks, topics, visuals, quiz answers, tool lists |
