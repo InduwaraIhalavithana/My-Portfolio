@@ -85,7 +85,7 @@ export const en = {
           "Live Q&A with upvotes and organiser moderation, plus anonymous session ratings after the event",
           "GraphQL API in strict layers checked in CI, atomic seat limits in MongoDB, Redis and a background worker",
           "Help on every page: 19 step-by-step guides, searchable answers, and a language switch that keeps your place",
-          "176 API tests, 81 browser tests with accessibility checks, and Lighthouse 90+ on every pull request",
+          "215 API tests, 269 browser test runs with accessibility checks, and Lighthouse 90+ on every pull request",
         ],
         stats: ["Roles", "Backend tests", "Languages"],
       },

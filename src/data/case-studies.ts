@@ -84,16 +84,16 @@ const extras: Record<CaseSlug, Pick<CaseStudy, "tools" | "shots" | "links">> = {
     ],
     shots: { dir: "/case-studies/conferencehub", count: 6, width: 1440, height: 900 },
     links: [
-      { kind: "gallery", href: "https://github.com/InduwaraIhalavithana/Conference-Manager/tree/master/docs/screenshots" },
+      { kind: "gallery", href: "https://github.com/InduwaraIhalavithana/Conference-Manager/tree/main/docs/screenshots" },
       {
         kind: "docs",
-        href: "https://github.com/InduwaraIhalavithana/Conference-Manager/blob/master/docs/FEATURES_AND_TECH.md",
+        href: "https://github.com/InduwaraIhalavithana/Conference-Manager/blob/main/docs/FEATURES_AND_TECH.md",
       },
-      { kind: "decisions", href: "https://github.com/InduwaraIhalavithana/Conference-Manager/tree/master/docs/adr" },
-      { kind: "api", href: "https://github.com/InduwaraIhalavithana/Conference-Manager/blob/master/docs/graphql-schema.md" },
+      { kind: "decisions", href: "https://github.com/InduwaraIhalavithana/Conference-Manager/tree/main/docs/adr" },
+      { kind: "api", href: "https://github.com/InduwaraIhalavithana/Conference-Manager/blob/main/docs/graphql-schema.md" },
       {
         kind: "security",
-        href: "https://github.com/InduwaraIhalavithana/Conference-Manager/blob/master/docs/security-checklist.md",
+        href: "https://github.com/InduwaraIhalavithana/Conference-Manager/blob/main/docs/security-checklist.md",
       },
     ],
   },
