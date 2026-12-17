@@ -64,11 +64,11 @@ const extras: Record<CaseSlug, Pick<CaseStudy, "tools" | "shots" | "links">> = {
     ],
     shots: { dir: "/case-studies/sharing-excess", count: 6, width: 1440, height: 900 },
     links: [
-      { kind: "gallery", href: "https://github.com/InduwaraIhalavithana/Sharing-Excess/tree/master/docs/screenshots" },
-      { kind: "decisions", href: "https://github.com/InduwaraIhalavithana/Sharing-Excess/tree/master/docs/adr" },
-      { kind: "rules", href: "https://github.com/InduwaraIhalavithana/Sharing-Excess/blob/master/docs/rules.md" },
-      { kind: "quality", href: "https://github.com/InduwaraIhalavithana/Sharing-Excess/blob/master/docs/quality.md" },
-      { kind: "security", href: "https://github.com/InduwaraIhalavithana/Sharing-Excess/blob/master/docs/security.md" },
+      { kind: "gallery", href: "https://github.com/InduwaraIhalavithana/Sharing-Excess/tree/main/docs/screenshots" },
+      { kind: "decisions", href: "https://github.com/InduwaraIhalavithana/Sharing-Excess/tree/main/docs/adr" },
+      { kind: "rules", href: "https://github.com/InduwaraIhalavithana/Sharing-Excess/blob/main/docs/rules.md" },
+      { kind: "quality", href: "https://github.com/InduwaraIhalavithana/Sharing-Excess/blob/main/docs/quality.md" },
+      { kind: "security", href: "https://github.com/InduwaraIhalavithana/Sharing-Excess/blob/main/docs/security.md" },
     ],
   },
   conferencehub: {
