@@ -77,7 +77,7 @@ export function ProjectSlideshow({ slides, labels }: ProjectSlideshowProps) {
             >
               <ChevronLeft className="size-4" />
             </button>
-            <div className="flex gap-1.5">
+            <div className="flex">
               {slides.map((s, i) => (
                 <button
                   key={s.src}
@@ -85,11 +85,16 @@ export function ProjectSlideshow({ slides, labels }: ProjectSlideshowProps) {
                   onClick={() => go(i)}
                   aria-label={`${labels.show} ${i + 1} / ${count}`}
                   aria-current={i === index}
-                  className={cn(
-                    "h-2 rounded-full transition-all",
-                    i === index ? "w-5 bg-primary" : "w-2 bg-muted-foreground/30 hover:bg-muted-foreground/60",
-                  )}
-                />
+                  // 24 px tap area (WCAG target size); the visible dot stays small.
+                  className="group grid h-6 min-w-6 place-items-center"
+                >
+                  <span
+                    className={cn(
+                      "h-2 rounded-full transition-all",
+                      i === index ? "w-5 bg-primary" : "w-2 bg-muted-foreground/30 group-hover:bg-muted-foreground/60",
+                    )}
+                  />
+                </button>
               ))}
             </div>
             <button
