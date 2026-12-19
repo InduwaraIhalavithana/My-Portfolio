@@ -16,13 +16,11 @@ export type Slide = {
 
 type ProjectSlideshowProps = {
   slides: Slide[];
-  accentText: string;
-  accentDot: string;
   labels: { previous: string; next: string; show: string };
 };
 
 // One slide is mounted at a time, so only the image on screen is downloaded.
-export function ProjectSlideshow({ slides, accentText, accentDot, labels }: ProjectSlideshowProps) {
+export function ProjectSlideshow({ slides, labels }: ProjectSlideshowProps) {
   const [index, setIndex] = useState(0);
   const touchX = useRef<number | null>(null);
   const count = slides.length;
@@ -48,7 +46,7 @@ export function ProjectSlideshow({ slides, accentText, accentDot, labels }: Proj
         touchX.current = null;
       }}
     >
-      <div className="relative aspect-video overflow-hidden rounded-2xl border bg-[#0b1220] shadow-lg">
+      <div className="relative aspect-video overflow-hidden rounded-md border bg-[#0b1220]">
         <Image
           key={slide.src}
           src={slide.src}
@@ -57,14 +55,16 @@ export function ProjectSlideshow({ slides, accentText, accentDot, labels }: Proj
           sizes="(min-width: 1536px) 640px, (min-width: 1024px) 45vw, 100vw"
           className={cn(
             "animate-in fade-in duration-300",
-            slide.fit === "cover" ? "object-cover transition-transform duration-700 group-hover:scale-105" : "object-contain",
+            slide.fit === "cover"
+              ? "object-cover transition-transform duration-700 group-hover:scale-105"
+              : "object-contain",
           )}
         />
       </div>
 
       {/* Arrows sit beside the dots, not on the image, so they never cover the artwork's own text. */}
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
-        <p className={cn("min-h-5 min-w-0 text-sm font-medium", accentText)} aria-live="polite">
+        <p className={"min-h-5 min-w-0 text-sm font-medium text-primary"} aria-live="polite">
           {slide.caption ?? " "}
         </p>
         {count > 1 && (
@@ -73,7 +73,7 @@ export function ProjectSlideshow({ slides, accentText, accentDot, labels }: Proj
               type="button"
               onClick={() => go(index - 1)}
               aria-label={labels.previous}
-              className="grid size-8 place-items-center rounded-full border bg-background/60 text-muted-foreground transition hover:bg-background hover:text-foreground"
+              className="grid size-8 place-items-center rounded-md border bg-card text-muted-foreground transition hover:text-foreground"
             >
               <ChevronLeft className="size-4" />
             </button>
@@ -87,7 +87,7 @@ export function ProjectSlideshow({ slides, accentText, accentDot, labels }: Proj
                   aria-current={i === index}
                   className={cn(
                     "h-2 rounded-full transition-all",
-                    i === index ? cn("w-5", accentDot) : "w-2 bg-muted-foreground/30 hover:bg-muted-foreground/60",
+                    i === index ? "w-5 bg-primary" : "w-2 bg-muted-foreground/30 hover:bg-muted-foreground/60",
                   )}
                 />
               ))}
@@ -96,7 +96,7 @@ export function ProjectSlideshow({ slides, accentText, accentDot, labels }: Proj
               type="button"
               onClick={() => go(index + 1)}
               aria-label={labels.next}
-              className="grid size-8 place-items-center rounded-full border bg-background/60 text-muted-foreground transition hover:bg-background hover:text-foreground"
+              className="grid size-8 place-items-center rounded-md border bg-card text-muted-foreground transition hover:text-foreground"
             >
               <ChevronRight className="size-4" />
             </button>

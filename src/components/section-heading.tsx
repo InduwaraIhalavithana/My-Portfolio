@@ -1,18 +1,18 @@
 import type { ReactNode } from "react";
-import { Reveal } from "@/components/reveal";
 
 type SectionHeadingProps = {
-  eyebrow: string;
   title: string;
   children?: ReactNode;
 };
 
-export function SectionHeading({ eyebrow, title, children }: SectionHeadingProps) {
+// Big tight title on the left, the short intro beside it on wide screens. Fades up as it scrolls into view.
+export function SectionHeading({ title, children }: SectionHeadingProps) {
   return (
-    <Reveal className="mb-10 max-w-2xl">
-      <p className="font-mono text-sm font-medium tracking-wide text-primary uppercase">{eyebrow}</p>
-      <h2 className="mt-2 text-3xl font-bold sm:text-4xl">{title}</h2>
-      {children && <p className="mt-3 text-lg text-muted-foreground">{children}</p>}
-    </Reveal>
+    <div className="reveal mb-10 grid gap-5 lg:mb-14 lg:grid-cols-12 lg:items-end lg:gap-12">
+      <div className="lg:col-span-7">
+        <h2 className="display-title">{title}</h2>
+      </div>
+      {children && <p className="max-w-xl text-lg leading-relaxed text-muted-foreground lg:col-span-5">{children}</p>}
+    </div>
   );
 }

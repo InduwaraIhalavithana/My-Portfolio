@@ -46,8 +46,8 @@ export function LanguageSwitcher({ lang, label, path = "" }: LanguageSwitcherPro
     <div ref={ref} className="relative">
       <Button
         variant="ghost"
-        className="gap-1.5 px-2.5"
-        aria-label={label}
+        className="gap-1.5 rounded-full px-3"
+        aria-label={`${label}: ${localeNames[lang]}`}
         aria-haspopup="listbox"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}

@@ -4,29 +4,24 @@ import { cn } from "@/lib/utils";
 import { OWNER_AUTHOR, research } from "@/data/research";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import { ProjectSlideshow } from "@/components/project-slideshow";
-import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
 import { Button } from "@/components/ui/button";
-
-const objectiveColors = ["bg-conf", "bg-agri", "bg-spark", "bg-share"];
 
 export function Research({ dict }: { dict: Dictionary }) {
   const t = dict.research;
 
   return (
-    <section id="research" className="scroll-mt-20 py-20">
+    <section id="research" className="scroll-mt-16 py-20 lg:py-32">
       <div className="container-page">
-        <SectionHeading eyebrow={t.eyebrow} title={t.title}>
-          {t.intro}
-        </SectionHeading>
+        <SectionHeading title={t.title}>{t.intro}</SectionHeading>
 
         {research.map((r) => {
           const text = t.items[r.slug];
           return (
-            <Reveal key={r.slug}>
+            <div key={r.slug}>
               {/* min-w-0 lets long Sinhala or Tamil words wrap instead of widening the grid. */}
-              <article className="grid grid-cols-1 overflow-hidden rounded-3xl border bg-card shadow-sm break-words lg:grid-cols-[1.15fr_1fr] [&>*]:min-w-0">
-                <div className="bg-spark/10 p-4 sm:p-6">
+              <article className="grid grid-cols-1 gap-8 break-words lg:grid-cols-12 lg:gap-12 [&>*]:min-w-0">
+                <div className="lg:col-span-7">
                   {/* Sticky, so the slides stay in view beside the longer Sinhala and Tamil text. */}
                   <div className="flex flex-col gap-4 lg:sticky lg:top-20">
                     {/* Proposal presentation slides, as in the Labs section. */}
@@ -37,8 +32,6 @@ export function Research({ dict }: { dict: Dictionary }) {
                         caption: text.slides[i],
                         fit: "contain" as const,
                       }))}
-                      accentText="text-spark"
-                      accentDot="bg-spark"
                       labels={{
                         previous: t.previousSlide,
                         next: t.nextSlide,
@@ -47,10 +40,10 @@ export function Research({ dict }: { dict: Dictionary }) {
                     />
 
                     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-                      <div className="rounded-2xl border bg-card p-4">
-                        <h4 className="flex items-center gap-1.5 text-sm font-bold tracking-wide text-muted-foreground uppercase">
-                          <Milestone className="size-4 text-spark" /> {t.progressTitle}
-                        </h4>
+                      <div className="rounded-md border bg-card p-4">
+                        <h3 className="flex items-center gap-1.5 font-heading text-base font-semibold text-foreground">
+                          <Milestone className="size-4 text-primary" /> {t.progressTitle}
+                        </h3>
                         <ol className="mt-2 space-y-2 text-sm">
                           {text.progress.map((step, i) => {
                             const current = i === text.progress.length - 1;
@@ -58,10 +51,10 @@ export function Research({ dict }: { dict: Dictionary }) {
                               <li key={step} className="flex gap-2">
                                 {current ? (
                                   <span className="mt-1 grid size-4 shrink-0 place-items-center">
-                                    <span className="size-2 animate-pulse rounded-full bg-agri" />
+                                    <span className="size-2 animate-pulse rounded-full bg-primary" />
                                   </span>
                                 ) : (
-                                  <CircleCheck className="mt-0.5 size-4 shrink-0 text-agri" />
+                                  <CircleCheck className="mt-0.5 size-4 shrink-0 text-primary" />
                                 )}
                                 <span className={cn(current && "font-semibold")}>{step}</span>
                               </li>
@@ -74,8 +67,7 @@ export function Research({ dict }: { dict: Dictionary }) {
                         href={r.poster.pdf}
                         target="_blank"
                         rel="noreferrer"
-                        className="group flex gap-4 rounded-2xl border bg-card p-4 transition-shadow hover:shadow-md"
-                        aria-label={t.openPoster}
+                        className="group flex gap-4 rounded-md border bg-card p-4 transition-shadow hover:shadow-md"
                       >
                         <div className="relative aspect-[3/4] w-24 shrink-0 overflow-hidden rounded-lg border shadow sm:w-28">
                           <Image
@@ -87,11 +79,9 @@ export function Research({ dict }: { dict: Dictionary }) {
                           />
                         </div>
                         <div className="flex min-w-0 flex-col">
-                          <span className="text-sm font-bold tracking-wide text-muted-foreground uppercase">
-                            {t.posterAlt}
-                          </span>
+                          <span className="text-sm font-bold text-muted-foreground">{t.posterAlt}</span>
                           <span className="mt-2 text-sm text-muted-foreground">{t.posterNote}</span>
-                          <span className="mt-auto flex items-center gap-1.5 pt-3 text-sm font-medium text-spark">
+                          <span className="mt-auto flex items-center gap-1.5 pt-3 text-sm font-medium text-primary">
                             <Presentation className="size-4 shrink-0" /> {t.viewPoster}
                           </span>
                         </div>
@@ -99,10 +89,10 @@ export function Research({ dict }: { dict: Dictionary }) {
                     </div>
 
                     <div>
-                      <h4 className="text-sm font-bold tracking-wide text-muted-foreground uppercase">{t.techTitle}</h4>
+                      <h3 className="text-sm font-bold text-muted-foreground">{t.techTitle}</h3>
                       <ul className="mt-2 grid gap-2 sm:grid-cols-2">
                         {r.technologies.map((name, i) => (
-                          <li key={name} className="rounded-xl border bg-muted/50 px-3 py-2">
+                          <li key={name} className="rounded-md border bg-card px-3 py-2">
                             <span className="block text-sm font-semibold">{name}</span>
                             <span className="block text-xs text-muted-foreground">{text.technologies[i]}</span>
                           </li>
@@ -112,15 +102,18 @@ export function Research({ dict }: { dict: Dictionary }) {
                   </div>
                 </div>
 
-                <div className="p-6 sm:p-8">
+                <div className="lg:col-span-5">
                   <div className="flex flex-wrap gap-2 text-xs font-semibold">
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-agri/15 px-3 py-1 text-agri">
-                      <span className="size-1.5 animate-pulse rounded-full bg-agri" /> {text.status}
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-primary">
+                      <span className="size-1.5 animate-pulse rounded-full bg-primary" /> {text.status}
                     </span>
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-spark/15 px-3 py-1 text-spark">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-muted px-3 py-1 text-foreground">
                       <FlaskConical className="size-3.5" /> {text.venue}
                     </span>
-                    <span lang="en" className="inline-flex items-center rounded-full bg-conf/15 px-3 py-1 text-conf">
+                    <span
+                      lang="en"
+                      className="inline-flex items-center rounded-full bg-muted px-3 py-1 text-foreground"
+                    >
                       {r.lab}
                     </span>
                   </div>
@@ -151,44 +144,39 @@ export function Research({ dict }: { dict: Dictionary }) {
                     <span className="block">{text.affiliation}</span>
                   </p>
 
-                  <blockquote className="mt-5 flex gap-3 rounded-2xl border-l-4 border-primary bg-primary/5 p-4">
+                  <blockquote className="mt-5 flex gap-3 rounded-md border-l-2 border-primary bg-muted/50 p-4">
                     <Quote className="size-5 shrink-0 text-primary" />
                     <p className="italic">{text.question}</p>
                   </blockquote>
 
-                  <div className="mt-4 flex gap-3 rounded-2xl border bg-spark/10 p-4">
-                    <UserRound className="mt-0.5 size-5 shrink-0 text-spark" />
+                  <div className="mt-4 flex gap-3 rounded-md border bg-card p-4">
+                    <UserRound className="mt-0.5 size-5 shrink-0 text-primary" />
                     <div>
-                      <h4 className="text-sm font-bold tracking-wide text-muted-foreground uppercase">{t.roleTitle}</h4>
+                      <h4 className="text-sm font-bold text-muted-foreground">{t.roleTitle}</h4>
                       <p className="mt-1 text-sm leading-relaxed">{text.role}</p>
                     </div>
                   </div>
 
                   <div className="mt-6 grid gap-6 md:grid-cols-2">
                     <div>
-                      <h4 className="text-sm font-bold tracking-wide text-muted-foreground uppercase">
-                        {t.problemTitle}
-                      </h4>
+                      <h4 className="text-sm font-bold text-muted-foreground">{t.problemTitle}</h4>
                       <ul className="mt-2 space-y-2 text-sm">
                         {text.problem.map((p) => (
                           <li key={p} className="flex gap-2">
-                            <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-destructive" />
+                            <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-muted-foreground" />
                             {p}
                           </li>
                         ))}
                       </ul>
                     </div>
                     <div>
-                      <h4 className="text-sm font-bold tracking-wide text-muted-foreground uppercase">
-                        {t.objectivesTitle}
-                      </h4>
+                      <h4 className="text-sm font-bold text-muted-foreground">{t.objectivesTitle}</h4>
                       <ol className="mt-2 space-y-2 text-sm">
                         {text.objectives.map((o, i) => (
                           <li key={o} className="flex gap-2">
                             <span
                               className={cn(
-                                "grid size-5 shrink-0 place-items-center rounded-full text-[11px] font-bold text-white",
-                                objectiveColors[i % objectiveColors.length],
+                                "grid size-5 shrink-0 place-items-center rounded-full bg-primary text-[11px] font-bold text-primary-foreground",
                               )}
                             >
                               {i + 1}
@@ -209,7 +197,7 @@ export function Research({ dict }: { dict: Dictionary }) {
                   </div>
                 </div>
               </article>
-            </Reveal>
+            </div>
           );
         })}
       </div>

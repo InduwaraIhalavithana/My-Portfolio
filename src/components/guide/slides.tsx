@@ -32,7 +32,7 @@ function Bubble({ emoji, color, size = "lg" }: { emoji: string; color: GuideSect
   return (
     <motion.div
       className={cn(
-        "grid shrink-0 place-items-center rounded-3xl",
+        "grid shrink-0 place-items-center rounded-md",
         deckStyle[color].soft,
         size === "lg" ? "size-28 text-6xl sm:size-36 sm:text-7xl" : "size-16 text-4xl sm:size-20 sm:text-5xl",
       )}
@@ -62,7 +62,7 @@ export function CoverSlide({
 }) {
   const s = deckStyle[deck.color];
   return (
-    <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+    <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
       <div>
         <Rise>
           <p className={cn("font-mono text-sm font-bold tracking-wide uppercase", s.text)}>
@@ -70,7 +70,9 @@ export function CoverSlide({
           </p>
         </Rise>
         <Rise i={1}>
-          <h1 className="mt-2 text-3xl leading-tight font-bold wrap-break-word min-[480px]:text-4xl sm:text-5xl">{text.title}</h1>
+          <h1 className="mt-2 text-3xl leading-tight font-bold wrap-break-word min-[480px]:text-4xl sm:text-5xl">
+            {text.title}
+          </h1>
         </Rise>
         <Rise i={2}>
           <p className="mt-3 text-lg text-muted-foreground">{text.intro}</p>
@@ -78,7 +80,7 @@ export function CoverSlide({
         {text.character && (
           <Rise i={3} className="mt-6 flex items-center gap-4">
             <Bubble emoji={deck.emoji} color={deck.color} size="md" />
-            <div className={cn("relative rounded-2xl border-2 bg-card p-4", s.border)}>
+            <div className={cn("relative rounded-md border-2 bg-card p-4", s.border)}>
               <p className={cn("text-xs font-bold tracking-wide uppercase", s.text)}>
                 {ui.meet}: {text.character.name}
               </p>
@@ -88,17 +90,17 @@ export function CoverSlide({
         )}
       </div>
       <Rise i={3}>
-        <div className={cn("rounded-3xl border p-5", s.softer)}>
+        <div className={cn("rounded-md border p-5", s.softer)}>
           <p className="mb-3 text-sm font-bold">
             {ui.youWillLearn} · {fill(ui.slides, { count: deck.topics.length })}
           </p>
-          <ol className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+          <ol className="grid grid-cols-[minmax(0,1fr)] gap-1.5 sm:grid-cols-2">
             {deck.topics.map((t, i) => (
               <li key={t.id}>
                 <button
                   type="button"
                   onClick={() => onJump(i)}
-                  className="flex w-full items-center gap-2 rounded-lg bg-card px-2.5 py-1.5 text-left text-sm transition-all hover:-translate-y-0.5 hover:shadow-md"
+                  className="flex w-full items-center gap-2 rounded-md bg-card px-2.5 py-1.5 text-left text-sm transition-colors hover:bg-accent"
                 >
                   <span aria-hidden className="text-base">
                     {t.emoji}
@@ -128,13 +130,26 @@ function topicVisual({ topic, text, color }: { topic: GuideTopic; text: TopicTex
   return null;
 }
 
-function CompareCards({ names, notes, color }: { names: readonly string[]; notes: readonly string[]; color: GuideSection["color"] }) {
-  const tones = ["bg-conf/10 border-conf/40", "bg-share/10 border-share/40", "bg-spark/10 border-spark/40", "bg-agri/10 border-agri/40", "bg-primary/10 border-primary/40"];
+function CompareCards({
+  names,
+  notes,
+  color,
+}: {
+  names: readonly string[];
+  notes: readonly string[];
+  color: GuideSection["color"];
+}) {
+  const tones = ["bg-primary/10 border-primary/40", "bg-muted/60 border-border"];
   return (
-    <div className={cn("grid grid-cols-1 gap-2", names.length === 2 ? "sm:grid-cols-2" : names.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2")}>
+    <div
+      className={cn(
+        "grid grid-cols-[minmax(0,1fr)] gap-2",
+        names.length === 2 ? "sm:grid-cols-2" : names.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2",
+      )}
+    >
       {names.map((n, i) => (
         <Rise key={n} i={i + 2}>
-          <div className={cn("h-full rounded-xl border-2 p-3", tones[i % tones.length])}>
+          <div className={cn("h-full rounded-md border-2 p-3", tones[i % tones.length])}>
             <p className={cn("font-mono text-sm font-bold", deckStyle[color].text)}>{n}</p>
             <p className="mt-1 text-sm leading-relaxed">{notes[i]}</p>
           </div>
@@ -145,12 +160,22 @@ function CompareCards({ names, notes, color }: { names: readonly string[]; notes
 }
 
 /** A big illustrated analogy, for slides that have no diagram. */
-function PictureCard({ emoji, label, analogy, color }: { emoji: string; label: string; analogy: string; color: GuideSection["color"] }) {
+function PictureCard({
+  emoji,
+  label,
+  analogy,
+  color,
+}: {
+  emoji: string;
+  label: string;
+  analogy: string;
+  color: GuideSection["color"];
+}) {
   const s = deckStyle[color];
   const reduce = useReducedMotion();
   return (
     <Rise i={1}>
-      <figure className={cn("relative overflow-hidden rounded-2xl border p-6 text-center", s.softer)}>
+      <figure className={cn("relative overflow-hidden rounded-md border p-6 text-center", s.softer)}>
         <div aria-hidden className={cn("absolute -bottom-12 -left-12 size-40 rounded-full", s.soft)} />
         <div aria-hidden className={cn("absolute -top-10 -right-10 size-28 rounded-full", s.soft)} />
         <motion.div
@@ -158,7 +183,11 @@ function PictureCard({ emoji, label, analogy, color }: { emoji: string; label: s
           className="relative text-7xl sm:text-8xl"
           initial={reduce ? false : { scale: 0.5, rotate: -10, opacity: 0 }}
           animate={reduce ? { opacity: 1 } : { scale: 1, rotate: 0, opacity: 1, y: [0, -8, 0] }}
-          transition={{ duration: 0.6, delay: 0.15, y: { duration: 3.5, repeat: Infinity, ease: "easeInOut", delay: 0.8 } }}
+          transition={{
+            duration: 0.6,
+            delay: 0.15,
+            y: { duration: 3.5, repeat: Infinity, ease: "easeInOut", delay: 0.8 },
+          }}
         >
           {emoji}
         </motion.div>
@@ -204,7 +233,12 @@ export function TopicSlide({
             <span className={cn("font-mono text-xs font-bold", s.text)}>
               {index + 1}/{total}
             </span>
-            <span className={cn("rounded-full border px-2 py-0.5 text-[0.7rem] font-semibold", priorityStyle[topic.priority])}>
+            <span
+              className={cn(
+                "rounded-full border px-2 py-0.5 text-[0.7rem] font-semibold",
+                priorityStyle[topic.priority],
+              )}
+            >
               {ui.priority[topic.priority]}
             </span>
           </div>
@@ -213,11 +247,11 @@ export function TopicSlide({
         </div>
       </Rise>
 
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
         <div className="space-y-3">
           {hasPicture && (
             <Rise i={1}>
-              <div className={cn("flex gap-3 rounded-2xl p-4", s.soft)}>
+              <div className={cn("flex gap-3 rounded-md p-4", s.soft)}>
                 <Lightbulb className={cn("mt-0.5 size-5 shrink-0", s.text)} />
                 <p className="text-sm leading-relaxed sm:text-base">
                   <span className={cn("font-bold", s.text)}>{ui.analogy}: </span>
@@ -228,10 +262,10 @@ export function TopicSlide({
           )}
           {text.example && (
             <Rise i={2}>
-              <div className="flex gap-3 rounded-2xl border bg-card p-4">
-                <MapPin className="mt-0.5 size-5 shrink-0 text-share" />
+              <div className="flex gap-3 rounded-md border bg-card p-4">
+                <MapPin className="mt-0.5 size-5 shrink-0 text-primary" />
                 <p className="text-sm leading-relaxed sm:text-base">
-                  <span className="font-bold text-share">{ui.example}: </span>
+                  <span className="font-bold text-primary">{ui.example}: </span>
                   {text.example}
                 </p>
               </div>
@@ -239,12 +273,12 @@ export function TopicSlide({
           )}
           {text.use && text.use.length > 0 && (
             <Rise i={3}>
-              <div className="rounded-2xl border bg-card p-4">
-                <p className="text-sm font-bold text-agri">{ui.useWhen}</p>
+              <div className="rounded-md border bg-card p-4">
+                <p className="text-sm font-bold text-primary">{ui.useWhen}</p>
                 <ul className="mt-2 space-y-1.5">
                   {text.use.map((u) => (
                     <li key={u} className="flex gap-2 text-sm leading-relaxed">
-                      <Check className="mt-0.5 size-4 shrink-0 text-agri" strokeWidth={3} />
+                      <Check className="mt-0.5 size-4 shrink-0 text-primary" strokeWidth={3} />
                       {u}
                     </li>
                   ))}
@@ -257,13 +291,13 @@ export function TopicSlide({
         <div className="space-y-3">
           {visual && (
             <Rise i={2}>
-              <div className={cn("rounded-2xl border p-4 sm:p-5", s.softer)}>{visual}</div>
+              <div className={cn("rounded-md border p-4 sm:p-5", s.softer)}>{visual}</div>
             </Rise>
           )}
           {!hasPicture && <PictureCard emoji={topic.emoji} label={ui.analogy} analogy={text.analogy} color={color} />}
           {topic.code && (
             <Rise i={3}>
-              <pre className="overflow-x-auto rounded-2xl bg-zinc-950 p-4 font-mono text-xs leading-relaxed text-zinc-100 sm:text-sm">
+              <pre className="overflow-x-auto rounded-md bg-zinc-950 p-4 font-mono text-xs leading-relaxed text-zinc-100 sm:text-sm">
                 <code>{topic.code}</code>
               </pre>
             </Rise>
@@ -290,10 +324,10 @@ export function ToolboxSlide({ deck, text, ui }: { deck: GuideSection; text: Sec
           <p className="mt-1 text-muted-foreground">{ui.toolboxIntro}</p>
         </div>
       </Rise>
-      <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+      <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {deck.tools.map((name, i) => (
           <Rise key={name} i={i + 1}>
-            <div className="group h-full rounded-2xl border bg-card p-4 transition-all hover:-translate-y-0.5 hover:shadow-md">
+            <div className="group h-full rounded-md border bg-card p-4">
               <p className={cn("font-mono text-base font-bold", s.text)}>{name}</p>
               <dl className="mt-2 space-y-1.5 text-sm">
                 <div>
@@ -301,7 +335,7 @@ export function ToolboxSlide({ deck, text, ui }: { deck: GuideSection; text: Sec
                   <dd className="leading-relaxed">{box.rows[i]?.best}</dd>
                 </div>
                 <div>
-                  <dt className="text-xs font-bold text-agri uppercase">{ui.pickWhen}</dt>
+                  <dt className="text-xs font-bold text-primary uppercase">{ui.pickWhen}</dt>
                   <dd className="leading-relaxed">{box.rows[i]?.pick}</dd>
                 </div>
               </dl>
@@ -310,7 +344,7 @@ export function ToolboxSlide({ deck, text, ui }: { deck: GuideSection; text: Sec
         ))}
       </div>
       <Rise i={deck.tools.length + 1}>
-        <div className={cn("mt-4 rounded-2xl p-4", s.soft)}>
+        <div className={cn("mt-4 rounded-md p-4", s.soft)}>
           <p className={cn("text-sm font-bold", s.text)}>🧭 {ui.howToChoose}</p>
           <ul className="mt-2 space-y-1.5">
             {box.choose.map((c) => (
@@ -338,8 +372,15 @@ export function RecapSlide({ deck, text, ui }: { deck: GuideSection; text: Secti
       <ol className="mt-6 space-y-3">
         {text.recap?.map((line, i) => (
           <Rise key={line} i={i + 1}>
-            <li className="flex items-center gap-4 rounded-2xl border bg-card p-4">
-              <span className={cn("grid size-9 shrink-0 place-items-center rounded-xl font-mono text-sm font-bold text-white", s.bg)}>{i + 1}</span>
+            <li className="flex items-center gap-4 rounded-md border bg-card p-4">
+              <span
+                className={cn(
+                  "grid size-9 shrink-0 place-items-center rounded-md font-mono text-sm font-bold text-primary-foreground",
+                  s.bg,
+                )}
+              >
+                {i + 1}
+              </span>
               <span className="text-base leading-relaxed sm:text-lg">{line}</span>
             </li>
           </Rise>
@@ -380,17 +421,21 @@ export function QuizSlide({
           <h2 className="mt-1 text-2xl font-bold sm:text-3xl">{text.title}</h2>
           <p className="mt-1 text-sm text-muted-foreground">{ui.quizIntro}</p>
         </div>
-        <button type="button" onClick={onSkip} className="text-sm font-semibold text-muted-foreground hover:text-foreground">
+        <button
+          type="button"
+          onClick={onSkip}
+          className="text-sm font-semibold text-muted-foreground hover:text-foreground"
+        >
           {ui.quizSkip} →
         </button>
       </Rise>
-      <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-2">
+      <div className="mt-5 grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-2">
         {questions.map((q, qi) => {
           const p = picked[qi];
           const right = deck.quiz[qi];
           return (
             <Rise key={q.q} i={qi + 1}>
-              <fieldset className="h-full rounded-2xl border bg-card p-4">
+              <fieldset className="h-full rounded-md border bg-card p-4">
                 <legend className="sr-only">{q.q}</legend>
                 <p className="font-semibold">
                   <span className={cn("mr-1 font-mono", s.text)}>{qi + 1}.</span> {q.q}
@@ -405,10 +450,10 @@ export function QuizSlide({
                         disabled={p !== null}
                         onClick={() => choose(qi, oi)}
                         className={cn(
-                          "flex items-center gap-2 rounded-xl border-2 px-3 py-2 text-left text-sm transition-all",
-                          state === "idle" && "border-border hover:-translate-y-0.5 hover:border-primary hover:shadow-sm",
-                          state === "right" && "border-agri bg-agri/15 font-semibold",
-                          state === "wrong" && "border-spark bg-spark/10",
+                          "flex items-center gap-2 rounded-md border-2 px-3 py-2 text-left text-sm transition-all",
+                          state === "idle" && "border-border hover:border-primary",
+                          state === "right" && "border-primary bg-primary/15 font-semibold",
+                          state === "wrong" && "border-destructive bg-destructive/10",
                           state === "dim" && "border-transparent opacity-50",
                         )}
                       >
@@ -416,15 +461,23 @@ export function QuizSlide({
                           {"ABCD"[oi]}
                         </span>
                         <span className="flex-1">{o}</span>
-                        {state === "right" && <CheckCircle2 className="size-4 text-agri" />}
-                        {state === "wrong" && <XCircle className="size-4 text-spark" />}
+                        {state === "right" && <CheckCircle2 className="size-4 text-primary" />}
+                        {state === "wrong" && <XCircle className="size-4 text-destructive" />}
                       </button>
                     );
                   })}
                 </div>
                 {p !== null && (
-                  <motion.p initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} className="mt-3 text-sm leading-relaxed" role="status">
-                    <span className={cn("font-bold", p === right ? "text-agri" : "text-spark")}>{p === right ? ui.correct : ui.wrong}</span> {q.why}
+                  <motion.p
+                    initial={{ opacity: 0, y: -4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="mt-3 text-sm leading-relaxed"
+                    role="status"
+                  >
+                    <span className={cn("font-bold", p === right ? "text-primary" : "text-destructive")}>
+                      {p === right ? ui.correct : ui.wrong}
+                    </span>{" "}
+                    {q.why}
                   </motion.p>
                 )}
               </fieldset>
@@ -433,8 +486,16 @@ export function QuizSlide({
         })}
       </div>
       {done && (
-        <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="mt-5 flex flex-wrap items-center justify-center gap-3 text-center">
-          <button type="button" onClick={() => setPicked(questions.map(() => null))} className="inline-flex items-center gap-1.5 rounded-full border px-4 py-1.5 text-sm font-semibold hover:bg-accent">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          className="mt-5 flex flex-wrap items-center justify-center gap-3 text-center"
+        >
+          <button
+            type="button"
+            onClick={() => setPicked(questions.map(() => null))}
+            className="inline-flex items-center gap-1.5 rounded-md border px-4 py-1.5 text-sm font-semibold hover:bg-accent"
+          >
             <RotateCcw className="size-4" /> {ui.retry}
           </button>
         </motion.div>
@@ -486,12 +547,21 @@ export function FinishSlide({
       </Rise>
       <Rise i={4} className="mt-6 flex flex-wrap justify-center gap-3">
         {next && (
-          <Link href={`/${lang}/guide/${next.id}`} className={cn("inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-semibold text-white shadow-md transition-transform hover:-translate-y-0.5", s.bg)}>
+          <Link
+            href={`/${lang}/guide/${next.id}`}
+            className={cn(
+              "inline-flex items-center gap-2 rounded-md px-5 py-2.5 font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5",
+              s.bg,
+            )}
+          >
             {ui.nextDeck}: <span aria-hidden>{next.emoji}</span> {next.title}
             <ArrowRight className="size-4" />
           </Link>
         )}
-        <Link href={`/${lang}/guide#decks`} className="inline-flex items-center gap-2 rounded-full border px-5 py-2.5 font-semibold hover:bg-accent">
+        <Link
+          href={`/${lang}/guide#decks`}
+          className="inline-flex items-center gap-2 rounded-md border px-5 py-2.5 font-semibold hover:bg-accent"
+        >
           {ui.allDecks}
         </Link>
       </Rise>

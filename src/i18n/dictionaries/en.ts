@@ -26,17 +26,18 @@ export const en = {
     downloadCv: "Download CV",
   },
   hero: {
-    greeting: "Hi, I'm",
     role: "Full-stack & AI/ML engineer",
-    tagline:
-      "I find problems that affect people's lives and build software to solve them: full-stack platforms for farming and food sharing, in English, Sinhala and Tamil, and AI research for safer medicine.",
+    phrases: [
+      "Full-stack platforms for farmers, donors and organisers",
+      "AI research for safer medicine",
+      "Software in English, Sinhala and Tamil",
+    ],
     seeProjects: "See my projects",
     portraitAlt: "Portrait of Induwara Ihalavithana",
     stats: ["Full-stack platforms", "Languages in every app", "Tests in one project", "User roles designed"],
   },
   projects: {
     fullStory: "Read the full story",
-    eyebrow: "Featured work",
     title: "Platforms I've built end to end",
     intro:
       "Each one has a database, an API, a web frontend, role-based dashboards, tests and CI, and works in English, Sinhala and Tamil.",
@@ -93,7 +94,6 @@ export const en = {
   },
   labs: {
     fullStory: "Read the full story",
-    eyebrow: "Hands-on labs",
     title: "Labs and demos",
     intro: "Smaller, focused builds where I practise infrastructure and system administration on real machines.",
     sourceCode: "Lab files",
@@ -131,7 +131,6 @@ export const en = {
     },
   },
   skills: {
-    eyebrow: "Toolbox",
     title: "What I work with",
     intro: "Every item here is used in at least one of the projects or labs above.",
     groups: {
@@ -143,7 +142,6 @@ export const en = {
     },
   },
   research: {
-    eyebrow: "Research",
     title: "Research work",
     intro:
       "Where AI meets real-world systems: my current research applies machine learning and blockchain to keep counterfeit medicine out of Sri Lanka's supply chain.",
@@ -205,7 +203,6 @@ export const en = {
     },
   },
   guideTeaser: {
-    eyebrow: "Free study guide",
     title: "Want to become an engineer? Start here.",
     intro:
       "Free slide decks for students who want to become full-stack or AI/ML engineers. Every important topic, from the basics to the hard parts, explained in plain words with real-life examples, diagrams and short quizzes.",
@@ -214,7 +211,6 @@ export const en = {
     sampleLabel: "Example topics",
   },
   about: {
-    eyebrow: "About me",
     title: "I see a problem. I build the solution.",
     p1Start:
       "I became a software engineer to help people. I see what is happening in the world and in my own country, people struggling with problems that should not exist, and I keep asking the same question: ",
