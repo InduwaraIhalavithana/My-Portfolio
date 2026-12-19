@@ -51,7 +51,7 @@ export function Research({ dict }: { dict: Dictionary }) {
                               <li key={step} className="flex gap-2">
                                 {current ? (
                                   <span className="mt-1 grid size-4 shrink-0 place-items-center">
-                                    <span className="size-2 animate-pulse rounded-full bg-primary" />
+                                    <span className="size-2 animate-pulse motion-reduce:animate-none rounded-full bg-primary" />
                                   </span>
                                 ) : (
                                   <CircleCheck className="mt-0.5 size-4 shrink-0 text-primary" />
@@ -105,7 +105,7 @@ export function Research({ dict }: { dict: Dictionary }) {
                 <div className="lg:col-span-5">
                   <div className="flex flex-wrap gap-2 text-xs font-semibold">
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-primary">
-                      <span className="size-1.5 animate-pulse rounded-full bg-primary" /> {text.status}
+                      <span className="size-1.5 animate-pulse motion-reduce:animate-none rounded-full bg-primary" /> {text.status}
                     </span>
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-muted px-3 py-1 text-foreground">
                       <FlaskConical className="size-3.5" /> {text.venue}
