@@ -3,7 +3,6 @@ import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { SideRails } from "@/components/side-rails";
 import { About } from "@/components/sections/about";
 import { Contact } from "@/components/sections/contact";
 import { GuideTeaser } from "@/components/sections/guide-teaser";
@@ -21,9 +20,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   return (
     <>
       <SiteHeader lang={lang} nav={dict.nav} />
-      <SideRails nav={dict.nav} location={dict.common.location} />
       <main className="flex-1">
-        <Hero dict={dict} />
+        <Hero dict={dict} lang={lang} />
         <Projects dict={dict} lang={lang} />
         <Labs dict={dict} lang={lang} />
         <Skills dict={dict} />

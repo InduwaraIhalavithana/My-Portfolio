@@ -31,7 +31,6 @@ export const guideEn: GuideText = {
       "Free slide decks on everything you need to know to become a full-stack, AI, ML or deep learning engineer, from the fundamentals to the hard parts. Pictures, diagrams, real scenarios and quizzes.",
   },
   ui: {
-    eyebrow: "Free presentation series",
     title: "What you need to know to become a full-stack or AI/ML engineer",
     intro:
       "31 short slide decks that take you from the fundamentals to the hard parts. Every idea comes with a picture, a real scenario and when to use it, and every deck ends with a recap and a quick quiz.",
@@ -81,7 +80,6 @@ export const guideEn: GuideText = {
     howToChoose: "How to choose",
   },
   paths: {
-    eyebrow: "Start here",
     title: "Pick your path",
     intro: "Four common roles. Read what each one does, then follow its learning order from left to right.",
     roadmapTitle: "Learning order",
@@ -117,7 +115,6 @@ export const guideEn: GuideText = {
     labels: { does: "What they do", builds: "What they build", key: "Key skills", steps: "Learning order" },
   },
   practice: {
-    eyebrow: "Practice",
     title: "Build to learn",
     intro: "Reading is step one. You really learn a topic when you build something with it. Pick a project at your level.",
     levels: { beginner: "Beginner", intermediate: "Intermediate", advanced: "Job-ready" },

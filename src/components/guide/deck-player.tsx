@@ -98,7 +98,16 @@ export function DeckPlayer({ lang, deck, number, text, topics, ui, next }: DeckP
     slide = <CoverSlide deck={deck} number={number} text={text} topics={topics} ui={ui} onJump={(t) => go(t + 1)} />;
   } else if (index <= deck.topics.length) {
     const t = deck.topics[index - 1];
-    slide = <TopicSlide topic={t} text={topics[t.id]} color={deck.color} index={index - 1} total={deck.topics.length} ui={ui} />;
+    slide = (
+      <TopicSlide
+        topic={t}
+        text={topics[t.id]}
+        color={deck.color}
+        index={index - 1}
+        total={deck.topics.length}
+        ui={ui}
+      />
+    );
   } else if (index === total - 4) {
     slide = <ToolboxSlide deck={deck} text={text} ui={ui} />;
   } else if (index === total - 3) {
@@ -112,12 +121,21 @@ export function DeckPlayer({ lang, deck, number, text, topics, ui, next }: DeckP
   return (
     <div ref={top} className="scroll-mt-16">
       {/* Progress bar */}
-      <div className="sticky top-16 z-30 border-b bg-background/85 backdrop-blur-lg">
+      <div className="sticky top-[4.75rem] z-30 border-b bg-background/85 backdrop-blur-lg">
         <div className="h-1.5 bg-muted">
-          <motion.div className={cn("h-full", s.bg)} initial={false} animate={{ width: `${((index + 1) / total) * 100}%` }} transition={{ duration: 0.4 }} />
+          <motion.div
+            className={cn("h-full", s.bg)}
+            initial={false}
+            animate={{ width: `${((index + 1) / total) * 100}%` }}
+            transition={{ duration: 0.4 }}
+          />
         </div>
         <div className="container-page flex h-12 items-center justify-between gap-2">
-          <Link href={`/${lang}/guide#decks`} className="inline-flex items-center gap-1.5 text-sm font-semibold text-muted-foreground hover:text-foreground">
+          <Link
+            href={`/${lang}/guide#decks`}
+            aria-label={ui.allDecks}
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-muted-foreground hover:text-foreground"
+          >
             <LayoutGrid className="size-4" />
             <span className="hidden sm:inline">{ui.allDecks}</span>
           </Link>
@@ -125,13 +143,15 @@ export function DeckPlayer({ lang, deck, number, text, topics, ui, next }: DeckP
             <span aria-hidden>{deck.emoji}</span> {text.title}
           </p>
           <div className="flex items-center gap-2">
-            <span className="hidden font-mono text-xs text-muted-foreground sm:inline">{fill(ui.slideOf, { n: index + 1, total })}</span>
+            <span className="hidden font-mono text-xs text-muted-foreground sm:inline">
+              {fill(ui.slideOf, { n: index + 1, total })}
+            </span>
             <button
               type="button"
               onClick={() => setOutline((v) => !v)}
               aria-expanded={outline}
               aria-label={ui.outline}
-              className="grid size-8 place-items-center rounded-lg hover:bg-accent"
+              className="grid size-8 place-items-center rounded-full hover:bg-accent"
             >
               {outline ? <X className="size-4" /> : <ListOrdered className="size-4" />}
             </button>
@@ -146,7 +166,10 @@ export function DeckPlayer({ lang, deck, number, text, topics, ui, next }: DeckP
                     type="button"
                     onClick={() => go(i)}
                     aria-current={i === index ? "step" : undefined}
-                    className={cn("w-full truncate rounded-lg px-2.5 py-1.5 text-left text-sm hover:bg-accent", i === index && cn(s.soft, "font-semibold"))}
+                    className={cn(
+                      "w-full truncate rounded-md px-2.5 py-1.5 text-left text-sm hover:bg-accent",
+                      i === index && cn(s.soft, "font-semibold"),
+                    )}
                   >
                     <span className="mr-1.5 font-mono text-xs text-muted-foreground">{i + 1}</span>
                     {slideLabel(i)}
@@ -160,9 +183,7 @@ export function DeckPlayer({ lang, deck, number, text, topics, ui, next }: DeckP
 
       {/* Slide */}
       <div className="container-page py-6 sm:py-10" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
-        <div className={cn("relative overflow-hidden rounded-[2rem] border bg-card p-5 shadow-xl sm:p-8 lg:p-10", "min-h-[60vh]")}>
-          <div aria-hidden className={cn("pointer-events-none absolute -top-24 -right-24 size-72 rounded-full blur-3xl", s.soft)} />
-          <div aria-hidden className="bg-dots pointer-events-none absolute inset-0 opacity-30" />
+        <div className="relative min-h-[60vh] overflow-hidden rounded-[2rem] border bg-card/80 p-5 shadow-xl shadow-primary/10 backdrop-blur-md sm:p-8 lg:p-10">
           <AnimatePresence mode="wait" initial={false} custom={dir}>
             <motion.section
               key={index}
@@ -186,7 +207,8 @@ export function DeckPlayer({ lang, deck, number, text, topics, ui, next }: DeckP
             type="button"
             onClick={() => go(index - 1)}
             disabled={index === 0}
-            className="inline-flex items-center gap-2 rounded-full border bg-card px-4 py-2.5 text-sm font-semibold transition-all hover:-translate-x-0.5 hover:bg-accent disabled:opacity-40"
+            aria-label={ui.previous}
+            className="inline-flex items-center gap-2 rounded-full border bg-card/80 px-5 py-2.5 text-sm font-semibold transition-colors hover:bg-accent disabled:opacity-40"
           >
             <ArrowLeft className="size-4" />
             <span className="hidden sm:inline">{ui.previous}</span>
@@ -195,7 +217,14 @@ export function DeckPlayer({ lang, deck, number, text, topics, ui, next }: DeckP
             {Array.from({ length: total }, (_, i) => (
               <span
                 key={i}
-                className={cn("h-1.5 rounded-full transition-all", i === index ? cn("w-5", s.bg) : i < index ? cn("w-1.5", s.bg, "opacity-40") : "w-1.5 bg-muted-foreground/25")}
+                className={cn(
+                  "h-1.5 rounded-full transition-all",
+                  i === index
+                    ? cn("w-5", s.bg)
+                    : i < index
+                      ? cn("w-1.5", s.bg, "opacity-40")
+                      : "w-1.5 bg-muted-foreground/25",
+                )}
               />
             ))}
           </div>
@@ -203,7 +232,11 @@ export function DeckPlayer({ lang, deck, number, text, topics, ui, next }: DeckP
             type="button"
             onClick={() => go(index + 1)}
             disabled={index === total - 1}
-            className={cn("inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold text-white shadow-md transition-all hover:translate-x-0.5 disabled:opacity-40", s.bg)}
+            aria-label={index === 0 ? ui.start : ui.next}
+            className={cn(
+              "inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-40",
+              s.bg,
+            )}
           >
             <span className="hidden sm:inline">{index === 0 ? ui.start : ui.next}</span>
             <ArrowRight className="size-4" />

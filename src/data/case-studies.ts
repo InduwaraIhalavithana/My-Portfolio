@@ -1,23 +1,14 @@
 import { labs, type LabSlug } from "./labs";
-import { projects, type Accent, type ProjectSlug } from "./projects";
+import { projects, type ProjectSlug } from "./projects";
 
 export type CaseSlug = ProjectSlug | LabSlug;
 export type LinkKind =
-  | "gallery"
-  | "docs"
-  | "decisions"
-  | "rules"
-  | "quality"
-  | "security"
-  | "api"
-  | "playbook"
-  | "troubleshooting";
+  "gallery" | "docs" | "decisions" | "rules" | "quality" | "security" | "api" | "playbook" | "troubleshooting";
 
 export type CaseStudy = {
   slug: CaseSlug;
   kind: "projects" | "labs";
   name: string;
-  accent: Accent;
   cover: string;
   repo: string;
   demo?: string;
@@ -84,13 +75,19 @@ const extras: Record<CaseSlug, Pick<CaseStudy, "tools" | "shots" | "links">> = {
     ],
     shots: { dir: "/case-studies/conferencehub", count: 6, width: 1440, height: 900 },
     links: [
-      { kind: "gallery", href: "https://github.com/InduwaraIhalavithana/Conference-Manager/tree/main/docs/screenshots" },
+      {
+        kind: "gallery",
+        href: "https://github.com/InduwaraIhalavithana/Conference-Manager/tree/main/docs/screenshots",
+      },
       {
         kind: "docs",
         href: "https://github.com/InduwaraIhalavithana/Conference-Manager/blob/main/docs/FEATURES_AND_TECH.md",
       },
       { kind: "decisions", href: "https://github.com/InduwaraIhalavithana/Conference-Manager/tree/main/docs/adr" },
-      { kind: "api", href: "https://github.com/InduwaraIhalavithana/Conference-Manager/blob/main/docs/graphql-schema.md" },
+      {
+        kind: "api",
+        href: "https://github.com/InduwaraIhalavithana/Conference-Manager/blob/main/docs/graphql-schema.md",
+      },
       {
         kind: "security",
         href: "https://github.com/InduwaraIhalavithana/Conference-Manager/blob/main/docs/security-checklist.md",
@@ -115,7 +112,7 @@ const extras: Record<CaseSlug, Pick<CaseStudy, "tools" | "shots" | "links">> = {
 
 export const caseStudies: CaseStudy[] = [
   ...projects.map((p) => ({ ...p, ...extras[p.slug], kind: "projects" as const })),
-  ...labs.map((l) => ({ ...l, ...extras[l.slug], kind: "labs" as const, accent: "conf" as const })),
+  ...labs.map((l) => ({ ...l, ...extras[l.slug], kind: "labs" as const })),
 ];
 
 export const caseStudiesOf = (kind: CaseStudy["kind"]) => caseStudies.filter((c) => c.kind === kind);

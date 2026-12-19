@@ -47,7 +47,6 @@ export type RoleText = { name: string; does: string; builds: string; key: string
 export type GuideText = {
   meta: { title: string; description: string };
   ui: {
-    eyebrow: string;
     title: string;
     intro: string;
     stats: { topics: string; tracks: string; languages: string };
@@ -95,7 +94,6 @@ export type GuideText = {
     howToChoose: string;
   };
   paths: {
-    eyebrow: string;
     title: string;
     intro: string;
     roadmapTitle: string;
@@ -105,7 +103,6 @@ export type GuideText = {
     labels: { does: string; builds: string; key: string; steps: string };
   };
   practice: {
-    eyebrow: string;
     title: string;
     intro: string;
     levels: Record<"beginner" | "intermediate" | "advanced", string>;

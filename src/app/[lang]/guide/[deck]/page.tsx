@@ -40,7 +40,7 @@ export default async function DeckPage({ params }: PageProps<"/[lang]/guide/[dec
   return (
     <>
       <SiteHeader lang={lang} nav={dict.nav} page="guide" path={`/guide/${deck.id}`} />
-      <main className="flex-1">
+      <main className="flex-1 pt-20">
         <DeckPlayer
           lang={lang}
           deck={deck}

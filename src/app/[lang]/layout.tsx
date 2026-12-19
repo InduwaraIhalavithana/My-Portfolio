@@ -1,18 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import { Geist, Geist_Mono, Noto_Sans_Sinhala, Noto_Sans_Tamil, Space_Grotesk } from "next/font/google";
+import { fontClasses } from "../fonts";
 import { site } from "@/data/site";
 import { hasLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { AuroraBackground } from "@/components/aurora-background";
+import { PointerEffects } from "@/components/pointer-effects";
 import { ThemeProvider } from "@/components/theme-provider";
 import "../globals.css";
-
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
-const display = Space_Grotesk({ variable: "--font-display", subsets: ["latin"] });
-// Latin fonts have no Sinhala or Tamil glyphs; these fill in, and are only downloaded when used.
-const sinhala = Noto_Sans_Sinhala({ variable: "--font-sinhala", subsets: ["sinhala"], preload: false });
-const tamil = Noto_Sans_Tamil({ variable: "--font-tamil", subsets: ["tamil"], preload: false });
 
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
@@ -39,8 +34,8 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f8f8fc" },
-    { media: "(prefers-color-scheme: dark)", color: "#14131f" },
+    { media: "(prefers-color-scheme: light)", color: "#f5f3f0" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0b0e" },
   ],
 };
 
@@ -49,13 +44,11 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   if (!hasLocale(lang)) notFound();
 
   return (
-    <html
-      lang={lang}
-      suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} ${display.variable} ${sinhala.variable} ${tamil.variable} h-full antialiased`}
-    >
+    <html lang={lang} suppressHydrationWarning className={`${fontClasses} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+          <AuroraBackground />
+          <PointerEffects />
           {children}
         </ThemeProvider>
       </body>

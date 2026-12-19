@@ -34,8 +34,8 @@ export function FlowVisual({ labels, color }: { labels: Labels; color: DeckColor
           <Pop i={i}>
             <div
               className={cn(
-                "rounded-xl border-2 px-3 py-2 text-center text-sm font-semibold shadow-sm",
-                i === 0 ? cn(s.bg, "border-transparent text-white") : cn("bg-card", s.border),
+                "rounded-md border-2 px-3 py-2 text-center text-sm font-semibold shadow-sm",
+                i === 0 ? cn(s.bg, "border-transparent text-primary-foreground") : cn("bg-card", s.border),
                 i === labels.length - 1 && i !== 0 && cn(s.soft, s.text),
               )}
             >
@@ -61,7 +61,12 @@ export function CycleVisual({ labels, color }: { labels: Labels; color: DeckColo
   return (
     <div className="relative mx-auto aspect-square w-full max-w-[19rem]">
       <div className={cn("absolute inset-[16%] rounded-full border-2 border-dashed", s.border)} />
-      <RotateCw className={cn("absolute top-1/2 left-1/2 size-9 -translate-x-1/2 -translate-y-1/2 animate-[spin_8s_linear_infinite] motion-reduce:animate-none", s.text)} />
+      <RotateCw
+        className={cn(
+          "absolute top-1/2 left-1/2 size-9 -translate-x-1/2 -translate-y-1/2 animate-[spin_8s_linear_infinite] motion-reduce:animate-none",
+          s.text,
+        )}
+      />
       {labels.map((label, i) => {
         const a = (i / n) * Math.PI * 2 - Math.PI / 2;
         const x = 50 + Math.cos(a) * 36;
@@ -69,7 +74,12 @@ export function CycleVisual({ labels, color }: { labels: Labels; color: DeckColo
         return (
           <div key={i} className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: `${x}%`, top: `${y}%` }}>
             <Pop i={i}>
-              <div className={cn("w-max max-w-[8.5rem] rounded-xl border-2 bg-card px-2.5 py-1.5 text-center text-xs font-semibold shadow-sm sm:text-sm", s.border)}>
+              <div
+                className={cn(
+                  "w-max max-w-[8.5rem] rounded-md border-2 bg-card px-2.5 py-1.5 text-center text-xs font-semibold shadow-sm sm:text-sm",
+                  s.border,
+                )}
+              >
                 <span className={cn("mr-1 font-mono", s.text)}>{i + 1}</span>
                 {label}
               </div>
@@ -89,7 +99,10 @@ export function LayersVisual({ labels, color }: { labels: Labels; color: DeckCol
       {labels.map((label, i) => (
         <Pop key={i} i={i} className="w-full">
           <div
-            className={cn("mx-auto rounded-xl px-3 py-2.5 text-center text-sm font-semibold", i === 0 ? cn(s.bg, "text-white") : cn(s.soft, s.text))}
+            className={cn(
+              "mx-auto rounded-md px-3 py-2.5 text-center text-sm font-semibold",
+              i === 0 ? cn(s.bg, "text-primary-foreground") : cn(s.soft, s.text),
+            )}
             style={{ width: `${55 + (i / Math.max(labels.length - 1, 1)) * 45}%`, opacity: 1 - i * 0.08 }}
           >
             {label}
@@ -104,7 +117,7 @@ export function TableVisual({ head, rows, color }: { head: Labels; rows: readonl
   const s = deckStyle[color];
   return (
     <Pop i={0}>
-      <div className="overflow-x-auto rounded-xl border">
+      <div className="overflow-x-auto rounded-md border">
         <table className="w-full text-left text-sm">
           <thead className={cn(s.soft)}>
             <tr>
@@ -157,7 +170,16 @@ export function TreeVisual({ labels, color }: { labels?: Labels; color: DeckColo
     <div className="relative mx-auto aspect-[5/3] w-full max-w-md">
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 size-full" aria-hidden>
         {edges.map(([a, b]) => (
-          <line key={`${a}-${b}`} x1={pos[a][0]} y1={pos[a][1]} x2={pos[b][0]} y2={pos[b][1]} className={cn(s.stroke, "opacity-50")} strokeWidth={0.8} vectorEffect="non-scaling-stroke" />
+          <line
+            key={`${a}-${b}`}
+            x1={pos[a][0]}
+            y1={pos[a][1]}
+            x2={pos[b][0]}
+            y2={pos[b][1]}
+            className={cn(s.stroke, "opacity-50")}
+            strokeWidth={0.8}
+            vectorEffect="non-scaling-stroke"
+          />
         ))}
       </svg>
       {pos.map(([x, y], i) => (
@@ -165,8 +187,12 @@ export function TreeVisual({ labels, color }: { labels?: Labels; color: DeckColo
           <Pop i={i}>
             <div
               className={cn(
-                "w-max max-w-[7rem] rounded-lg border-2 px-2 py-1 text-center text-[0.7rem] font-semibold shadow-sm sm:text-xs",
-                i === 0 ? cn(s.bg, "border-transparent text-white") : i < 3 ? cn("bg-card", s.border) : cn(s.soft, "border-transparent", s.text),
+                "w-max max-w-[7rem] rounded-md border-2 px-2 py-1 text-center text-[0.7rem] font-semibold shadow-sm sm:text-xs",
+                i === 0
+                  ? cn(s.bg, "border-transparent text-primary-foreground")
+                  : i < 3
+                    ? cn("bg-card", s.border)
+                    : cn(s.soft, "border-transparent", s.text),
               )}
             >
               {L[i]}
@@ -220,10 +246,10 @@ function Axes() {
 
 function BigOChart() {
   const curves = [
-    { d: "M20 165 L290 165", c: "stroke-agri", t: "O(1)", y: 160 },
-    { d: "M20 176 Q90 150 290 128", c: "stroke-conf", t: "O(log n)", y: 122 },
-    { d: "M20 178 L290 40", c: "stroke-share", t: "O(n)", y: 48 },
-    { d: "M20 178 Q100 160 175 12", c: "stroke-spark", t: "O(n²)", y: 22 },
+    { d: "M20 165 L290 165", c: "stroke-muted-foreground", t: "O(1)", y: 160 },
+    { d: "M20 176 Q90 150 290 128", c: "stroke-primary/60", t: "O(log n)", y: 122 },
+    { d: "M20 178 L290 40", c: "stroke-foreground", t: "O(n)", y: 48 },
+    { d: "M20 178 Q100 160 175 12", c: "stroke-primary", t: "O(n²)", y: 22 },
   ];
   return (
     <Frame label="n →  ·  t ↑">
@@ -232,7 +258,11 @@ function BigOChart() {
         {curves.map((c, i) => (
           <g key={c.t}>
             <Curve d={c.d} className={c.c} delay={i * 0.2} />
-            <text x={c.t === "O(n²)" ? 184 : 240} y={c.y} className={cn("font-mono text-[11px] font-bold", c.c.replace("stroke", "fill"))}>
+            <text
+              x={c.t === "O(n²)" ? 184 : 240}
+              y={c.y}
+              className={cn("font-mono text-[11px] font-bold", c.c.replace("stroke", "fill"))}
+            >
               {c.t}
             </text>
           </g>
@@ -263,8 +293,8 @@ function BinarySearchChart({ color }: { color: DeckColor }) {
                   className={cn(
                     "rounded-sm py-1 text-center font-mono text-[0.6rem] sm:text-[0.7rem]",
                     i < lo || i > hi ? "bg-muted/40 text-muted-foreground/40" : "bg-muted",
-                    i === mid && cn(s.bg, "font-bold text-white"),
-                    k === 2 && i === mid && "ring-2 ring-agri",
+                    i === mid && cn(s.bg, "font-bold text-primary-foreground"),
+                    k === 2 && i === mid && "ring-2 ring-primary",
                   )}
                 >
                   {n}
@@ -287,7 +317,13 @@ function StackQueueChart({ color }: { color: DeckColor }) {
         <div className="flex flex-col items-center">
           <span className="mb-1 text-lg">⬇⬆</span>
           {[4, 3, 2, 1].map((n, i) => (
-            <div key={n} className={cn("mb-1 w-24 rounded-md py-1.5 text-center font-mono text-xs font-bold", i === 0 ? cn(s.bg, "text-white") : cn(s.soft, s.text))}>
+            <div
+              key={n}
+              className={cn(
+                "mb-1 w-24 rounded-md py-1.5 text-center font-mono text-xs font-bold",
+                i === 0 ? cn(s.bg, "text-primary-foreground") : cn(s.soft, s.text),
+              )}
+            >
               {n}
             </div>
           ))}
@@ -299,7 +335,13 @@ function StackQueueChart({ color }: { color: DeckColor }) {
           <div className="flex items-center gap-1">
             <span className="text-lg">⬅</span>
             {[1, 2, 3, 4].map((n, i) => (
-              <div key={n} className={cn("rounded-md px-2.5 py-1.5 font-mono text-xs font-bold", i === 0 ? cn(s.bg, "text-white") : cn(s.soft, s.text))}>
+              <div
+                key={n}
+                className={cn(
+                  "rounded-md px-2.5 py-1.5 font-mono text-xs font-bold",
+                  i === 0 ? cn(s.bg, "text-primary-foreground") : cn(s.soft, s.text),
+                )}
+              >
                 {n}
               </div>
             ))}
@@ -313,7 +355,19 @@ function StackQueueChart({ color }: { color: DeckColor }) {
 }
 
 const dots: [number, number][] = [
-  [30, 160], [50, 150], [70, 128], [90, 132], [110, 108], [130, 112], [150, 90], [170, 96], [190, 70], [210, 76], [230, 54], [250, 58], [270, 36],
+  [30, 160],
+  [50, 150],
+  [70, 128],
+  [90, 132],
+  [110, 108],
+  [130, 112],
+  [150, 90],
+  [170, 96],
+  [190, 70],
+  [210, 76],
+  [230, 54],
+  [250, 58],
+  [270, 36],
 ];
 
 function Scatter({ className = "fill-muted-foreground/60" }: { className?: string }) {
@@ -339,18 +393,24 @@ function RegressionChart() {
 }
 
 function OverfitChart({ names }: { names: Labels }) {
-  const lines = ["M25 110 L285 110", "M25 168 L285 34", "M30 160 L50 150 L70 128 L90 132 L110 108 L130 112 L150 90 L170 96 L190 70 L210 76 L230 54 L250 58 L270 36"];
-  const colors = ["stroke-share", "stroke-agri", "stroke-spark"];
+  const lines = [
+    "M25 110 L285 110",
+    "M25 168 L285 34",
+    "M30 160 L50 150 L70 128 L90 132 L110 108 L130 112 L150 90 L170 96 L190 70 L210 76 L230 54 L250 58 L270 36",
+  ];
+  const colors = ["stroke-muted-foreground", "stroke-primary", "stroke-foreground"];
   return (
     <div className="grid grid-cols-3 gap-2">
       {lines.map((d, i) => (
         <Pop key={i} i={i}>
           <figure>
-            <svg viewBox="0 0 300 190" className="w-full rounded-lg bg-muted/40">
+            <svg viewBox="0 0 300 190" className="w-full rounded-md bg-muted/40">
               <Scatter />
               <Curve d={d} className={colors[i]} delay={i * 0.2} />
             </svg>
-            <figcaption className={cn("mt-1 text-center text-xs font-bold", colors[i].replace("stroke", "text"))}>{names[i]}</figcaption>
+            <figcaption className={cn("mt-1 text-center text-xs font-bold", colors[i].replace("stroke", "text"))}>
+              {names[i]}
+            </figcaption>
           </figure>
         </Pop>
       ))}
@@ -360,7 +420,12 @@ function OverfitChart({ names }: { names: Labels }) {
 
 function Dartboard({ spread, offset }: { spread: number; offset: [number, number] }) {
   const hits: [number, number][] = [
-    [0.2, -0.6], [-0.7, 0.3], [0.5, 0.5], [-0.3, -0.4], [0.8, -0.1], [-0.1, 0.8],
+    [0.2, -0.6],
+    [-0.7, 0.3],
+    [0.5, 0.5],
+    [-0.3, -0.4],
+    [0.8, -0.1],
+    [-0.1, 0.8],
   ];
   return (
     <svg viewBox="0 0 100 100" className="w-full">
@@ -368,7 +433,13 @@ function Dartboard({ spread, offset }: { spread: number; offset: [number, number
         <circle key={r} cx={50} cy={50} r={r} className={i % 2 ? "fill-muted" : "fill-card stroke-border"} />
       ))}
       {hits.map(([x, y], i) => (
-        <circle key={i} cx={50 + offset[0] + x * spread} cy={50 + offset[1] + y * spread} r={3.2} className="fill-spark" />
+        <circle
+          key={i}
+          cx={50 + offset[0] + x * spread}
+          cy={50 + offset[1] + y * spread}
+          r={3.2}
+          className="fill-primary"
+        />
       ))}
     </svg>
   );
@@ -395,20 +466,24 @@ function BiasVarianceChart({ names }: { names: Labels }) {
 function GradientChart() {
   const reduce = useReducedMotion();
   const pts: [number, number][] = [
-    [40, 40], [80, 98], [115, 136], [140, 152], [155, 158],
+    [40, 40],
+    [80, 98],
+    [115, 136],
+    [140, 152],
+    [155, 158],
   ];
   return (
     <Frame label="w →  ·  loss ↑">
       <svg viewBox="0 0 300 190" className="w-full">
         <Axes />
-        <Curve d="M30 25 Q160 290 290 25" className="stroke-conf" />
+        <Curve d="M30 25 Q160 290 290 25" className="stroke-primary" />
         {pts.map(([x, y], i) => (
           <motion.circle
             key={i}
             cx={x}
             cy={y - 6}
             r={6}
-            className={i === pts.length - 1 ? "fill-agri" : "fill-share"}
+            className={i === pts.length - 1 ? "fill-primary" : "fill-muted-foreground"}
             initial={reduce ? false : { opacity: 0, scale: 0 }}
             animate={{ opacity: i === pts.length - 1 ? 1 : 0.35 + i * 0.12, scale: 1 }}
             transition={{ delay: 0.8 + i * 0.25 }}
@@ -423,17 +498,17 @@ function ActivationChart() {
   return (
     <div className="grid grid-cols-2 gap-3">
       <Frame label="ReLU">
-        <svg viewBox="0 0 200 120" className="w-full rounded-lg bg-muted/40">
+        <svg viewBox="0 0 200 120" className="w-full rounded-md bg-muted/40">
           <line x1={0} y1={100} x2={200} y2={100} className="stroke-muted-foreground/40" />
           <line x1={100} y1={0} x2={100} y2={120} className="stroke-muted-foreground/40" />
-          <Curve d="M5 100 L100 100 L190 12" className="stroke-share" />
+          <Curve d="M5 100 L100 100 L190 12" className="stroke-primary" />
         </svg>
       </Frame>
       <Frame label="Sigmoid">
-        <svg viewBox="0 0 200 120" className="w-full rounded-lg bg-muted/40">
+        <svg viewBox="0 0 200 120" className="w-full rounded-md bg-muted/40">
           <line x1={0} y1={100} x2={200} y2={100} className="stroke-muted-foreground/40" />
           <line x1={100} y1={0} x2={100} y2={120} className="stroke-muted-foreground/40" />
-          <Curve d="M5 98 C80 98 85 60 100 58 S120 18 195 16" className="stroke-spark" delay={0.2} />
+          <Curve d="M5 98 C80 98 85 60 100 58 S120 18 195 16" className="stroke-primary" delay={0.2} />
         </svg>
       </Frame>
     </div>
@@ -442,16 +517,16 @@ function ActivationChart() {
 
 function ConfusionChart({ names }: { names: Labels }) {
   const cells = [
-    { t: "TP", n: names[0], c: "bg-agri/20 text-agri" },
-    { t: "FP", n: names[1], c: "bg-share/20 text-share" },
-    { t: "FN", n: names[2], c: "bg-spark/20 text-spark" },
-    { t: "TN", n: names[3], c: "bg-agri/20 text-agri" },
+    { t: "TP", n: names[0], c: "bg-primary/20 text-primary" },
+    { t: "FP", n: names[1], c: "bg-muted text-foreground" },
+    { t: "FN", n: names[2], c: "bg-foreground/10 text-foreground" },
+    { t: "TN", n: names[3], c: "bg-primary/20 text-primary" },
   ];
   return (
     <div className="mx-auto grid max-w-sm grid-cols-2 gap-2">
       {cells.map((c, i) => (
         <Pop key={c.t} i={i}>
-          <div className={cn("rounded-xl p-3 text-center", c.c)}>
+          <div className={cn("rounded-md p-3 text-center", c.c)}>
             <p className="font-mono text-2xl font-bold">{c.t}</p>
             <p className="text-xs font-semibold">{c.n}</p>
           </div>
@@ -463,21 +538,78 @@ function ConfusionChart({ names }: { names: Labels }) {
 
 function ClustersChart() {
   const groups = [
-    { c: "fill-conf", pts: [[60, 50], [72, 62], [50, 68], [66, 40], [80, 48]] },
-    { c: "fill-agri", pts: [[200, 50], [214, 40], [226, 58], [210, 66], [190, 60]] },
-    { c: "fill-share", pts: [[130, 140], [146, 150], [120, 156], [140, 130], [158, 142]] },
+    {
+      c: "fill-primary",
+      pts: [
+        [60, 50],
+        [72, 62],
+        [50, 68],
+        [66, 40],
+        [80, 48],
+      ],
+    },
+    {
+      c: "fill-muted-foreground",
+      pts: [
+        [200, 50],
+        [214, 40],
+        [226, 58],
+        [210, 66],
+        [190, 60],
+      ],
+    },
+    {
+      c: "fill-primary/45",
+      pts: [
+        [130, 140],
+        [146, 150],
+        [120, 156],
+        [140, 130],
+        [158, 142],
+      ],
+    },
   ];
   return (
     <Frame>
-      <svg viewBox="0 0 300 190" className="w-full rounded-lg bg-muted/30">
+      <svg viewBox="0 0 300 190" className="w-full rounded-md bg-muted/30">
         {groups.map((g, gi) =>
           g.pts.map(([x, y], i) => (
-            <motion.circle key={`${gi}-${i}`} cx={x} cy={y} r={6} className={g.c} initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.2 + gi * 0.2 + i * 0.05 }} />
+            <motion.circle
+              key={`${gi}-${i}`}
+              cx={x}
+              cy={y}
+              r={6}
+              className={g.c}
+              initial={{ scale: 0 }}
+              animate={{ scale: 1 }}
+              transition={{ delay: 0.2 + gi * 0.2 + i * 0.05 }}
+            />
           )),
         )}
-        <motion.circle cx={265} cy={160} r={7} className="fill-spark" initial={{ scale: 0 }} animate={{ scale: [0, 1.4, 1] }} transition={{ delay: 1.1 }} />
-        <motion.circle cx={265} cy={160} r={15} fill="none" strokeWidth={2} strokeDasharray="4 3" className="stroke-spark" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.3 }} />
-        <text x={236} y={186} className="fill-spark font-mono text-[11px] font-bold">?!</text>
+        <motion.circle
+          cx={265}
+          cy={160}
+          r={7}
+          className="fill-foreground"
+          initial={{ scale: 0 }}
+          animate={{ scale: [0, 1.4, 1] }}
+          transition={{ delay: 1.1 }}
+        />
+        <motion.circle
+          cx={265}
+          cy={160}
+          r={15}
+          fill="none"
+          strokeWidth={2}
+          strokeDasharray="4 3"
+          className="stroke-foreground"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.3 }}
+        />
+        <text x={236} y={186} className="fill-foreground font-mono text-[11px] font-bold">
+          ?!
+        </text>
       </svg>
     </Frame>
   );
@@ -488,7 +620,7 @@ function ScalingChart({ names }: { names: Labels }) {
     <div className="grid grid-cols-2 items-end gap-4">
       <Pop i={0}>
         <div className="flex flex-col items-center">
-          <div className="grid size-28 place-items-center rounded-2xl bg-conf/20 text-4xl">🖥️</div>
+          <div className="grid size-28 place-items-center rounded-md bg-primary/20 text-4xl">🖥️</div>
           <p className="mt-2 text-center text-xs font-bold">{names[0]}</p>
         </div>
       </Pop>
@@ -496,7 +628,7 @@ function ScalingChart({ names }: { names: Labels }) {
         <div className="flex flex-col items-center">
           <div className="grid grid-cols-3 gap-1.5">
             {Array.from({ length: 6 }, (_, i) => (
-              <div key={i} className="grid size-10 place-items-center rounded-lg bg-agri/20 text-lg">
+              <div key={i} className="grid size-10 place-items-center rounded-md bg-primary/20 text-lg">
                 🖥️
               </div>
             ))}
@@ -512,9 +644,23 @@ function BellChart() {
   return (
     <Frame label="−1σ · μ · +1σ  ≈ 68%">
       <svg viewBox="0 0 300 170" className="w-full">
-        <motion.path d="M105 160 C120 70 135 20 150 20 S180 70 195 160 Z" className="fill-conf/20" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1 }} />
-        <Curve d="M10 160 C80 160 110 20 150 20 S220 160 290 160" className="stroke-conf" />
-        <line x1={150} y1={15} x2={150} y2={162} className="stroke-share" strokeDasharray="4 3" strokeWidth={1.5} />
+        <motion.path
+          d="M105 160 C120 70 135 20 150 20 S180 70 195 160 Z"
+          className="fill-primary/20"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1 }}
+        />
+        <Curve d="M10 160 C80 160 110 20 150 20 S220 160 290 160" className="stroke-primary" />
+        <line
+          x1={150}
+          y1={15}
+          x2={150}
+          y2={162}
+          className="stroke-foreground"
+          strokeDasharray="4 3"
+          strokeWidth={1.5}
+        />
         <line x1={10} y1={160} x2={290} y2={160} className="stroke-muted-foreground/50" />
       </svg>
     </Frame>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, Compass, Languages, Layers, Presentation } from "lucide-react";
+import { ArrowLeft, ArrowRight, Compass } from "lucide-react";
 import { guideSections, topicCount, trackIds } from "@/data/guide";
 import { hasLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -36,77 +36,89 @@ export default async function GuidePage({ params }: PageProps<"/[lang]/guide">) 
   const { ui } = g;
   // Only what the deck cards need, so the page stays light.
   const cardText = Object.fromEntries(
-    guideSections.map((s) => [s.id, { title: g.sections[s.id].title, intro: g.sections[s.id].intro, character: g.sections[s.id].character }]),
+    guideSections.map((s) => [
+      s.id,
+      { title: g.sections[s.id].title, intro: g.sections[s.id].intro, character: g.sections[s.id].character },
+    ]),
   );
 
   const stats = [
-    { value: `${guideSections.length}`, label: ui.decksTitle, Icon: Presentation, color: "text-conf" },
-    { value: `${topicCount}`, label: ui.stats.topics, Icon: Layers, color: "text-share" },
-    { value: `${locales.length}`, label: ui.stats.languages, Icon: Languages, color: "text-spark" },
+    { value: `${guideSections.length}`, label: ui.decksTitle },
+    { value: `${topicCount}`, label: ui.stats.topics },
+    { value: `${locales.length}`, label: ui.stats.languages },
   ];
 
   return (
     <>
       <SiteHeader lang={lang} nav={dict.nav} page="guide" />
-      <main className="flex-1">
-        <section id="top" className="relative overflow-hidden">
-          <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,black_60%,transparent)]">
-            <div className="bg-dots absolute inset-0 [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]" />
-            <div className="absolute -top-24 left-1/4 size-96 rounded-full bg-conf/20 blur-3xl" />
-            <div className="absolute top-20 -right-20 size-80 rounded-full bg-spark/20 blur-3xl" />
-            <div className="absolute -bottom-24 left-10 size-72 rounded-full bg-share/20 blur-3xl" />
-          </div>
-
-          <div className="container-page grid items-center gap-10 pt-10 pb-8 lg:grid-cols-[1.4fr_1fr] lg:pt-16">
-            <FadeIn>
-              <a href={`/${lang}`} className="mb-5 inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
-                <ArrowLeft className="size-4" />
+      <main className="flex-1 break-words">
+        <section id="top">
+          <div className="container-page grid gap-12 pt-24 pb-16 lg:grid-cols-12 lg:gap-12 lg:pb-24 [&>*]:min-w-0">
+            <FadeIn className="lg:col-span-7">
+              <a
+                href={`/${lang}`}
+                className="mb-8 inline-flex items-center gap-1.5 rounded-full border bg-card/70 px-4 py-2.5 text-sm font-medium backdrop-blur-md hover:bg-card"
+              >
+                <ArrowLeft className="size-4 shrink-0" />
                 {ui.backToPortfolio}
               </a>
-              <p className="font-mono text-sm font-medium tracking-wide text-primary uppercase">{ui.eyebrow}</p>
-              <h1 className="mt-2 text-4xl leading-tight font-bold sm:text-5xl">
-                <span className="text-gradient">{ui.title}</span>
-              </h1>
-              <p className="mt-4 max-w-2xl text-lg text-muted-foreground">{ui.intro}</p>
-              <p className="mt-3 max-w-2xl text-sm font-medium">{ui.priorityHint}</p>
-              <div className="mt-6 flex flex-wrap gap-3">
-                <Button asChild size="lg" className="rounded-full">
+              <h1 className="display-title">{ui.title}</h1>
+              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">{ui.intro}</p>
+              <p className="mt-4 max-w-2xl text-sm font-medium">{ui.priorityHint}</p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Button
+                  asChild
+                  size="lg"
+                  className="h-auto min-h-11 max-w-full rounded-full py-2 font-bold whitespace-normal"
+                >
                   <a href={`/${lang}/guide/${guideSections[0].id}`}>
                     {ui.start}: {guideSections[0].emoji} {g.sections[guideSections[0].id].title}
-                    <ArrowRight className="size-4" />
+                    <ArrowRight />
                   </a>
                 </Button>
-                <Button asChild size="lg" variant="outline" className="rounded-full">
+                <Button
+                  asChild
+                  size="lg"
+                  variant="outline"
+                  className="h-auto min-h-11 max-w-full rounded-full bg-card/70 py-2 whitespace-normal"
+                >
                   <a href="#paths">
-                    <Compass className="size-4" />
+                    <Compass />
                     {g.paths.title}
                   </a>
                 </Button>
               </div>
             </FadeIn>
 
-            <FadeIn delay={0.1}>
-              <ul className="grid grid-cols-3 gap-3">
-                {stats.map(({ value, label, Icon, color }) => (
-                  <li key={label} className="rounded-2xl border bg-card/80 p-4 text-center shadow-sm backdrop-blur">
-                    <Icon className={`mx-auto size-6 ${color}`} />
-                    <p className="mt-2 font-heading text-2xl font-bold sm:text-3xl">{value}</p>
-                    <p className="text-xs text-muted-foreground sm:text-sm">{label}</p>
+            <FadeIn delay={0.1} className="lg:col-span-5">
+              <dl className="grid grid-cols-3 gap-3">
+                {stats.map(({ value, label }) => (
+                  <div
+                    key={label}
+                    className="flex flex-col-reverse gap-1 rounded-3xl border bg-card/70 p-4 backdrop-blur-md sm:p-5"
+                  >
+                    <dt className="text-sm leading-snug text-muted-foreground">{label}</dt>
+                    <dd className="font-heading text-4xl leading-none font-extrabold text-primary sm:text-5xl">
+                      {value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+              <ul className="mt-8 flex flex-wrap gap-2" aria-hidden>
+                {guideSections.map((s) => (
+                  <li
+                    key={s.id}
+                    className="grid size-11 place-items-center rounded-2xl border bg-card/70 text-xl backdrop-blur-md"
+                  >
+                    {s.emoji}
                   </li>
                 ))}
               </ul>
-              <div className="mt-3 flex flex-wrap gap-2" aria-hidden>
-                {guideSections.map((s) => (
-                  <span key={s.id} className="grid size-10 place-items-center rounded-xl border bg-card/80 text-xl backdrop-blur transition-transform hover:-translate-y-1 hover:rotate-6">
-                    {s.emoji}
-                  </span>
-                ))}
-              </div>
-              <ul className="mt-3 grid gap-2">
-                {trackIds.map((tr, i) => (
-                  <li key={tr} className={`flex items-center gap-3 rounded-xl border border-l-4 bg-card/80 px-4 py-2.5 text-sm backdrop-blur ${["border-l-conf", "border-l-share", "border-l-spark", "border-l-agri"][i]}`}>
+              <ul className="mt-8 divide-y rounded-3xl border bg-card/70 px-5 backdrop-blur-md">
+                {trackIds.map((tr) => (
+                  <li key={tr} className="py-3 text-sm leading-relaxed">
                     <span className="font-semibold">{ui.tracks[tr]}</span>
-                    <span className="text-muted-foreground">{ui.trackIntro[tr]}</span>
+                    <span className="text-muted-foreground"> · {ui.trackIntro[tr]}</span>
                   </li>
                 ))}
               </ul>
