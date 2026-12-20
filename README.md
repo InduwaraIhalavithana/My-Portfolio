@@ -1,10 +1,12 @@
 # My Portfolio
 
-Personal portfolio of **Induwara Ihalavithana**: full-stack projects, research, case studies and a free study guide.
+Personal portfolio of **Induwara Ihalavithana**: full-stack projects, labs, research, case studies and a free study guide,
+in English, Sinhala and Tamil, with light and dark themes and the "Aurora" look (blue lead colour, drifting colour blobs;
+all motion is off under reduced motion).
 
 **Live:** https://induwara-ihalavithana.vercel.app (deployed on Vercel; every push to `main` redeploys)
 
-[![Portfolio home page](docs/home.png)](https://induwara-ihalavithana.vercel.app)
+[![Portfolio home page](docs/home-aurora.png)](https://induwara-ihalavithana.vercel.app)
 
 ## Study guide
 
@@ -79,14 +81,19 @@ or has English left in a Sinhala or Tamil sentence.
 
 ```
 src/
-  app/[lang]/     root layout and page, rendered once per language
-  app/[lang]/guide/  study guide: deck list and the slide player (/guide/[deck])
-  app/            global styles (theme tokens)
+  app/[lang]/     root layout and home page, rendered once per language
+    guide/        study guide: deck list and the slide player (/guide/[deck])
+    projects/     case-study pages        labs/   lab pages
+  app/            global styles (theme tokens), fonts, 404, sitemap
   i18n/           locales, dictionaries, getDictionary
   proxy.ts        redirects "/" to the right language
-  components/     header, footer, project card, animation helpers
+  components/     header, footer, project card, hero effects (aurora background, pointer effects, role line, counters)
     sections/     hero, projects, labs, guide teaser, skills, research, about, contact
+    case-study/   case-study page pieces
     guide/        slides, charts and diagrams, deck grid, role paths
     ui/           shadcn/ui components
   data/           site content
+  lib/, test/     helpers and test setup
+cv/               CV source and build script (cv/private/ is git-ignored)
+docs/             README screenshot
 ```
