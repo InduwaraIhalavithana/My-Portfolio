@@ -42,6 +42,18 @@ Open http://localhost:3000. It redirects to `/en`, `/si` or `/ta` (the visitor's
 
 CI (`.github/workflows/ci.yml`) runs lint, typecheck, tests and build on every push.
 
+## Security and performance notes
+
+- `next.config.ts` sends `X-Content-Type-Options`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy` and
+  `Cross-Origin-Opener-Policy`, and hides `X-Powered-By`. There is no Content-Security-Policy on purpose: a nonce-based
+  one forces dynamic rendering and the pages would stop being static.
+- No inline `style=` attributes and no `ad-` class names (an ad blocker hides them); external links use `rel="noreferrer"`.
+- `npm audit` is clean. Lighthouse (mobile, production build) scores about 94 on `/en`; the home page's JavaScript is
+  almost all framework code, and `motion` is loaded only on the guide pages.
+- When running Lighthouse on a PC with Kaspersky, block its injected script (`blockedUrlPatterns: ["*kaspersky*"]`),
+  or the scores read much lower than the site's real ones.
+- Design history, checks and open items: `REDESIGN-PLAN.md`.
+
 ## Editing content
 
 Wording and facts are kept apart:
