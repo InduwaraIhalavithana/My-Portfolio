@@ -44,7 +44,7 @@ export const projects: Project[] = [
     cover: "/projects/sharing-excess-v3-cover.png",
     // v3 (2026-11): no demo video yet; the v2 video showed the old app.
     stack: ["Django", "HTMX", "PostgreSQL", "PostGIS", "Celery", "WebSockets", "Playwright", "GitHub Actions"],
-    stats: ["644", "189", "3"],
+    stats: ["652", "189", "3"],
     repo: "https://github.com/InduwaraIhalavithana/Sharing-Excess",
   },
   {
