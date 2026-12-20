@@ -53,7 +53,7 @@ const extras: Record<CaseSlug, Pick<CaseStudy, "tools" | "shots" | "links">> = {
       "Playwright + axe",
       "Docker + GitHub Actions",
     ],
-    shots: { dir: "/case-studies/sharing-excess", count: 6, width: 1440, height: 900 },
+    shots: { dir: "/case-studies/sharing-excess-2026-12", count: 6, width: 1440, height: 900 },
     links: [
       { kind: "gallery", href: "https://github.com/InduwaraIhalavithana/Sharing-Excess/tree/main/docs/screenshots" },
       { kind: "decisions", href: "https://github.com/InduwaraIhalavithana/Sharing-Excess/tree/main/docs/adr" },
@@ -73,7 +73,7 @@ const extras: Record<CaseSlug, Pick<CaseStudy, "tools" | "shots" | "links">> = {
       "httpOnly cookies",
       "Playwright + Lighthouse",
     ],
-    shots: { dir: "/case-studies/conferencehub", count: 6, width: 1440, height: 900 },
+    shots: { dir: "/case-studies/conferencehub-2026-12", count: 6, width: 1440, height: 900 },
     links: [
       {
         kind: "gallery",
