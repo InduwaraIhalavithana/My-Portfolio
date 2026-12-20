@@ -144,7 +144,7 @@ export const en = {
   research: {
     title: "Research work",
     intro:
-      "Where AI meets real-world systems: my current research applies machine learning and blockchain to keep counterfeit medicine out of Sri Lanka's supply chain.",
+      "Where AI meets real-world systems: my current research applies machine learning and blockchain to make drug traceability secure and to spot unusual transactions in Sri Lanka's supply chain.",
     viewPoster: "View full poster",
     openPoster: "Open the full poster (PDF)",
     posterAlt: "Research poster",
@@ -190,7 +190,8 @@ export const en = {
         progress: [
           "Research poster presented",
           "Research proposal submitted and presented (November 2026)",
-          "Now: reaching out to NMRA, SPC, MSD, a hospital and a pharmacy",
+          "Proposal approved (December 2026); data access agreed with NMRA, SPC, MSD, a hospital and a pharmacy",
+          "Now: collecting data and building the first prototype",
         ],
         slides: [
           "The problem: medicines that cannot be traced",
