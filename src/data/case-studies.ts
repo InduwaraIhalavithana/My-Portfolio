@@ -36,7 +36,7 @@ const extras: Record<CaseSlug, Pick<CaseStudy, "tools" | "shots" | "links">> = {
       "GitHub Actions",
       "Azure",
     ],
-    shots: { dir: "/case-studies/smartagri", count: 6, width: 1440, height: 810 },
+    shots: { dir: "/case-studies/smartagri-2026-12", count: 6, width: 1440, height: 810 },
     links: [
       { kind: "gallery", href: "https://github.com/Ravindu08/SmartAgri/blob/main/SCREENSHOTS.md" },
       { kind: "docs", href: "https://github.com/Ravindu08/SmartAgri/blob/main/DOCS.md" },
