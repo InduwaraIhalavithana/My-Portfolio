@@ -261,6 +261,36 @@ Owner answers: blobs may add sky/mint/sand (blue stays the lead); role line type
 - **Open for the owner:** proofread si/ta 404 wording and `hero.phrases`; supply the original portrait (1600 px or larger; then re-render the share
   images); run Lighthouse and the 125/150% scaling check; decide on committing phases 1-6e; `design-options/` deleted 2026-12-20.
 
+## After launch (2026-12-20): live sweep and follow-up checks
+
+Phases 1-6e are merged (PR #28) and live. State of the open items from 6e:
+
+- **Live-site sweep (owner's run, on https://induwara-ihalavithana.vercel.app):** 252 loads in en/si/ta, light and dark, 390-1920 px, axe 0 violations;
+  no problems found. (Recorded from the owner's report; not re-run in this session.)
+- **si/ta wording: approved as is by the owner.** `hero.phrases` and the 404 page (`not-found-view.tsx`) stay unchanged.
+  "full-stack" stays in Latin letters in both languages, as in the role line and stats.
+- **Reduced motion (emulated `prefers-reduced-motion` through DevTools, production build, headless Chrome 159, 1280 px, en/si/ta light and en dark,
+  each run against a normal-motion control):** blobs, portrait morph, bobbing chips, caret, scroll reveal, role-line typing and phrase swap, mouse
+  glow and parallax, magnetic button and counters were all off; all were on in the control. One gap found and fixed (PR #29): the two `animate-pulse`
+  status dots in `research.tsx` ignored reduced motion. There is no tilt effect in the code. Not run in the browser: the guide's framer-motion
+  slides and deck slide transition (code only).
+- **Lighthouse 13.9.1 (production build on localhost, mobile and desktop, /en /si /ta and the SmartAgri page):** accessibility 97-100, SEO 100, best
+  practices 81 (the only failure is "uses HTTPS", an artefact of testing on `http://localhost`). Desktop performance 97-100; mobile 69-92 under
+  simulated slow 4G and 4x CPU (/si is lowest at 69). Measured steps are quick (TTFB 50-75 ms, LCP element renders about 0.4-0.5 s later); the
+  weak point is JavaScript (about 184 KiB unused, 77 KiB unminified, 63 KiB legacy; main-thread work 2.8-3.6 s under throttle). No single
+  defect found. One real a11y fix (PR #30): the 8 px carousel dots failed `target-size`; each is now a 24 px button around the same dot
+  (accessibility 100 afterwards). Not run: Lighthouse on the live Vercel URL, and the `/guide` pages.
+- **125% and 150% scaling (emulated devicePixelRatio 1.25 / 1.5 on a production build, headless Chrome):** 125% at 1536, 1229, 1093, 2048 px and
+  150% at 1280, 1024, 911, 1707 px, each in en/si/ta, light and dark, on home, `/guide`, a deck, SmartAgri, a lab page and a 404: 288 loads, each
+  scrolled to the bottom; right width and ratio, no sideways scroll, no element past the viewport (scroll containers and the decorative aurora
+  layer excluded). The check was seen to fail on a deliberately wide element. Seen by eye: si home at 150%, ta home at 911 px dark, SmartAgri at
+  1093 px. Open: a heading showed faintly through the floating header pill in a 911 px headless screenshot (headless may not draw the backdrop
+  blur; look in the owner's own Chrome). Not run: axe at these scales, the guide's other decks. This was emulation, not the Windows display setting.
+- **Portrait:** unchanged (`public/images/induwara.webp`, 640 px). If a 1600 px or larger original arrives, replace it and re-render
+  `opengraph-image.png` and `twitter-image.png`.
+- **Open for the owner:** supply the portrait original (optional); glance at the header pill over scrolled text at about 911 px in real Chrome;
+  decide whether to trim mobile JavaScript (a separate, larger piece of work).
+
 ## Earlier analysis and the superseded editorial direction (kept for history)
 
 ### Why the first site read as generated
