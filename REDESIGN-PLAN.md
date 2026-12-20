@@ -291,6 +291,23 @@ Phases 1-6e are merged (PR #28) and live. State of the open items from 6e:
 - **Open for the owner:** supply the portrait original (optional); glance at the header pill over scrolled text at about 911 px in real Chrome;
   decide whether to trim mobile JavaScript (a separate, larger piece of work).
 
+## JS trim check and security pass (2026-12-20)
+
+- **JS trim: stopped, no code change.** Lighthouse 13.9.1 mobile, production build, median of 3. The Kaspersky antivirus on the owner's PC injects a
+  210 KB script into localhost pages; it caused 137 of the 183 KiB "unused JS" and all of the "unminified JS" finding. Blocked
+  (`blockedUrlPatterns: ["*kaspersky*"]`), scores are /en 94 (was 83), /si 73 (67), /ta 74 (67), and unused JS is 49 KiB. That 49 KiB is framework code
+  (React DOM, Next client); the site's own client chunks are about 10-17 KB each. `motion` is already only in `components/guide`. Lazy-loading
+  below-the-fold parts would save a few KB, less than the run-to-run variance. The si/ta gap is the LCP element: the hero name's animated letter
+  spans (one /si run gave LCP 2.6 s, others about 6 s). Changing that touches the look, so it was not done. Future Lighthouse runs on this PC need the
+  block pattern, or a clean machine.
+- **Security pass:** `npm audit` 0 vulnerabilities (with and without dev); no secrets in tracked files; `cv/private/` is git-ignored and not in `public/`;
+  no `dangerouslySetInnerHTML`/`eval`; every `_blank` link has `rel="noreferrer"`; about 39 external URLs checked, none broken (LinkedIn answers 999,
+  its bot block). The live site sent only HSTS. `next.config.ts` now also sends `X-Content-Type-Options`, `X-Frame-Options: DENY`, `Referrer-Policy`,
+  `Permissions-Policy` and `Cross-Origin-Opener-Policy`, and drops `X-Powered-By`; seen on `/en`, `/si`, `/guide`, a project page and the CV PDF of a
+  production build, pages still prerendered.
+- **Not done:** a Content-Security-Policy (a nonce-based one forces dynamic rendering and loses the static pages; a hash-based one is a larger piece);
+  Firefox and Safari; live headers after deploy.
+
 ## Earlier analysis and the superseded editorial direction (kept for history)
 
 ### Why the first site read as generated
