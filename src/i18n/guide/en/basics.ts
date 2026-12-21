@@ -127,6 +127,55 @@ export const basicsText: TrackText = {
       example: "A teammate copies .env.example to .env and adds their own keys. Committed a real key? Change it; deleting the file is not enough.",
       use: ["Day one of every project, before the first commit", "A key leaked? Change it at once; Git history keeps old copies"],
     },
+    "sdlc-phases": {
+      title: "Software life cycle (SDLC)",
+      line: "The steps every software project goes through: plan, design, build, test, release, then maintain.",
+      analogy: "Building a house: agree what you need, draw it, build it, inspect it, move in, repair it.",
+      example: "A bus-ticket app: list what riders need, sketch the screens, write the code, check it, publish it, fix bugs.",
+      use: ["Every project, even a small solo one", "Skipping planning or testing costs far more later"],
+      labels: ["Plan", "Design", "Build", "Test", "Release", "Maintain"],
+    },
+    "waterfall-v-model": {
+      title: "Waterfall vs V-model",
+      line: "Do each step once, in order: all planning, then all design, then all code. No going back up.",
+      analogy: "Water flowing down a staircase of pools: it never flows back up.",
+      example: "A medicine-dose system: the rules are fixed by law, so the team plans everything first and checks every step.",
+      use: ["Fixed, clear needs, or strict rules like health and banking", "A change found late is slow and costly to make"],
+      compare: [
+        "Each step finishes before the next starts. Simple to manage, but problems show up late.",
+        "Waterfall where each planning step gets a matching check: needs ↔ user sign-off, design ↔ whole-system check, code ↔ small-part checks.",
+      ],
+    },
+    "iterative-spiral": {
+      title: "Iterative vs spiral",
+      line: "Build the software in rounds: each round adds or improves a working part, and you learn from it.",
+      analogy: "Painting a portrait: a rough sketch first, then more detail with each pass.",
+      example: "A new payment system: round one proves the riskiest part, checking cards, works before the team builds the rest.",
+      use: ["Big or risky projects where not every need is known", "Give each round a clear goal, or the rounds drift"],
+      compare: [
+        "Plan, build and check a small version, then repeat to grow it.",
+        "Iterative, plus a risk check at the start of each round: tackle the riskiest part first.",
+      ],
+    },
+    "agile-scrum-kanban": {
+      title: "Agile: Scrum vs Kanban",
+      line: "Agile means short cycles: show a small working piece, get feedback, adjust the plan. Scrum and Kanban are two ways.",
+      analogy: "Scrum: a weekly meal plan. Kanban: a restaurant's order rail, cooking only a few orders at once.",
+      example: "A food-delivery team picks its top tasks for a two-week sprint, shows the new tip button, then adjusts from user feedback.",
+      use: ["Needs that change often, and users who want to see progress", "Agile still needs planning and testing, not just speed"],
+      compare: [
+        "Fixed sprints of 1–4 weeks. A to-do list (backlog), a short daily stand-up meeting, and a look back (retro) after each sprint.",
+        "A board: To do → Doing → Done. A limit on Doing keeps work flowing. No sprints; work moves when ready.",
+      ],
+    },
+    "devops-lifecycle": {
+      title: "DevOps life cycle",
+      line: "Developers (Dev) and the people who run servers (Ops) work as one team, in a loop that never ends.",
+      analogy: "A relay race on a circular track: no finish line, the baton just keeps going round.",
+      example: "Watching the live app shows checkout slowed after Friday's release; Monday the team plans a fix and ships it that day.",
+      use: ["Apps that change often and must stay up", "By hand the loop is slow; the next slides automate build, test and release"],
+      labels: ["Plan", "Code", "Build", "Test", "Release", "Operate", "Monitor"],
+    },
 
     bundlers: {
       title: "Bundlers: Vite, webpack & esbuild",

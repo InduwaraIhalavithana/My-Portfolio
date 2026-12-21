@@ -54,8 +54,8 @@ export const foundations: readonly GuideSection[] = [
     icon: "wrench",
     emoji: "🧰",
     color: "share",
-    quiz: [3, 0, 2, 1, 0, 2, 1, 2],
-    tools: ["VS Code", "JetBrains IDEs", "GitHub", "uv", "pnpm", "Claude Code / Copilot", "OpenSSH"],
+    quiz: [3, 0, 2, 1, 0, 2, 1, 1, 2, 2],
+    tools: ["VS Code", "JetBrains IDEs", "GitHub", "uv", "pnpm", "Claude Code / Copilot", "OpenSSH", "Jira", "Trello / GitHub Projects"],
     topics: [
       { id: "linux-bash", priority: "must", emoji: "🐧", code: "ls -la\ncd projects/app\ngrep -rn \"TODO\" src\ntail -f logs/app.log" },
       { id: "linux-files-permissions", priority: "must", emoji: "📁", visual: "table", code: "ls -l deploy.sh\nchmod 755 deploy.sh\nchmod 600 .env\nsudo chown app:app /srv/app" },
@@ -67,6 +67,11 @@ export const foundations: readonly GuideSection[] = [
       { id: "gitignore-env-example", priority: "must", emoji: "🙈", code: "# .gitignore\n.env\n\n# .env.example (committed)\nDATABASE_URL=postgres://localhost/app\nSECRET_KEY=replace-me" }, // allow-secret
       { id: "merge-rebase", priority: "should", emoji: "🏞️", compare: ["Merge", "Rebase"] },
       { id: "branching", priority: "good", emoji: "🌳", compare: ["Git Flow", "Trunk-based"] },
+      { id: "sdlc-phases", priority: "must", emoji: "🗓️", visual: "cycle" },
+      { id: "waterfall-v-model", priority: "should", emoji: "🪜", compare: ["Waterfall", "V-model"] },
+      { id: "iterative-spiral", priority: "good", emoji: "🌀", compare: ["Iterative", "Spiral"] },
+      { id: "agile-scrum-kanban", priority: "must", emoji: "🏃", compare: ["Scrum", "Kanban"] },
+      { id: "devops-lifecycle", priority: "should", emoji: "♾️", visual: "cycle" },
       { id: "ci-cd", priority: "must", emoji: "🏭", visual: "flow", compare: ["CI", "CD"] },
       { id: "ci-tools", priority: "good", emoji: "🔧", compare: ["GitHub Actions", "GitLab CI", "Jenkins"] },
       { id: "environments", priority: "should", emoji: "🎬", visual: "flow", compare: ["Development", "Staging", "Production"] },
