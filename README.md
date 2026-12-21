@@ -54,7 +54,7 @@ CI (`.github/workflows/ci.yml`) runs lint, typecheck, tests and build on every p
   almost all framework code, and `motion` is loaded only on the guide pages.
 - When running Lighthouse on a PC with Kaspersky, block its injected script (`blockedUrlPatterns: ["*kaspersky*"]`),
   or the scores read much lower than the site's real ones.
-- Design history, checks and open items: `REDESIGN-PLAN.md`.
+- Design history, checks and open items: `docs/plans/REDESIGN-PLAN.md`.
 
 ## Editing content
 
