@@ -86,6 +86,7 @@ export type GuideText = {
     nextDeck: string;
     finished: string;
     finishedIntro: string;
+    finishedLast: string;
     keyboardHint: string;
     toolboxTitle: string;
     toolboxIntro: string;
@@ -106,7 +107,7 @@ export type GuideText = {
     title: string;
     intro: string;
     levels: Record<"beginner" | "intermediate" | "advanced", string>;
-    projects: Record<Exclude<TrackId, "pro">, Record<"beginner" | "intermediate" | "advanced", readonly string[]>>;
+    projects: Record<TrackId, Record<"beginner" | "intermediate" | "advanced", readonly string[]>>;
     resourcesTitle: string;
     resourcesIntro: string;
     resources: Record<string, string>;

@@ -1,104 +1,9 @@
-import type { TrackExtras, TrackText } from "../types";
+import type { TrackText } from "../types";
 
-// The "Lessons from real projects" deck, plus the slides added to older decks in December 2026.
+// Slides added to older decks in December 2026.
 export const lessonsText: TrackText = {
-  sections: {
-    lessons: { title: "Lessons from real projects", intro: "Mistakes that really happened while building real products, and the habit that prevents each one." },
-  },
+  sections: {},
   topics: {
-    // Lessons deck
-    "tests-vs-product": {
-      title: "Passing tests ≠ a working product",
-      line: "Tests only check what someone thought to test. Use the product yourself before you call it done.",
-      analogy: "Every part of a new car passed inspection, but nobody took it for a drive.",
-      example: "All 168 API tests pass, yet changing the language resets dark mode and the page scrolls sideways on phones. No test looked there.",
-      use: ["Before saying “done”","After every large change"],
-      labels: ["Tests pass","Open the real app","Walk through each role","Done"],
-    },
-    "checks-can-fail": {
-      title: "A check must be able to fail",
-      line: "A check that can never fail tells you nothing. Break something on purpose and make sure the check notices.",
-      analogy: "Press the test button on a smoke alarm. Silence could mean no smoke, or a dead battery.",
-      example: "A test looks for sideways scrolling, but the CSS hides all overflow, so the test passes even when text is cut off.",
-      use: ["Every new test or CI step","When a result looks too good"],
-      labels: ["Write the check","Break it on purpose","See it fail","Fix it and trust it"],
-    },
-    "test-like-users": {
-      title: "Test the way people use it",
-      line: "Use real devices, real sizes, every language and both themes. Most bugs hide where the developer never looks.",
-      analogy: "A chef tastes the dish at the customer's table, not only in the kitchen.",
-      example: "A start script works from the developer's terminal, but fails when the owner double-clicks it. Only a real double-click shows the problem.",
-      use: ["Final checks of any feature","Anything with a screen"],
-      table: {head: ["Check","Why"], rows: [["Phone width","Text gets cut off"],["Every language","Words get longer"],["Light and dark","Colours clash"],["Two user roles","Permissions break"]]},
-    },
-    "one-sentence-purpose": {
-      title: "Purpose in one sentence",
-      line: "Before designing, write what the product is for in one sentence and get the owner to agree.",
-      analogy: "Agree on the destination before arguing about the road.",
-      example: "A team builds a site about reducing food waste, but the owner wanted to fight hunger. The home page, wording and categories must all change at the end.",
-      use: ["The first day of any project","When the team disagrees about features"],
-    },
-    "mockup-vs-product": {
-      title: "An approved mock-up ≠ an approved product",
-      line: "People judge a design only when they can use it. Show real, clickable pages early and ask how they feel.",
-      analogy: "You like a shirt in the photo, then try it on and change your mind.",
-      example: "The client approves the drawings, then rejects the finished site: too plain and too much text. Two real pages in week one would have shown it.",
-      use: ["Any visual work for someone else","Before building many pages"],
-      labels: ["Sketch","Two real pages","Honest feedback","Build the rest"],
-    },
-    "findable-features": {
-      title: "A feature nobody can find does not exist",
-      line: "Building it is half the work. Give it a clear name and one fixed, visible place.",
-      analogy: "A fire extinguisher locked in a cupboard with no sign.",
-      example: "The app has guides on many pages, but the owner asks where they are: the button moves from page to page and never says “Help”.",
-      use: ["Help, search, settings and export buttons","Any feature people rarely use"],
-    },
-    "parity-completeness": {
-      title: "Parity ≠ completeness",
-      line: "Copying everything the old version had also copies its gaps. Make a table of pages and roles, then look for empty cells.",
-      analogy: "Photocopying a form with missing fields gives you a perfect copy with missing fields.",
-      example: "The rewrite keeps every old help guide, so the check passes. But visitors who are not signed in never had one, and still don't.",
-      use: ["Rewrites and migrations","Reviewing a finished feature"],
-      table: {head: ["Help guide?","Visitor","Member","Admin"], rows: [["Home","✗","✓","✓"],["Search","✗","✓","✗"]]},
-    },
-    "longest-language": {
-      title: "The longest language decides the layout",
-      line: "Words grow when translated. Design buttons, menus and cards for the longest language, not only for English.",
-      analogy: "Build the doorway for the tallest person in the house.",
-      example: "A menu fits in English at 1280 px, but in Tamil the account button is pushed off the screen.",
-      use: ["Apps in more than one language","Menus, buttons, tabs and cards"],
-    },
-    "translation-feature": {
-      title: "Translation is a feature",
-      line: "Agree on a word list first, translate meaning instead of words, and read every string beside the original.",
-      analogy: "An interpreter who carries your meaning, not a dictionary read aloud.",
-      example: "“Event” is translated as “festival” in dozens of places. With an agreed word list, the mistake is caught once, at the start.",
-      use: ["Every multilingual product","Help text, emails and error messages"],
-      labels: ["Agree on words","Translate meaning","Read side by side","Check on screen"],
-    },
-    "prove-database": {
-      title: "Prove which database is connected",
-      line: "Before anything that writes or deletes, print the database name and check it. Never trust the setting alone.",
-      analogy: "A surgeon confirms the patient's name before the operation, even with the file in hand.",
-      example: "You point the app at a test database, but the .env file overrides it, so the demo rows land in the real one.",
-      use: ["Seeding, migrating or deleting data","Working with several environments"],
-    },
-    "merge-not-deploy": {
-      title: "A merge is not a deployment",
-      line: "Code on the main branch may not be running yet. Open the live site and look at the new feature itself.",
-      analogy: "Posting a letter is not the same as the letter arriving.",
-      example: "The pull request is merged and the site answers 200 OK, but the server still runs last week's container.",
-      use: ["Every release","When a fix “didn't work” online"],
-      labels: ["Merge","Build","Deploy","See it live"],
-    },
-    "one-yes-one-action": {
-      title: "A yes covers one action",
-      line: "Permission for one step is not permission for the next. Ask before you push, delete or touch real data.",
-      analogy: "Being lent a car for today is not permission to take it tomorrow.",
-      example: "You are asked to check the admin accounts. You find one missing and create it. Helpful, but nobody asked: report it and ask first.",
-      use: ["Pushing, merging, deploying and deleting","Working with AI assistants or in a team"],
-    },
-
     // Added to: frontend
     "design-tokens": {
       title: "Design tokens",
@@ -270,36 +175,5 @@ export const lessonsText: TrackText = {
       compare: ["gunicorn (WSGI): several processes. Great for pages and processor work.","uvicorn (ASGI): one process handles many waiting connections. Great for WebSockets, SSE and slow APIs."],
       use: ["Choosing how to deploy a Python backend","Measure before you change it"],
     },
-
-    // Added to: sdlc
-    "safe-data-migration": {
-      title: "Moving real data safely",
-      line: "Back up, rehearse on a copy, do a dry run that changes nothing, then move the data and compare the counts.",
-      analogy: "Moving house: list every box, practise the route, and count the boxes at the other end.",
-      example: "The import script prints “would create 2 users, 0 changes made”. Only after that looks right does someone run it for real.",
-      use: ["Rewrites and new databases","Any script that changes many rows"],
-      labels: ["Back up","Rehearse on a copy","Dry run","Move and compare"],
-    },
   },
-};
-
-export const lessonsExtras: TrackExtras = {
-  sections: {
-    lessons: {
-      character: {name: "The Veteran", says: "I've made these mistakes so you don't have to. Each one cost real hours; each lesson takes a minute."},
-      recap: [
-        "Green tests are the start of checking, not the end. Use the product as people will.",
-        "Agree on the purpose first; show real pages early.",
-        "Design for the longest language and make every feature easy to find.",
-        "Prove the database, see the release live, and ask before each risky step.",
-      ],
-      quiz: [
-        {q: "How do you know a new automated check really works?", options: ["It is green","It runs fast","You broke something on purpose and it failed","It has many lines"], why: "A check that cannot fail proves nothing."},
-        {q: "Your pull request is merged. How do you know users have the feature?", options: ["Open the live site and use it","The merge button is purple","The tests passed","The site answers 200"], why: "Merging, building and deploying are separate steps. Only the live feature proves all three."},
-        {q: "You are about to load demo data. What comes first?", options: ["Run it quickly","Trust the .env file","Delete the old rows","Print and check the database name"], why: "Settings can be overridden; the connected database cannot lie about its name."},
-        {q: "Which language should a menu's width be tested in?", options: ["Only English","Every language, especially the longest","The shortest one","The team's favourite"], why: "If the longest words fit, the shorter ones do too."},
-      ],
-    },
-  },
-  topics: {},
 };

@@ -9,6 +9,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { FadeIn } from "@/components/fade-in";
 import { DeckGrid } from "@/components/guide/deck-grid";
+import { fill } from "@/components/guide/guide-style";
 import { Practice } from "@/components/guide/practice";
 import { RolePaths } from "@/components/guide/role-paths";
 import { Button } from "@/components/ui/button";
@@ -63,7 +64,9 @@ export default async function GuidePage({ params }: PageProps<"/[lang]/guide">) 
                 {ui.backToPortfolio}
               </a>
               <h1 className="display-title">{ui.title}</h1>
-              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">{ui.intro}</p>
+              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+                {fill(ui.intro, { count: guideSections.length })}
+              </p>
               <p className="mt-4 max-w-2xl text-sm font-medium">{ui.priorityHint}</p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Button

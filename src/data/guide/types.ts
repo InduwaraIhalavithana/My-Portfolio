@@ -1,7 +1,7 @@
 // Shape of the study guide. Structure (order, priority, visuals, quiz answers) lives here in
 // src/data/guide; every word a reader sees lives in src/i18n/guide/<lang>, keyed by the same ids.
 
-export const trackIds = ["foundations", "fullstack", "ai", "pro"] as const;
+export const trackIds = ["foundations", "fullstack", "ai"] as const;
 export type TrackId = (typeof trackIds)[number];
 
 export const priorities = ["must", "should", "good"] as const;

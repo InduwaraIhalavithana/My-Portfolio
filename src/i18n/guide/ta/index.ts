@@ -9,16 +9,14 @@ import { fullstackText } from "./fullstack";
 import { industryText } from "./industry";
 import { qualityText } from "./quality";
 import { basicsText } from "./basics";
-import { lessonsExtras, lessonsText } from "./lessons";
-import { proExtras, proText } from "./pro";
+import { lessonsText } from "./lessons";
 import { toolboxTa } from "./toolbox";
 
 const merged = mergeTracks(
   [foundationsText, foundationsExtras],
   [fullstackText, fullstackExtras],
   [aiText, aiExtras],
-  [proText, proExtras],
-  [lessonsText, lessonsExtras],
+  [lessonsText, { sections: {}, topics: {} }],
   [industryText, { sections: {}, topics: {} }],
   [qualityText, { sections: {}, topics: {} }],
   [basicsText, { sections: {}, topics: {} }],
@@ -33,14 +31,13 @@ export const guideTa: GuideText = {
   ui: {
     title: "Full-stack அல்லது AI/ML பொறியாளராக நீங்கள் அறிய வேண்டியவை",
     intro:
-      "அடிப்படைகள் முதல் கடினமான பகுதிகள் வரை உங்களை அழைத்துச் செல்லும் 31 குறுகிய ஸ்லைடு தொகுப்புகள். ஒவ்வொரு கருத்துக்கும் ஒரு படம், ஓர் உண்மையான சூழ்நிலை, அதை எப்போது பயன்படுத்த வேண்டும் என்ற விளக்கம் உண்டு. ஒவ்வொரு தொகுப்பும் ஒரு சுருக்கத்துடனும் சிறிய வினாடி வினாவுடனும் முடிவடைகிறது.",
+      "அடிப்படைகள் முதல் கடினமான பகுதிகள் வரை உங்களை அழைத்துச் செல்லும் {count} குறுகிய ஸ்லைடு தொகுப்புகள். ஒவ்வொரு கருத்துக்கும் ஒரு படம், ஓர் உண்மையான சூழ்நிலை, அதை எப்போது பயன்படுத்த வேண்டும் என்ற விளக்கம் உண்டு. ஒவ்வொரு தொகுப்பும் ஒரு சுருக்கத்துடனும் சிறிய வினாடி வினாவுடனும் முடிவடைகிறது.",
     stats: { topics: "ஸ்லைடுகள்", tracks: "பாதைகள்", languages: "மொழிகள்" },
-    tracks: { all: "அனைத்தும்", foundations: "அடிப்படைகள்", fullstack: "Full-stack", ai: "AI / ML / DL", pro: "பொறியாளராகப் பணியாற்றுதல்" },
+    tracks: { all: "அனைத்தும்", foundations: "அடிப்படைகள்", fullstack: "Full-stack", ai: "AI / ML / DL" },
     trackIntro: {
       foundations: "நீங்கள் எந்தப் பாதையைத் தேர்ந்தெடுத்தாலும், ஒவ்வொரு பொறியாளருக்கும் தேவையானவை.",
       fullstack: "Browser முதல் தரவுத்தளம் வரை, அது இயங்கும் server வரை.",
       ai: "அடியில் உள்ள கணிதம் முதல் model பயிற்றுவித்தல், LLM செயலிகள் உருவாக்குதல் வரை.",
-      pro: "கொள்கைகள், குழுப்பணி, திட்டமிடல், ஆவணமாக்கல்: உண்மையான திட்டங்கள் எப்படி நிறைவேறுகின்றன.",
     },
     priority: { must: "கட்டாயம்", should: "அறிந்திருக்க வேண்டியது", good: "அறிந்திருப்பது நல்லது" },
     priorityHint: "வரிசைப்படி செல்லுங்கள்: ஒவ்வொரு தொகுப்பும் முந்தையவற்றின் மேல் கட்டப்பட்டது.",
@@ -72,6 +69,7 @@ export const guideTa: GuideText = {
     nextDeck: "அடுத்த தொகுப்பு",
     finished: "தொகுப்பு முடிந்தது!",
     finishedIntro: "மிகவும் நன்று. இதே உற்சாகத்துடன் அடுத்த தொகுப்பைத் தொடருங்கள்.",
+    finishedLast: "மிகவும் நன்று: இதுவே கடைசி தொகுப்பு. இப்போது கற்றதைக் கொண்டு ஏதாவது உருவாக்குங்கள்.",
     keyboardHint: "குறிப்பு: ← → அம்புக்குறி விசைகளைப் பயன்படுத்துங்கள், அல்லது swipe செய்யுங்கள்.",
     toolboxTitle: "கருவிப் பெட்டி: இன்று மக்கள் பயன்படுத்துபவை",
     toolboxIntro: "இந்தத் தலைப்புக்கான பிரபலமான கருவிகள், ஒவ்வொன்றும் எப்போது சரியான தேர்வு என்ற விளக்கத்துடன்.",

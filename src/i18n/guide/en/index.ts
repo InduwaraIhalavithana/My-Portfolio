@@ -9,16 +9,14 @@ import { fullstackText } from "./fullstack";
 import { industryText } from "./industry";
 import { qualityText } from "./quality";
 import { basicsText } from "./basics";
-import { lessonsExtras, lessonsText } from "./lessons";
-import { proExtras, proText } from "./pro";
+import { lessonsText } from "./lessons";
 import { toolboxEn } from "./toolbox";
 
 const merged = mergeTracks(
   [foundationsText, foundationsExtras],
   [fullstackText, fullstackExtras],
   [aiText, aiExtras],
-  [proText, proExtras],
-  [lessonsText, lessonsExtras],
+  [lessonsText, { sections: {}, topics: {} }],
   [industryText, { sections: {}, topics: {} }],
   [qualityText, { sections: {}, topics: {} }],
   [basicsText, { sections: {}, topics: {} }],
@@ -33,14 +31,13 @@ export const guideEn: GuideText = {
   ui: {
     title: "What you need to know to become a full-stack or AI/ML engineer",
     intro:
-      "31 short slide decks that take you from the fundamentals to the hard parts. Every idea comes with a picture, a real scenario and when to use it, and every deck ends with a recap and a quick quiz.",
+      "{count} short slide decks that take you from the fundamentals to the hard parts. Every idea comes with a picture, a real scenario and when to use it, and every deck ends with a recap and a quick quiz.",
     stats: { topics: "Slides", tracks: "Tracks", languages: "Languages" },
-    tracks: { all: "All", foundations: "Foundations", fullstack: "Full-stack", ai: "AI / ML / DL", pro: "Working as an engineer" },
+    tracks: { all: "All", foundations: "Foundations", fullstack: "Full-stack", ai: "AI / ML / DL" },
     trackIntro: {
       foundations: "What every engineer needs, whichever path you choose.",
       fullstack: "From the browser to the database to the server it runs on.",
       ai: "From the maths underneath to training models and building LLM apps.",
-      pro: "Principles, teamwork, planning and documentation: how real projects get done.",
     },
     priority: { must: "Must know", should: "Should know", good: "Good to know" },
     priorityHint: "Go in order: each deck builds on the ones before it.",
@@ -72,6 +69,7 @@ export const guideEn: GuideText = {
     nextDeck: "Next deck",
     finished: "Deck complete!",
     finishedIntro: "Nice work. Keep the momentum going with the next deck.",
+    finishedLast: "Nice work: that was the last deck. Now build something with what you learned.",
     keyboardHint: "Tip: use the ← → arrow keys or swipe.",
     toolboxTitle: "Toolbox: what people use today",
     toolboxIntro: "Popular tools for this topic, and when each one is the right pick.",
