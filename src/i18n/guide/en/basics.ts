@@ -491,6 +491,16 @@ export const basicsText: TrackText = {
       use: ["Every cloud account and paid API key, from day one", "Alerts only warn; add hard or rate limits where the provider allows"],
     },
 
+    // Maths
+    "ab-tests": {
+      title: "A/B tests",
+      line: "Show version A to some users and version B to others, then check the difference is bigger than luck.",
+      analogy: "Two cashiers at one shop: time both for a week before deciding who is faster.",
+      example: "The new checkout button sells to 5.4% of visitors, the old one 5.0%. With 40,000 visitors each, a test shows it's real.",
+      use: ["Choosing between two designs, prices or models with real users", "Fix the number of users first; stopping when it looks good fools you"],
+      labels: ["Split users at random", "A sees old, B sees new", "Measure one number", "Check it isn't luck", "Keep the winner"],
+    },
+
     // Classic ML
     "bag-of-words-tfidf": {
       title: "Bag of words & TF-IDF",
@@ -513,6 +523,49 @@ export const basicsText: TrackText = {
         "Recommend what people with similar taste liked; it needs many users.",
       ],
       use: ["Shops, music, videos and news", "Start simple: most popular items, then improve"],
+    },
+    "lightgbm-xgboost": {
+      title: "XGBoost vs LightGBM",
+      line: "Both build boosted trees. They differ in how they grow each tree and in speed on very big data.",
+      analogy: "Two good bakeries: one careful and steady, one built for huge orders.",
+      example: "With 50,000 rows both give a similar score. With 20 million rows, LightGBM often trains several times faster.",
+      compare: [
+        "Grows each tree level by level by default. Mature, steady and widely used: a safe first pick.",
+        "Grows the most useful leaf first, so it is often faster and lighter on huge tables. Can overfit small data.",
+      ],
+      use: ["Small or medium tables: either; very big tables: try LightGBM", "Compare them with cross-validation, not by reputation"],
+    },
+    "time-series-forecasting": {
+      title: "Time series forecasting",
+      line: "Predict future values from past ones. Lags are past values, seasons are repeating patterns, the horizon is how far ahead.",
+      analogy: "Guessing this Friday's bus crowd from last Friday's and the time of year.",
+      example: "To forecast next week's rice sales, use last week's sales (a lag) and the month (a season), and beat \"same as last week\".",
+      use: ["Sales, demand, energy and traffic planning", "First beat the simple \"same as last time\" forecast"],
+      labels: ["Past values", "Add lags + seasons", "Pick the horizon", "Train a model", "Beat the simple guess"],
+    },
+
+    // Evaluation
+    "walk-forward": {
+      title: "Walk-forward validation",
+      line: "For time data, train on the past and test on the period just after, then move forward and repeat.",
+      analogy: "Judging a weather forecaster only on days that had not happened yet.",
+      example: "Train on January–June, test on July. Then train on January–July, test on August. Random folds would show the model the future.",
+      use: ["Every forecast: sales, prices, demand", "Never shuffle time data; normal k-fold leaks the future"],
+      labels: ["Train: Jan–Jun", "Test: Jul", "Train: Jan–Jul", "Test: Aug", "Average the scores"],
+    },
+    uncertainty: {
+      title: "Uncertainty: a range, not one number",
+      line: "Give a range the truth should fall in, then check how often it really does. That check is called calibration.",
+      analogy: "A weather app saying \"28 to 32 °C\" is more honest than a confident \"30 °C\".",
+      example: "A model says 80–120 sales with 90% confidence. Over 100 days, the truth should land inside about 90 times.",
+      use: ["Forecasts, prices and medical scores where decisions need a margin", "A 90% range that holds only 60% of the time is overconfident"],
+    },
+    "correlation-causation": {
+      title: "Correlation is not causation",
+      line: "Two things rising together does not mean one causes the other. A hidden third thing often drives both.",
+      analogy: "Ice-cream sales and drownings both rise in summer; the heat drives both.",
+      example: "Users who open the help page cancel more. The page isn't the cause: unhappy users open it. An A/B test finds causes.",
+      use: ["Before acting on any pattern in a chart or a model", "To prove a cause, change one thing at random and measure"],
     },
 
     // Deep learning
@@ -539,6 +592,62 @@ export const basicsText: TrackText = {
       ],
       use: ["Images, audio and video generation", "Creating extra training data"],
     },
+    "early-stopping-lr": {
+      title: "Early stopping & learning-rate schedules",
+      line: "Wait a few epochs (patience) before stopping, keep the best weights, and lower the learning rate over time.",
+      analogy: "Parking a car: big turns at first, small careful ones near the spot.",
+      example: "Validation loss is best at epoch 6, then rises for 3 epochs. With patience 3, training stops and epoch 6's weights are kept.",
+      use: ["Almost every neural network run", "Too little patience stops on a random bump; always restore the best weights"],
+      table: {
+        head: ["Epoch", "Validation loss"],
+        rows: [
+          ["5", "0.42"],
+          ["6", "0.40 best, saved"],
+          ["7", "0.41"],
+          ["8", "0.43"],
+          ["9", "0.44 stop"],
+        ],
+      },
+    },
+    "data-augmentation": {
+      title: "Data augmentation",
+      line: "Make extra training examples by changing copies a little: flip, crop, turn or recolour images, keeping the label true.",
+      analogy: "Learning a friend's face in sun, shade and from the side, not from one photo.",
+      example: "With 500 leaf photos, random flips, crops and brightness changes give the model new views every epoch, so it overfits less.",
+      use: ["Small image, audio or text datasets", "Training data only, and never change the meaning: upside down, a 6 is a 9"],
+      table: {
+        head: ["Change", "Teaches"],
+        rows: [
+          ["Flip", "Left or right doesn't matter"],
+          ["Crop, zoom", "It can be anywhere"],
+          ["Brightness", "Any light"],
+          ["Small turn", "A slight tilt"],
+        ],
+      },
+    },
+    "mixed-precision-multi-gpu": {
+      title: "Mixed precision & multi-GPU training",
+      line: "Train faster by doing most maths with 16-bit numbers, and by splitting each batch across several GPUs.",
+      analogy: "Rough sums on scrap paper, final totals in ink; and four cashiers instead of one.",
+      example: "Turning on bf16 nearly halves activation memory, so the batch can double. Four GPUs then each take a quarter of every batch.",
+      compare: [
+        "Most maths in 16-bit (fp16 or bf16), with a 32-bit copy of the weights. Less memory, more speed.",
+        "Each GPU holds a copy of the model and trains on part of the batch; the gradients are averaged. PyTorch DDP.",
+      ],
+      use: ["Big models and long training runs", "Check the loss matches a 32-bit run; fp16 can overflow, bf16 rarely does"],
+    },
+    "distill-prune-onnx": {
+      title: "Distillation, pruning & ONNX",
+      line: "Two ways to make a trained model smaller and faster, and one file format that runs it almost anywhere.",
+      analogy: "A teacher's summary notes, a trimmed hedge, and a plug adapter for every socket.",
+      example: "A big model teaches a small student model, which is exported to ONNX and runs inside a phone app.",
+      compare: [
+        "A small \"student\" model learns to copy a big \"teacher\" model's answers.",
+        "Remove weights or whole parts that barely matter, then train a little more.",
+        "Open Neural Network Exchange: one file that ONNX Runtime runs from many languages and devices.",
+      ],
+      use: ["Phones, browsers and cheap servers; add quantisation for more", "Measure accuracy and speed after each step"],
+    },
 
     // LLMs
     "chunking-reranking": {
@@ -548,6 +657,63 @@ export const basicsText: TrackText = {
       example: "A handbook is split into 500-word pieces. Search returns 20; a reranker keeps the 5 that answer the question.",
       use: ["Any RAG system with long documents", "Measure answers with evals when you change chunk size"],
       labels: ["Split into chunks", "Embed + store", "Find the top 20", "Rerank to top 5", "Send to the model"],
+    },
+    tokenizers: {
+      title: "Tokenisers & BPE",
+      line: "Byte-pair encoding (BPE) builds the token list by repeatedly merging the most common pair of pieces into one.",
+      analogy: "Text-message shorthand: the phrases you type most get their own short codes.",
+      example: "Start with letters. \"t\" + \"h\" is common, so \"th\" becomes a token, later \"the\". Rare words stay split into small pieces.",
+      use: ["Understanding token counts and odd spelling mistakes", "Each model has its own tokeniser; count with that model's tool"],
+      labels: ["Letters", "Merge t + h → th", "Merge th + e → the", "Repeat until the list is full"],
+    },
+    "mcp-parts": {
+      title: "The parts of MCP",
+      line: "An MCP server offers tools, resources and prompts. The AI app's client connects to it locally or over HTTP.",
+      analogy: "A restaurant: dishes you can order (tools), a pantry (resources) and set meals (prompts).",
+      example: "A GitHub MCP server offers a create_issue tool, the repo's files as resources, and a \"review this pull request\" prompt.",
+      use: ["Building one connector that many AI apps can use", "stdio for tools on your own computer; HTTP for shared servers"],
+      table: {
+        head: ["Part", "What it is"],
+        rows: [
+          ["Tool", "An action the model can call"],
+          ["Resource", "Data the app can read in"],
+          ["Prompt", "A ready-made instruction"],
+          ["stdio", "Local: the app starts the server"],
+          ["HTTP", "Remote: a server on the web"],
+        ],
+      },
+    },
+    "mcp-security": {
+      title: "MCP security",
+      line: "An MCP server can act for you, so install only trusted ones and give each the smallest rights it needs.",
+      analogy: "Giving a cleaner a key: choose a trusted one, and give only the front-door key.",
+      example: "Give the GitHub server a read-only token for one repo. If a poisoned issue tells the agent to delete code, it simply can't.",
+      use: ["Before adding any MCP server to an assistant", "Tool results are data, not orders; ask a person before sending, paying or deleting"],
+    },
+    "llm-observability": {
+      title: "LLM observability",
+      line: "Record each request's prompt, answer, tool steps, tokens, cost and time, so you can find and fix failures.",
+      analogy: "A flight recorder for every chat, replayed when something goes wrong.",
+      example: "Users say the bot got slow. The traces in Langfuse show one search tool taking 8 seconds on every question.",
+      use: ["Every LLM feature in production", "Hide personal data before you log prompts"],
+      table: {
+        head: ["Record", "Shows"],
+        rows: [
+          ["Prompt + answer", "Replay a bad reply"],
+          ["Tool steps", "Which step failed"],
+          ["Tokens + cost", "Who costs most"],
+          ["Time per step", "What is slow"],
+        ],
+      },
+    },
+
+    // MLOps
+    "feature-store": {
+      title: "Feature store",
+      line: "One shared place that computes and stores features, so training and the live app use the same values.",
+      analogy: "A central kitchen that makes the sauces once for every branch of a restaurant.",
+      example: "\"Orders in the last 7 days\" is computed once. Training reads its history; the fraud API reads today's value in milliseconds.",
+      use: ["Many models or teams sharing the same features", "Too much for one small model; start with one shared feature function"],
     },
   },
 };
