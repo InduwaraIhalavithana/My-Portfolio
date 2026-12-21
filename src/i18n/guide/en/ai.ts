@@ -443,7 +443,7 @@ export const aiText: TrackText = {
       title: "Training on GPUs",
       line: "GPUs do the huge matrix maths of deep learning in parallel, often tens of times faster than CPUs.",
       analogy: "A thousand people each adding one column, instead of one person adding them all.",
-      example: "Free GPUs: Google Colab and Kaggle notebooks.",
+      example: "Training an image model takes 10 hours on a laptop CPU and 20 minutes on a free Colab GPU.",
     },
 
     // LLM
@@ -501,7 +501,7 @@ export const aiText: TrackText = {
       title: "Vector databases",
       line: "Databases built to store embeddings and find the most similar ones fast.",
       analogy: "A library sorted by meaning, not by title.",
-      example: "pgvector for PostgreSQL, Pinecone, Qdrant, Chroma.",
+      example: "A help bot stores 50,000 support articles as embeddings in pgvector and finds the five closest to each question in milliseconds.",
     },
     "prompt-rag-finetune": {
       title: "Prompting vs RAG vs fine-tuning",
@@ -609,7 +609,7 @@ export const aiText: TrackText = {
       title: "Experiment tracking",
       line: "Record every training run's settings, data version and scores, so you know what worked.",
       analogy: "A lab notebook for experiments.",
-      example: "MLflow, Weights & Biases.",
+      example: "You trained 30 crop models last week. MLflow shows run 17 scored best, with its settings and data version.",
     },
     "model-registry": {
       title: "Model registry",

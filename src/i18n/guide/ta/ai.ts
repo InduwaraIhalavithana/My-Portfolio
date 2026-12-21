@@ -443,7 +443,7 @@ export const aiText: TrackText = {
       title: "GPU களில் பயிற்றுவித்தல்",
       line: "GPU கள் deep learning இன் பெரும் matrix கணிதத்தை இணையாகச் செய்கின்றன, பெரும்பாலும் CPU களை விடப் பல பத்து மடங்கு வேகமாக.",
       analogy: "ஒருவர் எல்லாவற்றையும் கூட்டுவதற்குப் பதிலாக, ஆயிரம் பேர் ஒவ்வொருவரும் ஒரு நிரலைக் கூட்டுதல்.",
-      example: "இலவச GPU கள்: Google Colab, Kaggle notebook கள்.",
+      example: "Laptop CPU இல் 10 மணி நேரம் எடுக்கும் image model பயிற்சி, இலவச Colab GPU இல் 20 நிமிடங்களில் முடிகிறது.",
     },
 
     // LLM
@@ -501,7 +501,7 @@ export const aiText: TrackText = {
       title: "Vector தரவுத்தளங்கள்",
       line: "Embedding களைச் சேமித்து, மிக ஒத்தவற்றை விரைவாகக் கண்டறிய உருவாக்கப்பட்ட தரவுத்தளங்கள்.",
       analogy: "தலைப்பால் அல்ல, பொருளால் ஒழுங்குபடுத்தப்பட்ட நூலகம்.",
-      example: "PostgreSQL க்கு pgvector, Pinecone, Qdrant, Chroma.",
+      example: "ஒரு help bot 50,000 support கட்டுரைகளை embedding களாக pgvector இல் சேமித்து, ஒவ்வொரு கேள்விக்கும் மிக நெருக்கமான ஐந்தை மில்லிவினாடிகளில் கண்டறிகிறது.",
     },
     "prompt-rag-finetune": {
       title: "Prompting, RAG மற்றும் fine-tuning",
@@ -609,7 +609,7 @@ export const aiText: TrackText = {
       title: "பரிசோதனைகளைப் பதிவுசெய்தல்",
       line: "ஒவ்வொரு பயிற்சி ஓட்டத்தின் அமைப்புகள், தரவுப் பதிப்பு, புள்ளிகள் ஆகியவற்றைப் பதிவுசெய்தல்; அப்போது எது வெற்றியளித்தது என்று தெரியும்.",
       analogy: "பரிசோதனைகளுக்கான ஆய்வுகூடக் குறிப்பேடு.",
-      example: "MLflow, Weights & Biases.",
+      example: "கடந்த வாரம் 30 பயிர் model களைப் பயிற்றுவித்தீர்கள். ஓட்டம் 17 அதிகப் புள்ளிகள் பெற்றதையும், அதன் அமைப்புகளையும் தரவுப் பதிப்பையும் MLflow காட்டுகிறது.",
     },
     "model-registry": {
       title: "Model registry",

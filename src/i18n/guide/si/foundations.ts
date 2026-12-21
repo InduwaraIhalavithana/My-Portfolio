@@ -574,7 +574,7 @@ export const foundationsText: TrackText = {
       title: "CSRF",
       line: "අනිෂ්ට වෙබ් අඩවියක්, ඔබ දැනටමත් login වී ඇති වෙබ් අඩවියකට ඉල්ලීමක් යැවීමට ඔබේ බ්‍රවුසරය රවටයි.",
       analogy: "කියවීමට ඉඩ නොදී, කෙනෙකු ලවා ලේඛනයක අත්සන් කරවා ගැනීම.",
-      example: "විසඳුම: CSRF token සහ SameSite cookie.",
+      example: "ඔබ බැංකුවට log in වී සිටියදී, වෙනත් අඩවියක සැඟවුණු form එකක් මුදල් මාරුවක් යවයි. CSRF token එකක් නිසා බැංකුව එය ප්‍රතික්ෂේප කරයි.",
     },
     secrets: {
       title: "රහස් කළමනාකරණය",
@@ -586,7 +586,7 @@ export const foundationsText: TrackText = {
       title: "HTTPS සහ TLS සහතික",
       line: "TLS මගින් සන්නිවේදනය සංකේතනය කරන අතර, වෙබ් අඩවිය සැබවින්ම තමන් කියන අඩවියම බව ඔප්පු කරයි; සහතිකය (certificate) යනු එම සාක්ෂියයි.",
       analogy: "යවන්නා කවුදැයි පෙන්වන නිල මුද්‍රාවක් සහිත, මුද්‍රා තබා වසා ඇති ලියුම් කවරයක්.",
-      example: "Let's Encrypt මගින් නොමිලේ සහතික ලබාදෙයි.",
+      example: "සහතිකයක් නැති නම්, ඔබේ සාප්පුවේ login පිටුවේ Chrome “Not secure” ලෙස අනතුරු අඟවයි. Let's Encrypt විනාඩි කිහිපයකින් නොමිලේ සහතිකයක් දෙයි.",
     },
     "least-privilege": {
       title: "අවම වරප්‍රසාද (Least privilege)",

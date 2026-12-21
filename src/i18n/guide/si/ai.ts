@@ -443,7 +443,7 @@ export const aiText: TrackText = {
       title: "GPU මත පුහුණු කිරීම",
       line: "Deep learning හි ඇති අතිවිශාල matrix ගණනය කිරීම් GPU මගින් සමාන්තරව කරයි; බොහෝ විට CPU එකකට වඩා දස ගුණ කිහිපයකින් වේගවත්ය.",
       analogy: "එක් අයෙකු සියලු අංක එකතු කරනවා වෙනුවට, දහසක් දෙනා එක් එක් තීරුව බැගින් එකවර එකතු කිරීම.",
-      example: "නොමිලේ GPU: Google Colab සහ Kaggle notebooks.",
+      example: "Laptop CPU එකක පැය 10ක් ගන්නා image model පුහුණුව, නොමිලේ ලැබෙන Colab GPU එකක විනාඩි 20කින් අවසන් වේ.",
     },
 
     // LLM
@@ -501,7 +501,7 @@ export const aiText: TrackText = {
       title: "Vector දත්ත සමුදා",
       line: "Embeddings ගබඩා කර, වඩාත්ම සමාන ඒවා ඉක්මනින් සොයා ගැනීම සඳහාම නිර්මාණය කළ දත්ත සමුදාය.",
       analogy: "පොත්වල මාතෘකාව අනුව නොව, අර්ථය අනුව පිළිවෙළට තැබූ පුස්තකාලයක්.",
-      example: "PostgreSQL සඳහා pgvector, Pinecone, Qdrant, Chroma.",
+      example: "Help bot එකක් support ලිපි 50,000ක් embeddings ලෙස pgvector හි ගබඩා කර, සෑම ප්‍රශ්නයකටම වඩාත් සමාන ලිපි පහ මිලිතත්පරවලින් සොයයි.",
     },
     "prompt-rag-finetune": {
       title: "Prompting, RAG සහ fine-tuning",
@@ -609,7 +609,7 @@ export const aiText: TrackText = {
       title: "අත්හදා බැලීම් සටහන් කිරීම",
       line: "සෑම පුහුණු ධාවනයකම සැකසුම්, දත්ත අනුවාදය සහ ලකුණු සටහන් කිරීමයි. එවිට සාර්ථක වූයේ කුමක්දැයි ඔබට දැනගත හැකිය.",
       analogy: "අත්හදා බැලීම් සඳහා වූ විද්‍යාගාර සටහන් පොතක්.",
-      example: "MLflow, Weights & Biases.",
+      example: "පසුගිය සතියේ ඔබ බෝග model 30ක් පුහුණු කළා. 17 වැනි ධාවනය හොඳම ලකුණු ගත් බවත්, එහි සැකසුම් සහ දත්ත අනුවාදයත් MLflow පෙන්වයි.",
     },
     "model-registry": {
       title: "Model registry",

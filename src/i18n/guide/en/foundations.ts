@@ -574,7 +574,7 @@ export const foundationsText: TrackText = {
       title: "CSRF",
       line: "A bad site tricks your browser into sending a request to a site where you are logged in.",
       analogy: "Someone gets you to sign a paper without reading it.",
-      example: "Fix: CSRF tokens and SameSite cookies.",
+      example: "You are logged in to your bank; a hidden form on another site sends a transfer. A CSRF token makes the bank refuse it.",
     },
     secrets: {
       title: "Secrets management",
@@ -586,7 +586,7 @@ export const foundationsText: TrackText = {
       title: "HTTPS & TLS certificates",
       line: "TLS encrypts traffic and proves the site is really who it says; a certificate is that proof.",
       analogy: "A sealed envelope with an official stamp showing who sent it.",
-      example: "Let's Encrypt gives free certificates.",
+      example: "Without a certificate, Chrome warns \"Not secure\" on your shop's login page. Let's Encrypt gives a free one in minutes.",
     },
     "least-privilege": {
       title: "Least privilege",
