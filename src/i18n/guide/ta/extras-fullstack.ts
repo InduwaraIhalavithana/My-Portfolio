@@ -129,6 +129,7 @@ export const fullstackExtras: TrackExtras = {
         "Logs, metrics, traces மூலம் production ஐக் கண்காணியுங்கள்.",
         "Nginx கோப்புகளை வழங்கும், HTTPS ஐ வைத்திருக்கும், /api ஐ backend க்கு அனுப்பும். மீட்டெடுப்பைப் பயிற்சி செய்த பின்னரே backup கணக்கில் வரும்.",
         "கோப்புகள் கையொப்பமிட்ட இணைப்புகளுக்குப் பின்னால் object storage இல் உள்ளன; /health, error tracking, SLOs production ஐக் கண்காணிக்கின்றன; feature flags உம் budget உம் சேதத்தைக் குறைக்கின்றன.",
+        "ஒருமுறை build செய்து அதே image ஐ அனுப்புங்கள். App கள் IAM roles பெற்று, secrets ஐ vault இலிருந்து எடுக்கின்றன. இரண்டு zones இல் நகல்கள், ஒப்புக்கொண்ட RPO, RTO, குற்றம் சாட்டாத மதிப்பாய்வுகள்.",
       ],
       quiz: [
         { q: "“என் கணினியில் வேலை செய்கிறதே” என்பதை முக்கியமாகத் தீர்ப்பது…", options: ["அதிக RAM", "Code குறிப்புகள்", "CDN", "Containers (Docker)"], why: "Container அதே சூழலை எல்லா இடத்துக்கும் கொண்டுசெல்கிறது." },
@@ -140,6 +141,8 @@ export const fullstackExtras: TrackExtras = {
         { q: "புதிய அம்சத்தை வெளியீடு இல்லாமல் சில நொடிகளில் அணைக்க உதவுவது…", options: ["Feature flag", "Migration", "CDN", "Backup"], why: "Code ஏற்கெனவே நேரலையில் உள்ளது; அதை யார் பார்ப்பது என்பதை flag தீர்மானிக்கிறது." },
         { q: "\"99.9% requests வெற்றி பெறுகின்றன\" என்பது எதற்கு உதாரணம்?", options: ["Dockerfile", "SLO", "Health check", "Canary"], why: "Service level objective என்பது இலக்கு; மீதமுள்ள 0.1% தான் error budget." },
         { q: "Server ஐ மாற்றும்போது எதையும் இழக்காமல் இருக்க, upload செய்த படங்கள் எங்கே இருக்க வேண்டும்?", options: ["Server இன் disk இல்", "Git repository இல்", "S3 போன்ற object storage இல்", "Cookie இல்"], why: "Object storage கோப்புகளை server களிலிருந்து தனியாக வைக்கிறது; server கள் வந்து போகலாம்." },
+        { q: "Web app க்கு ஒரு storage bucket ஐப் படிப்பது மட்டுமே தேவை. அதற்குக் கொடுக்க வேண்டியது…", options: ["Root கணக்கின் key", "அந்த bucket ஐ மட்டும் அனுமதிக்கும் role", "Admin user", "Public bucket"], why: "குறுகிய IAM role, app எப்போதாவது ஊடுருவப்பட்டால் சேதத்தைக் குறைக்கிறது." },
+        { q: "\"அதிகபட்சம் 15 நிமிட ஆர்டர்களை மட்டுமே இழக்கலாம்\" என்பது அமைப்பது…", options: ["RTO", "SLO", "TTL", "RPO"], why: "RPO என்பது இழக்கக்கூடிய தரவு அளவு; RTO என்பது மீள எடுக்கக்கூடிய நேரம்." },
       ],
     },
     "system-design": {

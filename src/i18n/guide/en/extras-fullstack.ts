@@ -129,6 +129,7 @@ export const fullstackExtras: TrackExtras = {
         "Watch production with logs, metrics and traces.",
         "Nginx serves files, holds HTTPS and forwards /api to the backend. A backup counts only after you have practised a restore.",
         "Files live in object storage behind signed links; /health, error tracking and SLOs keep production in view; feature flags and budgets limit damage.",
+        "Build once and ship the same image. Apps get IAM roles and fetch secrets from a vault. Copies in two zones, agreed RPO and RTO, and blameless reviews.",
       ],
       quiz: [
         { q: "\"It works on my machine\" is mainly solved by…", options: ["More RAM", "Code comments", "A CDN", "Containers (Docker)"], why: "The container carries the same environment everywhere." },
@@ -140,6 +141,8 @@ export const fullstackExtras: TrackExtras = {
         { q: "A new feature can be switched off in seconds, with no release, using…", options: ["A feature flag", "A migration", "A CDN", "A backup"], why: "The code is already live; the flag decides who sees it." },
         { q: "\"99.9% of requests succeed\" is an example of…", options: ["A Dockerfile", "An SLO", "A health check", "A canary"], why: "A service level objective is a target; the 0.1% left over is the error budget." },
         { q: "Where should uploaded photos live, so replacing a server loses none?", options: ["The server's disk", "The Git repository", "Object storage such as S3", "A cookie"], why: "Object storage keeps files apart from servers, which can then come and go." },
+        { q: "A web app only needs to read one storage bucket. It should get…", options: ["The root account's key", "A role allowed only that bucket", "An admin user", "A public bucket"], why: "A narrow IAM role limits the damage if the app is ever broken into." },
+        { q: "\"We may lose at most 15 minutes of orders\" sets the…", options: ["RTO", "SLO", "TTL", "RPO"], why: "RPO is how much data you may lose; RTO is how long recovery may take." },
       ],
     },
     "system-design": {

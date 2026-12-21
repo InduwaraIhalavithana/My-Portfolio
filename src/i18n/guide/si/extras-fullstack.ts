@@ -129,6 +129,7 @@ export const fullstackExtras: TrackExtras = {
         "Logs, metrics සහ traces මගින් production නිරීක්ෂණය කරන්න.",
         "Nginx ගොනු සපයයි, HTTPS තබා ගනී, /api ඉල්ලීම් backend එකට යවයි. Backup එකක් වටින්නේ ප්‍රතිසාධනයක් පුහුණු වූ පසුව පමණි.",
         "ගොනු අත්සන් කළ සබැඳි පිටුපස object storage හි ඇත; /health, error tracking සහ SLOs production නිරීක්ෂණය කරයි; feature flags සහ අයවැය හානිය සීමා කරයි.",
+        "එක් වරක් build කර එම image එකම යවන්න. Apps වලට IAM roles ලැබෙන අතර secrets vault එකකින් ගනී. Zones දෙකක පිටපත්, එකඟ වූ RPO සහ RTO, දොස් නොකියන සමාලෝචන.",
       ],
       quiz: [
         { q: "“මගේ පරිගණකයේ නම් හරියට වැඩ කරනවා” යන ගැටලුව ප්‍රධාන වශයෙන් විසඳන්නේ කුමක්ද?", options: ["වැඩි RAM", "කේත අදහස් (comments)", "CDN එකක්", "Containers (Docker)"], why: "Container එක ඕනෑම තැනකට එකම පරිසරය රැගෙන යයි." },
@@ -140,6 +141,8 @@ export const fullstackExtras: TrackExtras = {
         { q: "අලුත් විශේෂාංගයක් නිකුතුවක් නැතිව තත්පර කිහිපයකින් අක්‍රිය කළ හැක්කේ…", options: ["Feature flag එකකින්", "Migration එකකින්", "CDN එකකින්", "Backup එකකින්"], why: "කේතය දැනටමත් සජීවීයි; එය දකින්නේ කවුදැයි flag එක තීරණය කරයි." },
         { q: "\"requests වලින් 99.9% සාර්ථකයි\" යනු කුමක සඳහා උදාහරණයක්ද?", options: ["Dockerfile එකක්", "SLO එකක්", "Health check එකක්", "Canary එකක්"], why: "Service level objective යනු ඉලක්කයකි; ඉතිරි 0.1% error budget එකයි." },
         { q: "Server එකක් ප්‍රතිස්ථාපනය කළ විට කිසිවක් නැති නොවීමට, upload කළ ඡායාරූප තිබිය යුත්තේ කොහේද?", options: ["Server එකේ disk එකේ", "Git repository එකේ", "S3 වැනි object storage හි", "Cookie එකක"], why: "Object storage ගොනු servers වලින් වෙන් කර තබයි; එවිට servers පැමිණ යා හැකිය." },
+        { q: "Web app එකකට අවශ්‍ය එක් storage bucket එකක් කියවීම පමණි. එයට ලැබිය යුත්තේ…", options: ["Root ගිණුමේ key එක", "එම bucket එකට පමණක් ඉඩ දෙන role එකක්", "Admin user කෙනෙක්", "Public bucket එකක්"], why: "පටු IAM role එකක්, app එකට කවදා හෝ කඩා වැදුණොත් හානිය සීමා කරයි." },
+        { q: "\"අපට නැති විය හැක්කේ උපරිම ඇණවුම් මිනිත්තු 15ක් පමණි\" යන්නෙන් සකසන්නේ…", options: ["RTO", "SLO", "TTL", "RPO"], why: "RPO යනු නැති විය හැකි දත්ත ප්‍රමාණයයි; RTO යනු යළි ක්‍රියා කිරීමට ගත හැකි කාලයයි." },
       ],
     },
     "system-design": {
