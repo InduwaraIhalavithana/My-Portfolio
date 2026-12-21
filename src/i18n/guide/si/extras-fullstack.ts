@@ -10,6 +10,7 @@ export const fullstackExtras: TrackExtras = {
         "ප්‍රවේශ්‍යතාව යනු සැමට යෙදුම භාවිත කළ හැකි වීමයි.",
         "Core Web Vitals මගින් වේගය මනින්න: LCP, INP, CLS.",
         "සෑම element එකක්ම කොටුවකි: අන්තර්ගතය, padding, border, margin. await මඟින් පිටුව ඇණ නොසිටුවා, fetch වැනි කාලය ගතවන කාර්යයන් බලා සිටීමට ඉඩ දෙයි.",
+        "Apps ජනතාවට ළඟා වන්නේ native, cross-platform, web (PWA) හෝ desktop ලෙසයි: අයවැය සහ හැඟීම අනුව තෝරන්න.",
       ],
       quiz: [
         { q: "වෙබ් අඩවියක ප්‍රධාන menu එක වට කිරීමට වඩාත් සුදුසු tag එක කුමක්ද?", options: ["<nav>", "<div>", "<span>", "<b>"], why: "<nav> වැනි semantic tag මගින් එම කොටස කුමක්දැයි බ්‍රවුසරවලට සහ screen reader වලට කියයි." },
@@ -18,6 +19,7 @@ export const fullstackExtras: TrackExtras = {
         { q: "CLS මගින් මනින්නේ කුමක්ද?", options: ["Server වියදම", "Login වේගය", "රූපයේ ප්‍රමාණය", "පිටුව load වන අතරතුර අංග කොතරම් ස්ථානය වෙනස් කරනවාද යන්න"], why: "Cumulative Layout Shift: අන්තර්ගතය හදිසියේ ස්ථානය වෙනස් කළ විට, මිනිසුන් වැරදි තැනක් ඔබයි." },
         { q: "ඇතුළත සිට පිටතට, CSS කොටුවක පිළිවෙළ…", options: ["Margin, border, padding, අන්තර්ගතය", "අන්තර්ගතය, padding, border, margin", "Padding, අන්තර්ගතය, margin, border", "Border, අන්තර්ගතය, padding, margin"], why: "අන්තර්ගතය මැද ඇත; padding, ඉන්පසු border, ඉන්පසු margin එය වට කරයි." },
         { q: "await fetch(…) server එක එනතුරු බලා සිටින අතරතුර, JavaScript…", options: ["මුළු පිටුවම ඇණ හිටුවයි", "ඉල්ලීම අවලංගු කරයි", "පිටුව නැවත ආරම්භ කරයි", "වෙනත් කේත ධාවනය කරයි"], why: "Promise එක පසුබිමේ බලා සිටින අතර, event loop එක ඒ අතරතුර වෙනත් කාර්යයන් ධාවනය කරයි." },
+        { q: "iPhone සහ Android app දෙකටම එක් codebase එකක් යනු…", options: ["SwiftUI", "Jetpack Compose", "React Native හෝ Flutter", "Electron"], why: "Cross-platform මෙවලම් එක් codebase එකක් බෙදා ගනී; SwiftUI සහ Compose එක් platform එකකට පමණක් native වේ." },
       ],
     },
     react: {
@@ -46,6 +48,7 @@ export const fullstackExtras: TrackExtras = {
         "සෑම input එකක්ම server එකේදී තහවුරු කරන්න; වියදම් අධික දේ cache කරන්න.",
         "මන්දගාමී වැඩ queue වලට යවන්න; ගැළපෙන සජීවී යාවත්කාලීන ක්‍රමය තෝරන්න.",
         "එකම අදහස් වෙනත් stacks වලද ඇත: Spring Boot (Java), ASP.NET Core (C#). RabbitMQ කාර්යයන් බෙදා දෙයි, Kafka සිදුවීම් ලොගයක් තබා ගනී.",
+        "OpenAPI, API එක එක් ගොනුවකින් විස්තර කරයි; timeouts සහ circuit breakers කැඩුණු සේවා සඳහා බලා සිටීම නවත්වයි; durable workflows restart වලින් බේරේ.",
       ],
       quiz: [
         { q: "දත්ත කියවීමට පමණක් භාවිත කළ යුතු HTTP method එක කුමක්ද?", options: ["POST", "GET", "DELETE", "PATCH"], why: "GET කියවීම සඳහාය; එය කිසිවිටෙක කිසිවක් වෙනස් නොකළ යුතුය." },
@@ -54,6 +57,8 @@ export const fullstackExtras: TrackExtras = {
         { q: "Status code 404 යන්නෙහි අර්ථය කුමක්ද?", options: ["Server කඩා වැටුණා", "නිර්මාණය කළා", "සොයා ගත නොහැක", "Login වී නැත"], why: "404 = ඔබ ඉල්ලූ දෙය නොපවතී." },
         { q: "බිල්පත්, තොග සහ වාර්තා යන සියල්ලටම එකම \"order paid\" සිදුවීම, පසුවද කියවිය යුතුය. භාවිත කරන්න…", options: ["RabbitMQ", "Kafka", "Cron job එකක්", "CSV ගොනුවක්"], why: "Kafka තෝරාගත් කාලයක් සිදුවීම් තබා ගන්නා බැවින්, සේවා රැසකට ඒවා නැවත කියවිය හැක." },
         { q: "CI pipeline ගොනුවක් සාමාන්‍යයෙන් ලියන්නේ…", options: ["CSV", "XML", "YAML", "Markdown"], why: "YAML මිනිසුන්ට කියවීමට සහ සංස්කරණය කිරීමට පහසු බැවින්, config සහ CI ගොනු එය භාවිත කරයි." },
+        { q: "වෙනත් සේවාවක් නිතරම හිර වෙයි. සෑම request එකක්ම ඒ සඳහා බලා සිටීම නැවැත්වීමට එක් කරන්න…", options: ["විශාල දත්ත සමුදායක්", "වැඩි logging", "CDN එකක්", "Timeout එකක් සහ circuit breaker එකක්"], why: "Timeout එක සෑම බලා සිටීමක්ම සීමා කරයි; breaker එක ටික කලකට කැඩුණු සේවාව ඇමතීම නවත්වයි." },
+        { q: "සෑම endpoint එකක්ම එහි ආදාන සහ පිළිතුරු සමඟ ලැයිස්තු කර, /docs පිටුවට බලය දෙන ගොනුව…", options: ["OpenAPI ගොනුවකි", ".env ගොනුවකි", "package.json", "Dockerfile එකකි"], why: "OpenAPI මුළු API එකම විස්තර කරයි; එබැවින් මෙවලම්වලට එයින් docs, client කේත සහ tests සෑදිය හැකිය." },
       ],
     },
     auth: {
@@ -63,12 +68,14 @@ export const fullstackExtras: TrackExtras = {
         "Sessions ඉවත් කිරීම පහසුය; JWT පහසුවෙන් පරිමාණය වේ.",
         "කෙටි කාලීන access token + refresh token මගින් කාන්දුවීමකින් වන හානිය සීමා කරයි.",
         "බොහෝ යෙදුම්වලට භූමිකා (RBAC) ප්‍රමාණවත්ය; “Sign in with Google” ක්‍රියා කරන්නේ OAuth මගිනි.",
+        "BaaS එකක් (Firebase, Supabase) සූදානම් කළ පිවිසීම සහ දත්ත දෙයි; row-level security මඟින් දත්ත සමුදායම අන් අයගේ පේළි සඟවයි.",
       ],
       quiz: [
         { q: "මුරපද ගබඩා කිරීමට ආරක්ෂිත වන්නේ කුමක්ද?", options: ["MD5", "සාමාන්‍ය පෙළ", "bcrypt හෝ Argon2", "Base64"], why: "ඒවා මුරපද සඳහාම නිර්මාණය කළ, මන්දගාමී, salt සහිත hash ක්‍රමයි." },
         { q: "පරිශීලකයෙකු සියලු උපාංගවලින් ක්ෂණිකව logout කිරීමට පහසුම ක්‍රමය කුමක්ද?", options: ["Server-side sessions", "දිගු කාලීන JWT", "localStorage සලකුණු", "විශාල cookie"], why: "Server එකේ ඇති session එක මකා දැමූ විට එය වහාම අවසන් වේ." },
         { q: "“Sign in with Google” ගොඩනගා ඇත්තේ කුමක් මතද?", options: ["CORS", "CSRF", "RBAC", "OAuth 2.0 / OpenID Connect"], why: "OAuth මගින් අවසර ලබාදෙයි; OpenID Connect මගින් ඔබ කවුද යන්න එක් කරයි." },
         { q: "Port 5173 හි ඇති ඔබේ React යෙදුමට port 8000 හි API එක කැඳවිය නොහැක. බොහෝ විට ඔබට සැකසිය යුත්තේ කුමක්ද?", options: ["HTTPS", "API එකේ CORS", "CDN එකක්", "MFA"], why: "API එක අවසර නොදෙන්නේ නම්, වෙනත් origin එකකට කරන කැඳවීම් බ්‍රවුසරය අවහිර කරයි." },
+        { q: "Row-level security සමඟ, A පරිශීලකයා B ගේ පේළි කියවීම නවත්වන්නේ කුමක්ද?", options: ["Browser එක", "දත්ත සමුදායම", "CSS", "CDN එක"], why: "නීතිය දත්ත සමුදාය තුළ ඇත; එබැවින් app එක පරීක්ෂා කිරීමට අමතක කළත් එය ක්‍රියා කරයි." },
       ],
     },
     databases: {
@@ -79,6 +86,7 @@ export const fullstackExtras: TrackExtras = {
         "Transaction එකක් එක්කෝ සම්පූර්ණයෙන්ම සිදු වේ, නැතහොත් කිසිසේත් සිදු නොවේ (ACID).",
         "N+1 query ගැන සැලකිලිමත් වන්න; replicas සහ shards මගින් පරිමාණය කරන්න.",
         "GROUP BY එක් කණ්ඩායමකට එක් සාරාංශයක් දෙයි; තර්කනය දත්ත සමුදාය තුළද තිබිය හැක (PL/SQL); search engines වචන අකුරු වැරදුණත් ඉක්මනින් සොයා ගනී.",
+        "මුදල් decimals හෝ ශත ලෙස, වේලාව UTC වලින්; optimistic locking version අංකයක් පරීක්ෂා කරයි; audit logs වලට එකතු කරනවා පමණයි.",
       ],
       quiz: [
         { q: "බැංකු මුදල් මාරු කිරීම්වලට අවශ්‍ය වන්නේ කුමක්ද?", options: ["Eventual consistency", "ACID transactions", "දත්ත සමුදායක් අවශ්‍ය නැත", "Cache එකක් පමණි"], why: "මුදල් කිසිවිටෙක අඩක් පමණක් මාරු නොවිය යුතුය." },
@@ -87,6 +95,8 @@ export const fullstackExtras: TrackExtras = {
         { q: "සජීවී production වගුවකට තීරුවක් ආරක්ෂිතව එක් කරන්නේ කෙසේද?", options: ["Migration එකකින්", "පේළි අතින් සංස්කරණය කිරීමෙන්", "Server එක නැවත ආරම්භ කිරීමෙන්", "අලුත් දත්ත සමුදායකින්"], why: "Migrations යනු අනුවාද සහිත, නැවත නැවත කළ හැකි ව්‍යුහ වෙනස්කම්ය." },
         { q: "කණ්ඩායම් කිරීමෙන් පසු, මුළු වියදම 5,000ට වැඩි පාරිභෝගිකයින් පමණක් තබා ගැනීමට භාවිත කරන්නේ…", options: ["WHERE", "ORDER BY", "HAVING", "LIMIT"], why: "WHERE කණ්ඩායම් කිරීමට පෙර පේළි පෙරයි; HAVING පසුව කණ්ඩායම් පෙරයි." },
         { q: "කඩයක සෙවීම, අය \"ipone\" ලෙස ටයිප් කළත් \"iPhone\" සොයා ගත යුතුය. එක් කරන්න…", options: ["Elasticsearch වැනි search engine එකක්", "තවත් RAM", "Stored procedure එකක්", "දෙවන SQL වගුවක්"], why: "Search engines වචන index එකක් සාදා, අකුරු වැරදි සහ ප්‍රතිඵල පෙළගැස්වීම හසුරුවයි." },
+        { q: "මිල සඳහා නිවැරදි වර්ගය කුමක්ද?", options: ["float", "DECIMAL හෝ සම්පූර්ණ ශත", "text", "boolean"], why: "Floats වට කරයි, එබැවින් 0.1 + 0.2 හරියටම 0.3 නොවේ; decimals සහ ශත නිවැරදියි." },
+        { q: "Admin දෙදෙනෙක් එකම භාණ්ඩය සුරකියි. දෙවන සුරැකීම ප්‍රතික්ෂේප කරන version column එක…", options: ["Sharding", "Index එකක්", "Foreign key එකක්", "Optimistic locking"], why: "සෑම සුරැකීමක්ම තමන් කියවූ version එක පරීක්ෂා කරයි; එය වෙනස් වී නම්, වෙනත් අයෙක් කලින් සුරැකුවා." },
       ],
     },
     architecture: {
@@ -97,6 +107,7 @@ export const fullstackExtras: TrackExtras = {
         "Stateless server පහසුවෙන් පරිමාණය වේ.",
         "Events මගින් කොටස් එකිනෙකින් වෙන් කරයි; gateway එකක් සේවා සියල්ලටම එක් ප්‍රධාන දොරටුවක් ලබාදෙයි.",
         "Stack එකක් යනු එක් ස්තරයකට එක් තේරීමකි; අදහස් වෙනත් stacks වලටද ගෙන යා හැක. ව්‍යවසාය පද්ධති (ERP, EAM, FSM) දශක ගණනක් මුළු සමාගම්ම ධාවනය කරයි.",
+        "නිෂ්පාදනයකට කොටස් අටක් ඇත; DDD කේතය ව්‍යාපාරික ක්ෂේත්‍ර අනුව, CQRS කියවීම් ලිවීම් වලින් බෙදයි; outbox එක සිදුවීම් ආරක්ෂිතව යවයි.",
       ],
       quiz: [
         { q: "අලුත් නිෂ්පාදනයක් සාදන කුඩා කණ්ඩායමක් සාමාන්‍යයෙන් ආරම්භ කළ යුත්තේ කුමකින්ද?", options: ["Modular monolith එකකින්", "Microservices 50කින්", "Serverless පමණක්", "Backend එකක් නොමැතිව"], why: "එය සෑදීමට සහ පරීක්ෂා කිරීමට සරල වන අතර, පසුව අවශ්‍ය නම් බෙදිය හැකිය." },
@@ -105,6 +116,8 @@ export const fullstackExtras: TrackExtras = {
         { q: "ස්ථරගත යෙදුමක route එකක් කැඳවිය යුත්තේ කුමක්ද?", options: ["දත්ත සමුදාය කෙලින්ම", "Repository එක කැඳවන service එකක්", "Frontend එක", "වෙනත් route එකක්"], why: "සෑම ස්ථරයක්ම කතා කරන්නේ තමන්ට පහළින් ඇති ස්ථරය සමඟ පමණි." },
         { q: "මූල්‍ය, තොග, කාර්ය මණ්ඩලය සහ ව්‍යාපෘති එකට ධාවනය කරන මෘදුකාංගය…", options: ["CDN එකක්", "ERP පද්ධතියක්", "Linter එකක්", "Load balancer එකක්"], why: "ERP යනු enterprise resource planning ය: මුළු සමාගමටම එක් පද්ධතියකි." },
         { q: "එක් stack එකකදී ඔබ ඉගෙන ගන්නා අදහස්…", options: ["වෙනත් තැනක නිෂ්ඵලය", "Python හි පමණක් ක්‍රියා කරයි", "සෑම වසරකම කල් ඉකුත් වේ", "වෙනත් stacks වලටද ගෙන යා හැක"], why: "Controllers, services, දත්ත සමුදා සහ cache සෑම stack එකකම සමානය; වෙනස් වන්නේ නම් පමණි." },
+        { q: "ඔබ ඇණවුමක් සුරකින අතර \"ඇණවුම තැබුවා\" ද නිවේදනය කළ යුතුය; server එක crash වුවද දෙකම නැති නොවිය යුතුය. භාවිත කරන්න…", options: ["වෙනම requests දෙකක්", "Outbox රටාව", "විශාල server එකක්", "පැයක් පාසා cron job එකක්"], why: "ඇණවුම සහ පණිවිඩය එක් transaction එකකින් සුරැකේ; worker කෙනෙක් පසුව පණිවිඩය යවයි." },
+        { q: "Headless CMS එකක්…", options: ["දත්ත සමුදායක් නැත", "දුරකථනවල පමණක් ධාවනය වේ", "සංස්කාරකයින්ට අඩවිය API හරහා ලබා ගන්නා අන්තර්ගතය ලිවීමට ඉඩ දෙයි", "Git ප්‍රතිස්ථාපනය කරයි"], why: "එය අන්තර්ගතය ගබඩා කර සංස්කරණය කරයි, නමුත් තමන්ගේම වෙබ් අඩවියක් නැත; ඔබේ අඩවිය අන්තර්ගතය ඉල්ලයි." },
       ],
     },
     devops: {
@@ -115,6 +128,7 @@ export const fullstackExtras: TrackExtras = {
         "Proxy, load balancer සහ CDN ඔබේ යෙදුම ඉදිරියේ සිටී.",
         "Logs, metrics සහ traces මගින් production නිරීක්ෂණය කරන්න.",
         "Nginx ගොනු සපයයි, HTTPS තබා ගනී, /api ඉල්ලීම් backend එකට යවයි. Backup එකක් වටින්නේ ප්‍රතිසාධනයක් පුහුණු වූ පසුව පමණි.",
+        "ගොනු අත්සන් කළ සබැඳි පිටුපස object storage හි ඇත; /health, error tracking සහ SLOs production නිරීක්ෂණය කරයි; feature flags සහ අයවැය හානිය සීමා කරයි.",
       ],
       quiz: [
         { q: "“මගේ පරිගණකයේ නම් හරියට වැඩ කරනවා” යන ගැටලුව ප්‍රධාන වශයෙන් විසඳන්නේ කුමක්ද?", options: ["වැඩි RAM", "කේත අදහස් (comments)", "CDN එකක්", "Containers (Docker)"], why: "Container එක ඕනෑම තැනකට එකම පරිසරය රැගෙන යයි." },
@@ -123,6 +137,9 @@ export const fullstackExtras: TrackExtras = {
         { q: "එක් මන්දගාමී ඉල්ලීමක් එක් එක් සේවාවේ කොපමණ කාලයක් ගත කළාදැයි බැලීමට භාවිත කළ යුත්තේ කුමක්ද?", options: ["Logs පමණි", "Traces", "CDN එකක්", "Docker Compose"], why: "Trace එකක් මගින් එක් ඉල්ලීමක් එය ගමන් කළ සෑම සේවාවක් හරහාම අනුගමනය කරයි." },
         { q: "Kubernetes හි, ඔබේ container එක ධාවනය කරන කුඩාම ඒකකය…", options: ["Node", "Cluster", "Pod", "Service"], why: "Pod එකක සාමාන්‍යයෙන් එක් container එකක් ඇත; nodes යනු pods ධාවනය කරන යන්ත්‍රයි." },
         { q: "Backup එකක් ක්‍රියා කරන බව සනාථ වන්නේ කවදාද?", options: ["ගොනුව පවතින විට", "එය විශාල වූ විට", "එය සංකේතනය කළ විට", "ඔබ එය ප්‍රතිසාධනය කිරීම පුහුණු වූ පසු"], why: "Backup එක සම්පූර්ණ බවත්, ඔබ පියවර දන්නා බවත් පෙන්වන්නේ සැබෑ ප්‍රතිසාධනයක් පමණි." },
+        { q: "අලුත් විශේෂාංගයක් නිකුතුවක් නැතිව තත්පර කිහිපයකින් අක්‍රිය කළ හැක්කේ…", options: ["Feature flag එකකින්", "Migration එකකින්", "CDN එකකින්", "Backup එකකින්"], why: "කේතය දැනටමත් සජීවීයි; එය දකින්නේ කවුදැයි flag එක තීරණය කරයි." },
+        { q: "\"requests වලින් 99.9% සාර්ථකයි\" යනු කුමක සඳහා උදාහරණයක්ද?", options: ["Dockerfile එකක්", "SLO එකක්", "Health check එකක්", "Canary එකක්"], why: "Service level objective යනු ඉලක්කයකි; ඉතිරි 0.1% error budget එකයි." },
+        { q: "Server එකක් ප්‍රතිස්ථාපනය කළ විට කිසිවක් නැති නොවීමට, upload කළ ඡායාරූප තිබිය යුත්තේ කොහේද?", options: ["Server එකේ disk එකේ", "Git repository එකේ", "S3 වැනි object storage හි", "Cookie එකක"], why: "Object storage ගොනු servers වලින් වෙන් කර තබයි; එවිට servers පැමිණ යා හැකිය." },
       ],
     },
     "system-design": {
@@ -153,7 +170,7 @@ export const fullstackExtras: TrackExtras = {
     },
     responsive: {
       use: ["සෑම වෙබ් අඩවියක්ම: බොහෝ අමුත්තන් පැමිණෙන්නේ දුරකථනවලිනි", "375px පළලකින් පරීක්ෂා කරන්න"],
-      table: { head: ["තිරය", "පළල", "පේළියකට card"], rows: [["දුරකථනය", "< 768px", "1"], ["ටැබ්ලට්", "768px+", "2"], ["ලැප්ටොප්", "1024px+", "3"]] },
+      table: { head: ["තිරය", "පළල", "Cards"], rows: [["දුරකථනය", "< 768px", "1"], ["ටැබ්ලට්", "768px+", "2"], ["ලැප්ටොප්", "1024px+", "3"]] },
     },
     "dom-events": {
       example: "“Add to cart” click කළ විට, පිටුව නැවත load නොකර, shopping cart එකේ ඇති අයිතම ගණන යාවත්කාලීන වේ.",
@@ -308,7 +325,7 @@ export const fullstackExtras: TrackExtras = {
     "sql-joins": {
       example: "සෑම ඇණවුමක්ම පාරිභෝගිකයාගේ නම සමඟ පෙන්වීමට, user_id මත orders සහ users වගු join කරන්න.",
       use: ["සම්බන්ධිත වගු ඒකාබද්ධ කිරීම", "වාර්තා සහ dashboard"],
-      table: { head: ["ඇණවුම", "user_id", "→ නම", "එකතුව"], rows: [["#101", "7", "Nimal", "2,400"], ["#102", "3", "Fathima", "980"]] },
+      table: { head: ["order", "user_id", "→ name", "total"], rows: [["#101", "7", "Nimal", "2,400"], ["#102", "3", "Fathima", "980"]] },
     },
     indexes: {
       example: "මිලියන 5ක ඇණවුම් අතරින් පාරිභෝගිකයා අනුව සෙවීමට ගතවන කාලය, එක් index එකකින් තත්පර 4 සිට මිලි තත්පර 5 දක්වා අඩු වේ.",
@@ -334,7 +351,7 @@ export const fullstackExtras: TrackExtras = {
     },
     "n-plus-one": {
       use: ["සම්බන්ධිත දත්ත පෙන්වන ලැයිස්තු", "නැවත නැවත ධාවනය වන query සඳහා ඔබේ log පරීක්ෂා කරන්න"],
-      table: { head: ["ක්‍රමය", "පළ කිරීම් 50කට query ගණන"], rows: [["එක් කර්තෘවරයෙකුට එක් query එකක්", "51"], ["Join / eager load", "1"]] },
+      table: { head: ["ක්‍රමය", "Query ගණන"], rows: [["එක් කර්තෘවරයෙකුට එක් query එකක්", "51"], ["Join / eager load", "1"]] },
     },
     "nosql-types": {
       example: "නිෂ්පාදන නාමාවලි සඳහා MongoDB, sessions සඳහා Redis, “මිතුරන්ගේ මිතුරන්” සෙවීමට Neo4j.",
@@ -406,7 +423,7 @@ export const fullstackExtras: TrackExtras = {
     "cloud-models": {
       example: "Vercel මත ඇති Next.js වෙබ් අඩවියක් PaaS ය; Azure VM එකක් කුලියට ගෙන සියල්ල ඔබම ස්ථාපනය කිරීම IaaS ය.",
       use: ["ඉක්මනින් නිකුත් කිරීමට PaaS", "පූර්ණ පාලනය සඳහා IaaS"],
-      table: { head: ["ආකෘතිය", "ඔබ කළමනාකරණය කරන්නේ", "උදාහරණය"], rows: [["IaaS", "OS සහ ඊට ඉහළ සියල්ල", "Azure VM"], ["PaaS", "ඔබේ කේතය පමණි", "Vercel"], ["SaaS", "කිසිවක් නැත", "Gmail"], ["Serverless", "තනි functions", "AWS Lambda"]] },
+      table: { head: ["ආකෘතිය", "ඔබේ වගකීම"], rows: [["IaaS", "OS සහ ඊට ඉහළ සියල්ල"], ["PaaS", "ඔබේ කේතය පමණි"], ["SaaS", "කිසිවක් නැත"], ["Serverless", "තනි functions"]] },
     },
     "proxy-load-balancer": {
       example: "Nginx මගින් HTTPS හසුරුවා, /api ඉල්ලීම් FastAPI වෙතත්, අනෙක් සියල්ල frontend එක වෙතත් යොමු කරයි.",
