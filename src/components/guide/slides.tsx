@@ -543,7 +543,7 @@ export function FinishSlide({
         <h2 className="mt-6 text-3xl font-bold">{ui.finished}</h2>
       </Rise>
       <Rise i={2}>
-        <p className="mt-2 max-w-md text-muted-foreground">{ui.finishedIntro}</p>
+        <p className="mt-2 max-w-md text-muted-foreground">{next ? ui.finishedIntro : ui.finishedLast}</p>
       </Rise>
       <Rise i={4} className="mt-6 flex flex-wrap justify-center gap-3">
         {next && (

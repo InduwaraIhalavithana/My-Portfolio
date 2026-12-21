@@ -1,12 +1,11 @@
 import { ai } from "./ai";
 import { foundations } from "./foundations";
 import { fullstack } from "./fullstack";
-import { pro } from "./pro";
 import type { GuideSection, TrackId } from "./types";
 
 export * from "./types";
 
-export const guideSections: readonly GuideSection[] = [...foundations, ...fullstack, ...ai, ...pro];
+export const guideSections: readonly GuideSection[] = [...foundations, ...fullstack, ...ai];
 
 export const topicCount = guideSections.reduce((n, s) => n + s.topics.length, 0);
 
@@ -23,10 +22,10 @@ export type RoleId = (typeof roleIds)[number];
 
 // Suggested learning order for each role, as section ids. Section names come from the dictionary.
 export const rolePaths: Record<RoleId, readonly string[]> = {
-  fullstack: ["programming", "dsa", "tools", "frontend", "react", "backend", "databases", "auth", "testing", "security", "devops", "architecture", "system-design", "sdlc", "teamwork", "lessons"],
-  ai: ["programming", "tools", "backend", "data", "classic-ml", "evaluation", "llm", "mlops", "responsible-ai", "sdlc", "teamwork", "lessons"],
-  ml: ["programming", "math", "data", "classic-ml", "evaluation", "deep-learning", "mlops", "responsible-ai", "sdlc", "teamwork", "lessons"],
-  dl: ["programming", "math", "data", "evaluation", "deep-learning", "llm", "mlops", "sdlc", "teamwork", "lessons"],
+  fullstack: ["programming", "dsa", "tools", "frontend", "react", "backend", "databases", "auth", "testing", "security", "devops", "architecture", "system-design"],
+  ai: ["programming", "tools", "backend", "data", "classic-ml", "evaluation", "llm", "mlops", "responsible-ai"],
+  ml: ["programming", "math", "data", "classic-ml", "evaluation", "deep-learning", "mlops", "responsible-ai"],
+  dl: ["programming", "math", "data", "evaluation", "deep-learning", "llm", "mlops"],
 };
 
 export const roleColor: Record<RoleId, TrackId> = { fullstack: "fullstack", ai: "ai", ml: "ai", dl: "ai" };

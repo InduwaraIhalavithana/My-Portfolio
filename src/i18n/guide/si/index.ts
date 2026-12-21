@@ -9,16 +9,14 @@ import { fullstackText } from "./fullstack";
 import { industryText } from "./industry";
 import { qualityText } from "./quality";
 import { basicsText } from "./basics";
-import { lessonsExtras, lessonsText } from "./lessons";
-import { proExtras, proText } from "./pro";
+import { lessonsText } from "./lessons";
 import { toolboxSi } from "./toolbox";
 
 const merged = mergeTracks(
   [foundationsText, foundationsExtras],
   [fullstackText, fullstackExtras],
   [aiText, aiExtras],
-  [proText, proExtras],
-  [lessonsText, lessonsExtras],
+  [lessonsText, { sections: {}, topics: {} }],
   [industryText, { sections: {}, topics: {} }],
   [qualityText, { sections: {}, topics: {} }],
   [basicsText, { sections: {}, topics: {} }],
@@ -33,14 +31,13 @@ export const guideSi: GuideText = {
   ui: {
     title: "Full-stack හෝ AI/ML ඉංජිනේරුවෙකු වීමට ඔබ දැනගත යුතු දේ",
     intro:
-      "මූලික කරුණුවල සිට අපහසු මාතෘකා දක්වා පියවරෙන් පියවර රැගෙන යන කෙටි ස්ලයිඩ මාලා 31ක්. සෑම අදහසක් සමඟම රූපයක්, සැබෑ උදාහරණයක් සහ එය භාවිත කළ යුතු අවස්ථා දැක්වේ. සෑම මාලාවක්ම සාරාංශයකින් සහ කෙටි ප්‍රශ්නාවලියකින් අවසන් වේ.",
+      "මූලික කරුණුවල සිට අපහසු මාතෘකා දක්වා පියවරෙන් පියවර රැගෙන යන කෙටි ස්ලයිඩ මාලා {count}ක්. සෑම අදහසක් සමඟම රූපයක්, සැබෑ උදාහරණයක් සහ එය භාවිත කළ යුතු අවස්ථා දැක්වේ. සෑම මාලාවක්ම සාරාංශයකින් සහ කෙටි ප්‍රශ්නාවලියකින් අවසන් වේ.",
     stats: { topics: "ස්ලයිඩ", tracks: "මාර්ග", languages: "භාෂා" },
-    tracks: { all: "සියල්ල", foundations: "මූලික අඩිතාලම", fullstack: "Full-stack", ai: "AI / ML / DL", pro: "ඉංජිනේරුවෙකු ලෙස වැඩ කිරීම" },
+    tracks: { all: "සියල්ල", foundations: "මූලික අඩිතාලම", fullstack: "Full-stack", ai: "AI / ML / DL" },
     trackIntro: {
       foundations: "ඔබ කුමන මාර්ගය තෝරා ගත්තත්, සෑම ඉංජිනේරුවෙකුටම අවශ්‍ය දේ.",
       fullstack: "බ්‍රවුසරයේ සිට දත්ත සමුදාය දක්වා, යෙදුම ධාවනය වන server එක දක්වා.",
       ai: "පදනම වන ගණිතයේ සිට model පුහුණු කිරීම සහ LLM යෙදුම් සෑදීම දක්වා.",
-      pro: "මූලධර්ම, කණ්ඩායම් වැඩ, සැලසුම්කරණය සහ ලේඛනකරණය: සැබෑ ව්‍යාපෘති සාර්ථකව නිම කරන ආකාරය.",
     },
     priority: { must: "අනිවාර්යයි", should: "දැනගත යුතුයි", good: "දැනගැනීම වටී" },
     priorityHint: "පිළිවෙළින් ඉදිරියට යන්න: සෑම මාලාවක්ම ඊට පෙර මාලා මත ගොඩනැගී ඇත.",
@@ -72,6 +69,7 @@ export const guideSi: GuideText = {
     nextDeck: "ඊළඟ මාලාව",
     finished: "මාලාව සම්පූර්ණයි!",
     finishedIntro: "ඉතා හොඳයි. ඊළඟ මාලාවට ගොස් මේ ගමන දිගටම කරගෙන යන්න.",
+    finishedLast: "ඉතා හොඳයි: මෙය අවසාන මාලාවයි. දැන් ඉගෙන ගත් දේ යොදාගෙන යමක් සාදන්න.",
     keyboardHint: "ඉඟිය: ← → ඊතල යතුරු භාවිත කරන්න, නැතහොත් තිරය swipe කරන්න.",
     toolboxTitle: "මෙවලම් පෙට්ටිය: අද බහුලව භාවිත වන මෙවලම්",
     toolboxIntro: "මෙම මාතෘකාවට අදාළ ජනප්‍රිය මෙවලම්, සහ එක් එක් මෙවලම වඩාත් සුදුසු වන්නේ කවදාද යන්න.",

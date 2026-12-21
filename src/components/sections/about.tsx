@@ -1,6 +1,8 @@
 import { BadgeCheck } from "lucide-react";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import { SectionHeading } from "@/components/section-heading";
+import { fill } from "@/components/guide/guide-style";
+import { guideSections } from "@/data/guide";
 
 export function About({ dict }: { dict: Dictionary }) {
   const t = dict.about;
@@ -19,7 +21,7 @@ export function About({ dict }: { dict: Dictionary }) {
               <span className="font-semibold">{t.p1Strong}</span>
               {t.p1End}
             </p>
-            <p className="text-muted-foreground">{t.p2}</p>
+            <p className="text-muted-foreground">{fill(t.p2, { count: guideSections.length })}</p>
           </div>
 
           <div className="lg:col-span-5">
