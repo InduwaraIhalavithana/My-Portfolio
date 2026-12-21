@@ -122,6 +122,7 @@ export const foundationsExtras: TrackExtras = {
         "Servers: file rights with chmod, services with systemctl, login with SSH keys.",
         ".env stays in .gitignore; share a .env.example.",
         "Site down? ping, curl -I, dig and ss are the first checks.",
+        "SDLC: plan, design, build, test, release, maintain. Waterfall goes once; agile and DevOps loop in short cycles.",
         "CI tests every change; CD ships the ones that pass.",
       ],
       quiz: [
@@ -132,6 +133,8 @@ export const foundationsExtras: TrackExtras = {
         { q: "Which file do you commit so teammates know which settings the app needs?", options: ["A .env.example with fake values", "The .env with real keys", "A screenshot of your .env", "None; tell them in chat"], why: "The real .env stays in .gitignore; the example lists the names with fake values." },
         { q: "With SSH keys, what do you put on the server?", options: ["The private key", "Your password", "The public key", "Both keys"], why: "The public key can be shared; the private key never leaves your computer." },
         { q: "shop.example.com seems to reach the wrong server. Which command shows where the name points?", options: ["ping", "dig", "ss", "chmod"], why: "dig shows the DNS records, so you see which IP address the name points to." },
+        { q: "What does the V-model add to Waterfall?", options: ["Two-week sprints", "A matching check for each planning step", "A board with a limit on Doing", "A risk check at the start of each round"], why: "Each step on the way down is paired with a check on the way up." },
+        { q: "Needs change every few weeks and users want to see progress. Which fits best?", options: ["Waterfall", "V-model", "Agile, such as Scrum", "Plan everything once, then build"], why: "Agile works in short cycles, so feedback can change the plan." },
         { q: "Running tests automatically on every push is…", options: ["CD", "IaaS", "CI", "SSR"], why: "Continuous integration checks every change." },
       ],
     },

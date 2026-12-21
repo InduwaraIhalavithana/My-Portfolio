@@ -84,8 +84,10 @@ export const toolboxEn: Record<string, Toolbox> = {
       { best: "Fast, disk-saving JS packages", pick: "JS projects and monorepos" },
       { best: "AI pair programming", pick: "Explaining, drafting and reviewing code" },
       { best: "Secure server login with keys", pick: "Every server, and pushing to GitHub" },
+      { best: "Sprints, backlogs and issue tracking", pick: "Teams running Scrum" },
+      { best: "Simple Kanban boards", pick: "Small teams and student projects" },
     ],
-    choose: ["Learn your editor's shortcuts: hours saved every week.", "Pin versions with a lockfile.", "Check AI output like a teammate's code."],
+    choose: ["Learn your editor's shortcuts: hours saved every week.", "Pin versions with a lockfile.", "Check AI output like a teammate's code.", "Start with a simple board; add process only when it helps."],
   },
   testing: {
     rows: [

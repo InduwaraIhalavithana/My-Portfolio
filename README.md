@@ -13,7 +13,7 @@ The site is in English, Sinhala and Tamil (the study guide is in English only), 
 A free study guide for students who want to become full-stack, AI, ML or deep learning engineers:
 https://induwara-ihalavithana.vercel.app/en/guide (English only; old `/si/guide` and `/ta/guide` links redirect there).
 
-- **26 slide decks, 369 topics** in three tracks: Foundations, Full-stack, and AI / ML / DL
+- **26 slide decks, 374 topics** in three tracks: Foundations, Full-stack, and AI / ML / DL
 - Each deck: a guide character, one slide per topic (meaning, analogy, real scenario, when to use it, plus a diagram, chart, table, code or comparison), a toolbox of today's tools with how to choose, a recap and an optional short quiz
 - Role paths (full-stack, AI, ML, DL engineer), practice projects by level and free resources
 - Deep links to a slide (`/en/guide/backend#12`), arrow keys and swipe

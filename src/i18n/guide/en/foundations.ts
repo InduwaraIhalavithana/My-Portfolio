@@ -9,7 +9,7 @@ export const foundationsText: TrackText = {
     "patterns-structural": { title: "Design patterns: structural", intro: "Seven known recipes for connecting objects together." },
     "patterns-behavioral": { title: "Design patterns: behavioral", intro: "Eleven known recipes for how objects talk and share work." },
     "computer-basics": { title: "How computers & the internet work", intro: "Networks, processes and memory: what happens under your code." },
-    tools: { title: "Everyday tools", intro: "Git, the terminal and the other tools every engineer uses daily." },
+    tools: { title: "Everyday tools", intro: "Git, the terminal, how teams run projects, and the other tools every engineer uses daily." },
     testing: { title: "Testing", intro: "How to prove your code works, and keeps working after changes." },
     security: { title: "Security basics", intro: "The common attacks, and the simple habits that stop most of them." },
   },
