@@ -10,6 +10,7 @@ export const foundationsExtras: TrackExtras = {
         "OOP bundles data with actions; prefer composition over deep inheritance.",
         "Plan for errors so the app reacts calmly instead of crashing.",
         "Java and C# are close cousins for big systems; regular expressions find and check text patterns.",
+        "Pick a language by the job; Java and Kotlin run on the JVM and are built with Maven or Gradle.",
       ],
       quiz: [
         { q: "Which language runs natively in every web browser?", options: ["Python", "JavaScript", "Java", "C"], why: "Browsers run JavaScript. TypeScript is turned into JavaScript before it reaches the browser." },
@@ -18,6 +19,7 @@ export const foundationsExtras: TrackExtras = {
         { q: "A user types \"abc\" where a number was expected. Good code should…", options: ["Crash so the developer notices", "Silently use 0", "Restart the server", "Catch the error and ask for a valid number"], why: "Error handling lets the app react calmly with a helpful message." },
         { q: "Which language runs on .NET?", options: ["Java", "C#", "Python", "Go"], why: "C# is Microsoft's language and runs on .NET; Java runs on the JVM." },
         { q: "Which pattern matches exactly 10 digits and nothing else?", options: ["\\d+", "[a-z]{10}", "^\\d{10}$", "10\\d"], why: "^ and $ fix the start and end; \\d{10} means exactly ten digits." },
+        { q: "Java code is turned into bytecode and run by…", options: ["The browser", "Node.js", "Docker", "The Java Virtual Machine (JVM)"], why: "The JVM runs the same bytecode on Windows, Linux or macOS. Kotlin runs on it too." },
       ],
     },
     dsa: {
@@ -117,12 +119,16 @@ export const foundationsExtras: TrackExtras = {
         "The terminal controls servers; package managers install libraries.",
         "Secrets live in environment variables, never in code.",
         "Debug like a doctor; use AI assistants, then check their work.",
+        "Servers: file rights with chmod, services with systemctl, login with SSH keys.",
+        ".env stays in .gitignore; share a .env.example. Bundlers like Vite pack code for the browser.",
       ],
       quiz: [
         { q: "Where should a database password live?", options: ["In the source code", "In a README", "In a Git commit message", "In an environment variable or secret store"], why: "Secrets stay out of code and Git, so they can't leak with them." },
         { q: "Which command saves a snapshot of staged changes?", options: ["git commit", "git push", "git clone", "git status"], why: "commit records the snapshot locally; push sends it to the remote." },
         { q: "What should you never rebase?", options: ["Your own local branch", "A brand-new branch", "A branch other people are already using", "A branch with one commit"], why: "Rebasing rewrites history, which breaks other people's copies." },
         { q: "The first step of debugging is to…", options: ["Rewrite everything", "Reproduce the bug", "Delete the tests", "Ask for a new laptop"], why: "If you can make it happen again, you can narrow down the cause." },
+        { q: "Which file do you commit so teammates know which settings the app needs?", options: ["A .env.example with fake values", "The .env with real keys", "A screenshot of your .env", "None; tell them in chat"], why: "The real .env stays in .gitignore; the example lists the names with fake values." },
+        { q: "With SSH keys, what do you put on the server?", options: ["The private key", "Your password", "The public key", "Both keys"], why: "The public key can be shared; the private key never leaves your computer." },
       ],
     },
     testing: {
@@ -133,6 +139,8 @@ export const foundationsExtras: TrackExtras = {
         "TDD: red, green, refactor.",
         "Coverage is a hint, not a goal; linters catch mistakes early.",
         "Test the edges, the joins and the screens. Smoke-test every deployment; load and stress tests find the limits.",
+        "Type checkers find bugs before running; Testcontainers give tests a real database.",
+        "Contract tests keep both sides of an API in step; mutation tests check the tests themselves.",
       ],
       quiz: [
         { q: "A test that checks one function alone is a…", options: ["End-to-end test", "Unit test", "Load test", "Smoke test"], why: "Unit tests are small, fast and isolated." },
@@ -141,6 +149,8 @@ export const foundationsExtras: TrackExtras = {
         { q: "You test a checkout without charging a real card. You use a…", options: ["Linter", "Formatter", "Mock or stub", "Profiler"], why: "A fake payment service stands in for the real one." },
         { q: "A one-minute check, right after deploying, that the home page and sign-in still work is a…", options: ["Smoke test", "Stress test", "Unit test", "Soak test"], why: "A smoke test asks: does the most important part work at all?" },
         { q: "You keep adding fake users until the site breaks. That is a…", options: ["Smoke test", "Unit test", "Stress test", "Regression test"], why: "A stress test goes past normal load to find where the app breaks, and whether it recovers." },
+        { q: "Coverage is 95%, but changing > into >= makes no test fail. Which tool showed this?", options: ["A linter", "Mutation testing", "A load test", "A formatter"], why: "Mutation testing changes the code on purpose; if the tests still pass, they are not checking enough." },
+        { q: "The backend renames a field and the mobile app breaks. Which test would catch it in CI?", options: ["A load test", "A spell check", "A formatter", "A contract test"], why: "A contract test checks both sides against the same agreed API description." },
       ],
     },
     security: {
@@ -151,6 +161,8 @@ export const foundationsExtras: TrackExtras = {
         "Never trust user input: injection, XSS and CSRF all start there.",
         "Keep secrets out of code; give everyone the least access they need.",
         "Test security on purpose: scans in CI and a penetration test before launch, always with the owner's permission.",
+        "The server decides prices, roles and owners: never trust the client, and check who owns every id.",
+        "Check a package is real before installing, never hide errors, verify webhook signatures, and ask STRIDE's questions early.",
       ],
       quiz: [
         { q: "Passwords should be stored as…", options: ["Plain text", "Encrypted text you can decrypt", "A slow, salted hash", "Base64"], why: "A hash can't be reversed; you compare hashes at login." },
@@ -159,6 +171,8 @@ export const foundationsExtras: TrackExtras = {
         { q: "Giving a reporting service read-only access follows…", options: ["Least privilege", "DRY", "CORS", "Rate limiting"], why: "Everything gets only the permissions it truly needs." },
         { q: "A skilled person attacks your app, with permission, to find holes before release. This is…", options: ["Load testing", "A penetration test", "Code formatting", "Linting"], why: "A penetration tester thinks like an attacker and reports what they could break." },
         { q: "Before you scan or attack any website, you need…", options: ["A fast laptop", "A VPN", "Written permission from its owner", "A second account"], why: "Testing a system without permission is illegal, even with good intentions." },
+        { q: "/orders/42 is your order. Changing it to 43 shows a stranger's order. This is…", options: ["IDOR (broken access control)", "XSS", "CSRF", "SQL injection"], why: "The server never checked that order 43 belongs to you." },
+        { q: "Where should the price of an order come from?", options: ["The form the user sent", "A hidden field", "The browser's local storage", "The server's database"], why: "Anything from the browser can be changed, so the server looks the price up itself." },
       ],
     },
   },
