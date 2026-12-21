@@ -26,7 +26,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         <Labs dict={dict} lang={lang} />
         <Skills dict={dict} />
         <Research dict={dict} />
-        <GuideTeaser dict={dict} lang={lang} />
+        <GuideTeaser dict={dict} />
         <About dict={dict} />
         <Contact dict={dict} />
       </main>

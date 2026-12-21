@@ -1,8 +1,8 @@
 # My Portfolio
 
-Personal portfolio of **Induwara Ihalavithana**: full-stack projects, labs, research, case studies and a free study guide,
-in English, Sinhala and Tamil, with light and dark themes and the "Aurora" look (blue lead colour, drifting colour blobs;
-all motion is off under reduced motion).
+Personal portfolio of **Induwara Ihalavithana**: full-stack projects, labs, research, case studies and a free study guide.
+The site is in English, Sinhala and Tamil (the study guide is in English only), with light and dark themes and the
+"Aurora" look (blue lead colour, drifting colour blobs; all motion is off under reduced motion).
 
 **Live:** https://induwara-ihalavithana.vercel.app (deployed on Vercel; every push to `main` redeploys)
 
@@ -11,7 +11,7 @@ all motion is off under reduced motion).
 ## Study guide
 
 A free study guide for students who want to become full-stack, AI, ML or deep learning engineers:
-https://induwara-ihalavithana.vercel.app/en/guide (also in [Sinhala](https://induwara-ihalavithana.vercel.app/si/guide) and [Tamil](https://induwara-ihalavithana.vercel.app/ta/guide)).
+https://induwara-ihalavithana.vercel.app/en/guide (English only; old `/si/guide` and `/ta/guide` links redirect there).
 
 - **26 slide decks, 369 topics** in three tracks: Foundations, Full-stack, and AI / ML / DL
 - Each deck: a guide character, one slide per topic (meaning, analogy, real scenario, when to use it, plus a diagram, chart, table, code or comparison), a toolbox of today's tools with how to choose, a recap and an optional short quiz
@@ -70,11 +70,11 @@ Wording and facts are kept apart:
 | `src/data/labs.ts` | Lab facts: repo link, cover and slides (in `public/labs`), demo post link, stack |
 | `src/data/research.ts` | Research facts: official title, authors, poster files |
 | `src/data/guide/` | Study guide structure: decks, topics, visuals, quiz answers, tool lists |
-| `src/i18n/guide/{en,si,ta}/` | Study guide wording, one folder per language (tests check every language has the same keys) |
+| `src/i18n/guide/en/` | Study guide wording, English only (tests check every deck and slide has its text) |
 | `src/data/skills.ts` | Skill groups |
 | `cv/cv.html` | CV source (rebuild the PDF with `npm run cv`) |
 
-Change a sentence in all three dictionaries. Tests fail if a language misses a string, has an empty one,
+Change a site sentence in all three dictionaries (the study guide has only English). Tests fail if a language misses a string, has an empty one,
 or has English left in a Sinhala or Tamil sentence.
 
 ## Layout

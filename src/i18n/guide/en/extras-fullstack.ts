@@ -10,7 +10,7 @@ export const fullstackExtras: TrackExtras = {
         "Accessibility means everyone can use it.",
         "Measure speed with Core Web Vitals: LCP, INP, CLS.",
         "Every element is a box: content, padding, border, margin. await lets slow work like fetch wait without freezing the page.",
-        "Apps reach people as native, cross-platform, web (PWA) or desktop builds: pick by budget and feel.",
+        "Bundlers like Vite pack many source files into a few small ones for the browser.",
       ],
       quiz: [
         { q: "Which tag best wraps a site's main menu?", options: ["<nav>", "<div>", "<span>", "<b>"], why: "Semantic tags like <nav> tell browsers and screen readers what the part is." },
@@ -19,7 +19,6 @@ export const fullstackExtras: TrackExtras = {
         { q: "CLS measures…", options: ["Server cost", "Login speed", "Image size", "How much the layout jumps while loading"], why: "Cumulative Layout Shift: content jumping around makes people mis-tap." },
         { q: "From the inside out, a CSS box is…", options: ["Margin, border, padding, content", "Content, padding, border, margin", "Padding, content, margin, border", "Border, content, padding, margin"], why: "Content sits in the middle; padding, then border, then margin wrap around it." },
         { q: "While await fetch(…) waits for the server, JavaScript…", options: ["Freezes the whole page", "Cancels the request", "Restarts the page", "Runs other code"], why: "The promise waits in the background, and the event loop runs other work meanwhile." },
-        { q: "One codebase for both the iPhone and the Android app is…", options: ["SwiftUI", "Jetpack Compose", "React Native or Flutter", "Electron"], why: "Cross-platform tools share one codebase; SwiftUI and Compose are native to one platform each." },
       ],
     },
     react: {
@@ -30,6 +29,7 @@ export const fullstackExtras: TrackExtras = {
         "Most \"state\" is server data: let a library like React Query manage it.",
         "Choose CSR, SSR, SSG or ISR per page; Next.js does all four.",
         "React is a library you build around, Angular a complete framework, and Vue sits in between.",
+        "Apps reach people as native, cross-platform, web (PWA) or desktop builds: pick by budget and feel.",
       ],
       quiz: [
         { q: "Data passed into a component from its parent is called…", options: ["State", "Hooks", "Effects", "Props"], why: "Props flow from parent to child; state lives inside the component." },
@@ -38,6 +38,7 @@ export const fullstackExtras: TrackExtras = {
         { q: "Fetching data when a page opens belongs in…", options: ["useEffect (or a data library)", "The CSS file", "props", "A <form> tag"], why: "Effects run after render to sync with things outside React." },
         { q: "Which is a complete framework from Google, with routing and forms built in?", options: ["React", "Vue", "jQuery", "Angular"], why: "Angular decides most things for you; React leaves those choices to you." },
         { q: "On its own, React mainly handles…", options: ["The screen, built from components", "The database", "Server hosting", "Sending emails"], why: "React is a library for the user interface; you add routing and data tools yourself." },
+        { q: "One codebase for both the iPhone and the Android app is…", options: ["SwiftUI", "Jetpack Compose", "React Native or Flutter", "Electron"], why: "Cross-platform tools share one codebase; SwiftUI and Compose are native to one platform each." },
       ],
     },
     backend: {
@@ -108,6 +109,7 @@ export const fullstackExtras: TrackExtras = {
         "Events decouple parts; a gateway gives services one front door.",
         "A stack is one choice per layer, and the ideas carry over. Enterprise systems (ERP, EAM, FSM) run whole companies for decades.",
         "A product has eight parts; DDD splits code by business area and CQRS splits reads from writes; an outbox sends events safely.",
+        "Scale up (bigger machine) or out (more machines).",
       ],
       quiz: [
         { q: "A small team building a new product should usually start with…", options: ["A modular monolith", "50 microservices", "Serverless only", "No backend"], why: "It's simple to build and test, and can be split later." },
@@ -118,22 +120,22 @@ export const fullstackExtras: TrackExtras = {
         { q: "The ideas you learn in one stack…", options: ["Are useless elsewhere", "Work only in Python", "Expire every year", "Carry over to other stacks"], why: "Controllers, services, databases and caches look the same in every stack; only the names change." },
         { q: "You save an order and must also announce \"order placed\", losing neither if the server crashes. Use…", options: ["Two separate requests", "The outbox pattern", "A bigger server", "An hourly cron job"], why: "The order and the message are saved in one transaction; a worker sends the message later." },
         { q: "A headless CMS…", options: ["Has no database", "Runs only on phones", "Lets editors write content that the site fetches by API", "Replaces Git"], why: "It stores and edits content but has no website of its own; your site asks for the content." },
+        { q: "Adding more servers behind a load balancer is…", options: ["Vertical scaling", "Sharding", "Horizontal scaling", "Caching"], why: "Scaling out: more machines instead of a bigger one." },
       ],
     },
     devops: {
       character: { name: "The Shipper", says: "Code on your laptop helps nobody. I package it, test it and ship it safely to the world." },
       recap: [
         "Docker packs the app so it runs the same everywhere.",
-        "CI tests every change; CD ships the ones that pass.",
         "Proxies, load balancers and CDNs sit in front of your app.",
         "Watch production with logs, metrics and traces.",
         "Nginx serves files, holds HTTPS and forwards /api to the backend. A backup counts only after you have practised a restore.",
         "Files live in object storage behind signed links; /health, error tracking and SLOs keep production in view; feature flags and budgets limit damage.",
         "Build once and ship the same image. Apps get IAM roles and fetch secrets from a vault. Copies in two zones, agreed RPO and RTO, and blameless reviews.",
+        "Testcontainers give tests a real database in a throwaway container.",
       ],
       quiz: [
         { q: "\"It works on my machine\" is mainly solved by…", options: ["More RAM", "Code comments", "A CDN", "Containers (Docker)"], why: "The container carries the same environment everywhere." },
-        { q: "Running tests automatically on every push is…", options: ["CD", "IaaS", "CI", "SSR"], why: "Continuous integration checks every change." },
         { q: "Sending 5% of users to a new version first is a…", options: ["Canary release", "Blue-green swap", "Rollback", "Migration"], why: "A small group tries it first, like a canary in a mine." },
         { q: "To see how long one slow request spent in each service, use…", options: ["Logs only", "Traces", "A CDN", "Docker Compose"], why: "A trace follows one request across every service." },
         { q: "In Kubernetes, the smallest unit that runs your container is a…", options: ["Node", "Cluster", "Pod", "Service"], why: "A pod usually holds one container; nodes are the machines that run pods." },
@@ -148,13 +150,11 @@ export const fullstackExtras: TrackExtras = {
     "system-design": {
       character: { name: "The City Planner", says: "One user is easy. A million at once? Let's plan roads, buses and bridges before the traffic arrives." },
       recap: [
-        "Scale up (bigger machine) or out (more machines).",
         "Clarify needs, estimate, sketch, design data, then discuss trade-offs.",
         "Caches, queues and load balancers are your main building blocks.",
         "There's no single right answer, only explained choices.",
       ],
       quiz: [
-        { q: "Adding more servers behind a load balancer is…", options: ["Vertical scaling", "Sharding", "Horizontal scaling", "Caching"], why: "Scaling out: more machines instead of a bigger one." },
         { q: "The first step in a system design interview is to…", options: ["Draw microservices", "Clarify the requirements", "Pick a database", "Write code"], why: "You can't design well without knowing what is needed and at what scale." },
         { q: "A URL shortener gets far more reads than writes. The key trick is…", options: ["More writes", "WebSockets", "Bigger IDs", "Caching popular links"], why: "Popular links are served from memory, fast." },
         { q: "1 million users × 10 requests a day is about how many per second?", options: ["≈120", "≈10", "≈10,000", "≈1 million"], why: "10 million ÷ 86,400 seconds ≈ 116." },
@@ -235,7 +235,7 @@ export const fullstackExtras: TrackExtras = {
     },
     i18n: {
       use: ["Apps for more than one language", "Plan it early: retro-fitting is painful"],
-      table: { head: ["Key", "English", "Sinhala", "Tamil"], rows: [["nav.home", "Home", "මුල් පිටුව", "முகப்பு"], ["cta.buy", "Buy now", "දැන් මිලදී ගන්න", "இப்போது வாங்கவும்"]] },
+      table: { head: ["Key", "en", "si", "ta"], rows: [["home", "Home", "මුල් පිටුව", "முகப்பு"], ["buy", "Buy", "මිලදී ගන්න", "வாங்கு"]] },
     },
 
     // Backend

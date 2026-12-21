@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { guideSections, roleIds, topicCount } from "@/data/guide";
-import type { Locale } from "@/i18n/config";
+import { guideLocale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import { Button } from "@/components/ui/button";
 
@@ -21,7 +21,7 @@ const sampleTopics = [
   "MLOps",
 ];
 
-export function GuideTeaser({ dict, lang }: { dict: Dictionary; lang: Locale }) {
+export function GuideTeaser({ dict }: { dict: Dictionary }) {
   const t = dict.guideTeaser;
   const counts = [topicCount, guideSections.length, roleIds.length];
 
@@ -46,7 +46,7 @@ export function GuideTeaser({ dict, lang }: { dict: Dictionary; lang: Locale }) 
               variant="secondary"
               className="mt-10 h-auto min-h-12 max-w-full py-2 whitespace-normal"
             >
-              <Link href={`/${lang}/guide`}>
+              <Link href={`/${guideLocale}/guide`} hrefLang={guideLocale}>
                 {t.cta}
                 <ArrowRight />
               </Link>

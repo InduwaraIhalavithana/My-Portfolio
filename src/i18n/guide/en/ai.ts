@@ -360,13 +360,12 @@ export const aiText: TrackText = {
       ],
     },
     "dropout-batchnorm": {
-      title: "Dropout, batch norm & early stopping",
+      title: "Dropout & batch norm",
       line: "Tricks that make deep networks train faster and overfit less.",
       analogy: "Practising football with random players benched, so the team never relies on one star.",
       compare: [
         "Randomly switch off some neurons during training.",
         "Keep each layer's inputs at a steady scale, so training is smoother.",
-        "Stop training when validation loss stops improving.",
       ],
     },
     "vanishing-gradients": {
