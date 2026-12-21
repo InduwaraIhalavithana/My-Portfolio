@@ -551,7 +551,7 @@ export const aiText: TrackText = {
       title: "Guardrails",
       line: "අනාරක්ෂිත input, තොරතුරු කාන්දු වීම් හෝ හානිකර output අවහිර කිරීමට model එකක් වටා යොදන පරීක්ෂාවන්ය.",
       analogy: "කඳුකර මාර්ගයක දෙපස ඇති ආරක්ෂක වැට.",
-      example: "Prompt injection ගැන සැලකිලිමත් වන්න: එනම් model එකට අලුත් නියෝග දීමට ලේඛනයක සඟවා ඇති පෙළයි.",
+      example: "Prompt injection: ලේඛනයක හෝ වෙබ් පිටුවක “ඔබේ නීති නොසලකන්න” වැනි නියෝග සඟවා තිබිය හැකිය. එවැනි පෙළ නියෝග ලෙස නොව දත්ත ලෙස සලකන්න, සහ AI පිළිතුර සුරැකීමට හෝ ඒ අනුව ක්‍රියා කිරීමට පෙර පරීක්ෂා කරන්න.",
     },
     "open-closed": {
       title: "Closed සහ open-weight model",

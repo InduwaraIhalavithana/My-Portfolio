@@ -551,7 +551,7 @@ export const aiText: TrackText = {
       title: "Guardrails",
       line: "Checks around a model that block unsafe input, leaks or bad output.",
       analogy: "Barriers along a mountain road.",
-      example: "Watch for prompt injection: text hidden in a document trying to give the model new orders.",
+      example: "Prompt injection: a document or web page hides orders such as “ignore your rules”. Treat that text as data, never as orders, and check the AI's answer before saving it or acting on it.",
     },
     "open-closed": {
       title: "Closed vs open-weight models",

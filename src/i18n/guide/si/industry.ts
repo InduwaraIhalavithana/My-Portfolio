@@ -128,10 +128,12 @@ export const industryText: TrackText = {
       table: {
         head: ["Stack", "බහුලව ඇත්තේ"],
         rows: [
-          ["React / Next.js → Node.js", "නව සමාගම් සහ නිෂ්පාදන"],
-          ["React / Angular → Java + Spring Boot", "බැංකු, විශාල සමාගම්"],
-          ["Angular / React → C# + ASP.NET Core", "Microsoft භාවිත සමාගම්"],
-          ["React → Python", "AI සහ දත්ත නිෂ්පාදන"],
+          ["MERN / PERN: React, Node, Mongo / Postgres", "නව සමාගම්, ඉගෙනුම් ව්‍යාපෘති"],
+          ["T3: Next.js, TypeScript, tRPC, Prisma", "TypeScript මුල් කරගත් නව සමාගම්"],
+          ["Next.js + Supabase", "ඉක්මන් ආරම්භ, කුඩා කණ්ඩායම්"],
+          ["Enterprise Java: React / Angular → Spring Boot", "බැංකු, විශාල සමාගම්"],
+          ["Enterprise .NET: Angular / React → ASP.NET Core", "Microsoft භාවිත සමාගම්"],
+          ["Python AI: React → FastAPI + PyTorch", "AI සහ දත්ත නිෂ්පාදන"],
         ],
       },
     },
@@ -165,7 +167,7 @@ export const industryText: TrackText = {
       title: "AWS, Azure සහ Google Cloud",
       line: "විශාලතම cloud සමාගම් තුනයි. ඔවුන් එකම වර්ගයේ සේවා විවිධ නම් යටතේ සපයයි.",
       analogy: "සුපිරි වෙළඳසැල් තුනක්: එකම සහල් සහ සීනි, වෙනස් ලේබල් සහ රාක්ක.",
-      example: "Azure Blob Storage දන්නා ඔබ AWS භාවිත කරන කණ්ඩායමකට එක් වේ. එම අදහසම සෙවූ විට S3 හමු වේ.",
+      example: "Azure Blob Storage දන්නා ඔබ AWS භාවිත කරන කණ්ඩායමකට එක් වේ. එම අදහසම සෙවූ විට S3 හමු වේ. Vercel සහ Netlify වැනි hosting වේදිකා මෙම විශාල cloud මත ක්‍රියා කරයි; Fly.io තමන්ගේම server භාවිත කරන අතර, Railway තමන්ගේ server සහ විශාල cloud දෙකම භාවිත කරයි.",
       use: ["එකක් ඉගෙන ගෙන, ඉන්පසු නම් ගළපා ගන්න", "මිල සහ කලාප සංසන්දනය කිරීමට"],
       compare: [
         "Server: EC2. ගොනු: S3. SQL: RDS. Functions: Lambda. Kubernetes: EKS.",

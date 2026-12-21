@@ -167,10 +167,10 @@ export const fullstackText: TrackText = {
       line: "The verb says what you want; the status code says how it went.",
       analogy: "Ordering at a counter: \"show me\", \"make me\", \"change it\", \"cancel it\", then a thumbs up or down.",
       compare: [
-        "Read data. Should never change anything.",
-        "Create something new.",
-        "Update: PUT replaces it all, PATCH changes part of it.",
-        "Remove it. Common answers: 200 OK, 201 Created, 400 Bad Request, 401/403 not allowed, 404 Not Found, 500 server error.",
+        "Read data. Should never change anything. Safe to repeat (idempotent).",
+        "Create something new. Not safe to repeat: sending it twice can create two.",
+        "Update: PUT replaces it all, PATCH changes part of it. PUT is safe to repeat; PATCH depends on the change.",
+        "Remove it. Safe to repeat: it stays gone. Common answers: 200 OK, 201 Created, 400 Bad Request, 401/403 not allowed, 404 Not Found, 500 server error.",
       ],
     },
     "api-design": {
@@ -208,7 +208,7 @@ export const fullstackText: TrackText = {
       title: "Message queues & background jobs",
       line: "Put slow work on a queue so a worker does it later, and the user isn't kept waiting.",
       analogy: "A restaurant gives you a token number; the kitchen cooks orders in turn.",
-      example: "Sending emails, making PDFs, resizing photos. Tools: Celery, RabbitMQ, Redis, Kafka.",
+      example: "Sending emails, making PDFs, resizing photos. Tools: Celery, RabbitMQ, Redis, Kafka. Most queues deliver each job at least once, so the same job can arrive twice: workers must handle duplicates.",
     },
     caching: {
       title: "Caching",

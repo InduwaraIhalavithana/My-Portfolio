@@ -128,10 +128,12 @@ export const industryText: TrackText = {
       table: {
         head: ["Stack", "Often used in"],
         rows: [
-          ["React / Next.js → Node.js", "Startups and products"],
-          ["React / Angular → Java + Spring Boot", "Banks, large companies"],
-          ["Angular / React → C# + ASP.NET Core", "Microsoft-based companies"],
-          ["React → Python", "AI and data products"],
+          ["MERN / PERN: React, Node, Mongo / Postgres", "Startups, learning projects"],
+          ["T3: Next.js, TypeScript, tRPC, Prisma", "TypeScript-first startups"],
+          ["Next.js + Supabase", "Quick launches, small teams"],
+          ["Enterprise Java: React / Angular → Spring Boot", "Banks, large companies"],
+          ["Enterprise .NET: Angular / React → ASP.NET Core", "Microsoft-based companies"],
+          ["Python AI: React → FastAPI + PyTorch", "AI and data products"],
         ],
       },
     },
@@ -165,7 +167,7 @@ export const industryText: TrackText = {
       title: "AWS, Azure & Google Cloud",
       line: "The three biggest cloud companies. They offer the same kinds of service under different names.",
       analogy: "Three supermarkets: the same rice and sugar, with different labels and shelves.",
-      example: "You know Azure Blob Storage and join a team on AWS. You look for the same idea and find S3.",
+      example: "You know Azure Blob Storage and join a team on AWS. You look for the same idea and find S3. Hosting platforms such as Vercel and Netlify run on top of these big clouds; Fly.io runs its own servers, and Railway mixes its own with the big clouds.",
       use: ["Learn one, then translate the names", "Comparing prices and regions"],
       compare: [
         "Servers: EC2. Files: S3. SQL: RDS. Functions: Lambda. Kubernetes: EKS.",
