@@ -4,13 +4,13 @@ import type { Toolbox } from "../types";
 export const toolboxEn: Record<string, Toolbox> = {
   programming: {
     rows: [
-      { best: "AI, data, backends, scripts", pick: "You want the biggest AI and data ecosystem" },
-      { best: "Web frontends and Node backends", pick: "You build for the browser or full-stack JS" },
-      { best: "Fast, simple cloud services", pick: "You need speed and easy deployment" },
+      { best: "AI, data, web servers, scripts", pick: "You want the biggest AI and data ecosystem" },
+      { best: "Web pages, and servers with Node.js", pick: "You build for the browser or full-stack JS" },
+      { best: "Fast, simple servers and tools", pick: "You need speed and one simple file to run" },
       { best: "Big companies, Android apps", pick: "You join enterprise teams or build Android" },
       { best: "Speed with memory safety", pick: "Performance-critical tools and systems" },
       { best: ".NET apps and Unity games", pick: "You work in Microsoft shops or make games" },
-      { best: "Building and testing Java or Kotlin", pick: "Any JVM project, such as Spring Boot" },
+      { best: "Building and testing Java or Kotlin", pick: "Any Java or Kotlin project" },
     ],
     choose: ["Start with Python or TypeScript; both open many doors.", "Pick by the job you want, not by hype.", "Learn one well before adding a second."],
   },
@@ -26,9 +26,9 @@ export const toolboxEn: Record<string, Toolbox> = {
   },
   "clean-code": {
     rows: [
-      { best: "Python lint + format, very fast", pick: "Any Python project" },
+      { best: "Python style checks and formatting, very fast", pick: "Any Python project" },
       { best: "The JS/TS standard pair", pick: "Most JavaScript and TypeScript projects" },
-      { best: "One fast tool for JS lint + format", pick: "New JS projects that want speed and fewer configs" },
+      { best: "One fast tool for JS style checks and formatting", pick: "New JS projects that want speed and fewer configs" },
       { best: "Code quality dashboards for teams", pick: "Larger teams tracking quality over time" },
       { best: "Runs checks before each commit", pick: "Stopping messy code before it's committed" },
     ],
@@ -36,8 +36,8 @@ export const toolboxEn: Record<string, Toolbox> = {
   },
   "patterns-creational": {
     rows: [
-      { best: "Dependency injection in Python APIs", pick: "Sharing DB sessions or settings per request" },
-      { best: "Full DI containers", pick: "Big TypeScript or Java backends" },
+      { best: "Dependency injection in Python web servers", pick: "Sharing a database link or settings per request" },
+      { best: "Full dependency injection frameworks", pick: "Big TypeScript or Java servers" },
       { best: "Clean data objects", pick: "Building validated objects without boilerplate" },
       { best: "Builder-style queries", pick: "Composing database queries step by step" },
       { best: "Pattern pictures and examples", pick: "Learning or revising a pattern" },
@@ -46,29 +46,29 @@ export const toolboxEn: Record<string, Toolbox> = {
   },
   "patterns-structural": {
     rows: [
-      { best: "Wrapping functions with extra behaviour", pick: "Auth, caching or logging in Python" },
-      { best: "Wrapping every HTTP request", pick: "Adding tokens or handling errors in one place" },
-      { best: "Reverse proxy in front of apps", pick: "HTTPS, routing and caching" },
-      { best: "API gateway", pick: "Many services need one front door" },
+      { best: "Wrapping functions with extra behaviour", pick: "Login checks, timing or logging in Python" },
+      { best: "Wrapping every HTTP request", pick: "Adding login details or handling errors in one place" },
+      { best: "A proxy in front of web apps", pick: "Secure connections, routing, remembering answers" },
+      { best: "One front door for many services", pick: "Many small apps behind one address" },
       { best: "Composite UI trees", pick: "Building UIs from nested components" },
     ],
     choose: ["Most of these patterns come free with good tools: learn to spot them.", "Wrap third-party code so you can swap it later."],
   },
   "patterns-behavioral": {
     rows: [
-      { best: "Observer with streams of events", pick: "Complex async UI events" },
-      { best: "Command-style actions + central store", pick: "Big React apps with shared state" },
+      { best: "Observer for streams of events", pick: "Busy screens with many clicks and updates" },
+      { best: "Command-style actions + central store", pick: "Big web apps where many screens share data" },
       { best: "State machines", pick: "Flows like checkout or onboarding" },
-      { best: "Chain of responsibility", pick: "Auth, logging and limits on every request" },
-      { best: "Event streaming between services", pick: "Large systems reacting to events" },
+      { best: "Chain of responsibility", pick: "Login checks, logging and limits on every request" },
+      { best: "Passing messages between many apps", pick: "Large systems where parts react to news" },
     ],
     choose: ["Start with plain functions; reach for a library when the flow gets hard to follow.", "Draw the states or events first."],
   },
   "computer-basics": {
     rows: [
       { best: "See every request a page makes", pick: "Debugging any website" },
-      { best: "Call APIs from the terminal", pick: "Quick tests and scripts" },
-      { best: "Save and share API requests", pick: "Testing APIs with a team" },
+      { best: "Send a request by typing one command", pick: "Quick tests and scripts" },
+      { best: "Save and share requests to a server", pick: "Checking a server's answers as a team" },
       { best: "Look up DNS records", pick: "A domain isn't working" },
       { best: "Inspect raw network packets", pick: "Deep network problems" },
       { best: "Live CPU and memory use", pick: "A server feels slow" },
@@ -78,9 +78,9 @@ export const toolboxEn: Record<string, Toolbox> = {
   tools: {
     rows: [
       { best: "Free, light editor with huge extensions", pick: "Almost everyone, any language" },
-      { best: "Powerful IDEs with deep refactoring", pick: "Big Java, Kotlin or Python codebases" },
-      { best: "Code hosting, PRs, Actions", pick: "Every project and portfolio" },
-      { best: "Very fast Python packages + venvs", pick: "New Python projects" },
+      { best: "Powerful IDEs with smart code tools", pick: "Big Java, Kotlin or Python codebases" },
+      { best: "Code hosting, pull requests, CI", pick: "Every project and portfolio" },
+      { best: "Very fast Python packages and project setup", pick: "New Python projects" },
       { best: "Fast, disk-saving JS packages", pick: "JS projects and monorepos" },
       { best: "AI pair programming", pick: "Explaining, drafting and reviewing code" },
       { best: "Secure server login with keys", pick: "Every server, and pushing to GitHub" },

@@ -31,7 +31,7 @@ export const guideEn: GuideText = {
   ui: {
     title: "What you need to know to become a full-stack or AI/ML engineer",
     intro:
-      "{count} short slide decks that take you from the fundamentals to the hard parts. Every idea comes with a picture, a real scenario and when to use it, and every deck ends with a recap and a quick quiz.",
+      "{count} short slide decks, from the basics to the hard parts. Each idea has a picture, a real scenario and when to use it; each deck ends with a recap and a quiz.",
     stats: { topics: "Slides", tracks: "Tracks" },
     tracks: { all: "All", foundations: "Foundations", fullstack: "Full-stack", ai: "AI / ML / DL" },
     trackIntro: {
@@ -118,7 +118,7 @@ export const guideEn: GuideText = {
     levels: { beginner: "Beginner", intermediate: "Intermediate", advanced: "Job-ready" },
     projects: {
       foundations: {
-        beginner: ["A command-line to-do list in Python", "A number-guessing game with tests"],
+        beginner: ["A command-line to-do list in Python", "A number-guessing game that saves high scores"],
         intermediate: ["Solve 50 easy LeetCode problems by topic", "Rebuild five design patterns in your own small examples"],
         advanced: ["A tiny Git clone that stores file snapshots", "A multi-threaded file downloader"],
       },

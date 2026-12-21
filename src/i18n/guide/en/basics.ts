@@ -10,7 +10,7 @@ export const basicsText: TrackText = {
       line: "A short pattern that finds or checks text, such as \"one or more digits\" or \"looks like an email\".",
       analogy: "A stencil: whatever fits the shape is a match.",
       example: "Check that a phone number has exactly 10 digits, or find every date in a long log file.",
-      use: ["Checking simple formats and searching text", "Not for HTML or full email checks; use a library"],
+      use: ["Checking simple formats and searching text", "Not for reading web pages or full email checks; use a library"],
       table: {
         head: ["Pattern", "Means"],
         rows: [
@@ -27,13 +27,13 @@ export const basicsText: TrackText = {
       title: "Which language for what",
       line: "Each kind of software has a few languages most people use for it. Pick by the job, not by hype.",
       analogy: "Vehicles: a bicycle, a van and a lorry all move things, but each fits a different trip.",
-      example: "A shop's website uses TypeScript, its API Python, its Android app Kotlin, its iPhone app Swift, and its fast image tool Rust.",
-      use: ["Choosing what to learn next", "Reading job adverts"],
+      example: "A shop's website uses TypeScript, its server Python, its Android app Kotlin, its iPhone app Swift, and its image tool Rust.",
+      use: ["Choosing what to learn next, or reading job adverts", "Don't chase the newest language; most jobs use these few"],
       table: {
         head: ["Area", "Common languages"],
         rows: [
           ["Web pages", "JavaScript, TypeScript"],
-          ["Web backends", "Python, Java, C#, Go, PHP, Ruby"],
+          ["Web servers", "Python, Java, C#, Go, PHP, Ruby"],
           ["Mobile", "Swift, Kotlin, Dart (Flutter)"],
           ["Systems, speed", "C, C++, Rust"],
           ["Data and AI", "Python, SQL, R"],
@@ -43,30 +43,30 @@ export const basicsText: TrackText = {
     "go-rust-php": {
       title: "Go vs Rust vs PHP",
       line: "Three languages you will meet in job adverts, each with its own home ground.",
-      analogy: "Go: a reliable delivery van. Rust: a race car with strict safety checks. PHP: the corner shop that has served the street for years.",
-      example: "A startup writes its API in Go and its image tool in Rust, while its marketing site runs on WordPress, which is PHP.",
+      analogy: "Go: a reliable delivery van. Rust: a race car with strict safety checks. PHP: the trusted corner shop.",
+      example: "A startup writes its server in Go and its image tool in Rust; its blog runs on WordPress, which is PHP.",
       compare: [
-        "A simple language from Google for fast servers and cloud tools. Docker and Kubernetes are written in it.",
+        "A simple language from Google for fast servers and command-line tools.",
         "As fast as C++, but the compiler stops memory bugs before the program runs. Harder to learn.",
         "Made for websites. It runs WordPress and much of the web; Laravel is its modern framework.",
       ],
-      use: ["Go: cloud services and command-line tools", "Rust: speed-critical code. PHP: websites and WordPress"],
+      use: ["Go for servers and tools; Rust for speed; PHP for websites", "Rust is slow to learn; don't start there as a beginner"],
     },
     "jvm-ecosystem": {
       title: "The JVM world: Maven, Gradle & JUnit",
-      line: "Java and Kotlin code becomes bytecode, which the Java Virtual Machine (JVM) runs on any system. Maven or Gradle build it; JUnit tests it.",
+      line: "Java and Kotlin compile to bytecode, which the JVM (Java Virtual Machine) runs anywhere. Maven or Gradle build it.",
       analogy: "Sheet music: written once, and any trained orchestra (a JVM) can play it.",
-      example: "./gradlew build downloads the libraries, compiles the code, runs the JUnit tests and makes one .jar file that the server runs.",
-      use: ["Java, Kotlin and Spring Boot projects", "Use the build tool the project already has"],
+      example: "./gradlew build downloads libraries, compiles, runs the JUnit tests (code that checks your code) and makes one .jar file.",
+      use: ["Any Java or Kotlin project", "Use the build tool the project already has; don't mix Maven and Gradle"],
       labels: ["Java / Kotlin code", "Compile to bytecode", "Maven / Gradle: build + test", "One .jar file", "Any JVM runs it"],
     },
 
     // Tools
     "linux-files-permissions": {
       title: "Linux files & permissions",
-      line: "Every file has an owner, a group, and read, write and run rights for the owner, the group and everyone else.",
+      line: "Every file has an owner and a group, and read, write and run rights for owner, group and others.",
       analogy: "An office cupboard: the owner can change things, the team can look, visitors can't open it.",
-      example: "A deploy script won't start: \"Permission denied\". chmod 755 lets it run. The .env file gets 600, so only its owner can read it.",
+      example: "A script won't start: \"Permission denied\". chmod 755 lets it run; a key file gets 600, so only its owner reads it.",
       use: ["Fixing \"Permission denied\" on a server", "Use sudo only for the one command that needs it"],
       table: {
         head: ["Code", "Means"],
@@ -81,8 +81,8 @@ export const basicsText: TrackText = {
     },
     "linux-processes-services": {
       title: "Processes, services & cron",
-      line: "See what is running, stop what is stuck, keep your app running as a service, and run jobs on a timetable with cron.",
-      analogy: "A shop manager: sees who is working, sends home a stuck worker, keeps the shop open, and pins up the cleaning roster.",
+      line: "See what runs, stop what is stuck, keep your app running as a service, and run timed jobs with cron.",
+      analogy: "A shop manager: checks who works, sends a stuck worker home, keeps the shop open, sets the roster.",
       example: "The site is down. systemctl status shows the app crashed, journalctl shows why, and next time systemd restarts it by itself.",
       use: ["Running and checking apps on a server", "Read the logs before restarting anything"],
       table: {
@@ -100,7 +100,7 @@ export const basicsText: TrackText = {
       title: "Network commands",
       line: "Four quick checks when a site is down: is it reachable, answering, pointed at the right address, and listening?",
       analogy: "A plumber checks the main valve, then the tap, then the address, then the pipes.",
-      example: "curl -I shows 502 Bad Gateway, so Nginx is up. ss shows nothing on port 8000: the app has stopped.",
+      example: "curl -I shows 502 Bad Gateway: the web server in front is up. ss shows nothing on port 8000: the app stopped.",
       use: ["The first checks for any server or network problem", "Firewalls often block ping; curl tells you more"],
       table: {
         head: ["Command", "Checks"],
@@ -115,16 +115,16 @@ export const basicsText: TrackText = {
     "ssh-keys": {
       title: "SSH keys",
       line: "Log in to a server with a key pair, not a password. The private key never leaves your computer.",
-      analogy: "A padlock you can hand out to anyone (public key), and the only key that opens it, kept in your pocket (private key).",
-      example: "You add your public key to a new server and to GitHub. Now you log in and push code with no password.",
-      use: ["Servers and GitHub", "Protect the private key with a passphrase; never share or commit it"],
+      analogy: "Public key: a padlock anyone may hold. Private key: the only key that opens it, kept by you.",
+      example: "You add your public key to a new server. From then on, you log in with no password to type.",
+      use: ["Logging in to servers, and later to GitHub", "Protect the private key with a passphrase; never share it"],
       labels: ["Make a key pair", "Public key on the server", "Server sends a challenge", "Private key signs it", "You're in"],
     },
     "gitignore-env-example": {
       title: ".gitignore & .env.example",
-      line: "List .env in .gitignore so Git never saves it, and commit a .env.example with fake values so others know which settings exist.",
+      line: "List .env in .gitignore so Git never saves it; commit a .env.example with fake values to show which settings exist.",
       analogy: "A blank form shows which boxes to fill in; your filled-in copy stays at home.",
-      example: "A teammate copies .env.example to .env and adds their own keys. Committed a real key? Change it; deleting the file is not enough.",
+      example: "A new teammate copies .env.example to .env, fills in their own keys, and runs the app in minutes.",
       use: ["Day one of every project, before the first commit", "A key leaked? Change it at once; Git history keeps old copies"],
     },
     "sdlc-phases": {

@@ -9,12 +9,12 @@ export const industryText: TrackText = {
       title: "Java vs C#",
       line: "Two strict, object-oriented languages used for large company systems. Learn one and the other feels familiar.",
       analogy: "Two brands of the same strong truck: different badges, very similar driving.",
-      example: "A bank writes its backend in Java, while an equipment maker writes its desktop and web software in C#.",
+      example: "A bank writes its server code in Java, while an equipment maker writes its desktop and web software in C#.",
       compare: [
-        "Runs on the Java Virtual Machine, on any system. Common in banks and large backends.",
+        "Runs on the Java Virtual Machine, on any system. Common in banks and large company servers.",
         "Microsoft's language, running on .NET. Common in company software, desktop apps and Unity games.",
       ],
-      use: ["Reading job adverts from large companies", "Big systems that live for many years"],
+      use: ["Big company systems that live for many years", "Both need more setup than Python for a quick script"],
     },
 
     // React
@@ -157,11 +157,11 @@ export const industryText: TrackText = {
       analogy: "Three brands of washing machine: different buttons, the same clean clothes.",
       example: "A student project uses GitHub Actions. A bank runs Jenkins on its own servers because its code may not leave the building.",
       compare: [
-        "Built into GitHub. Written in YAML, and easy to start with.",
+        "Built into GitHub. Set up in a short YAML text file; easy to start.",
         "Built into GitLab, next to its code and review tools.",
         "Free and self-hosted, with many plugins. You look after the server.",
       ],
-      use: ["Use the one that belongs to your code host", "Jenkins when you need full control"],
+      use: ["Use the one built into your code host", "Jenkins gives full control, but you must run and patch its server"],
     },
     "cloud-providers": {
       title: "AWS, Azure & Google Cloud",

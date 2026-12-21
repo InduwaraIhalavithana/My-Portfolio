@@ -5,9 +5,9 @@ export const foundationsText: TrackText = {
     programming: { title: "Programming basics", intro: "The languages and ideas you will write every day." },
     dsa: { title: "Data structures & algorithms", intro: "How to store data and solve problems fast. Every interview asks about these." },
     "clean-code": { title: "Clean code principles", intro: "Rules that keep code easy to read, change and trust." },
-    "patterns-creational": { title: "Design patterns: creational", intro: "Five known recipes for making objects." },
-    "patterns-structural": { title: "Design patterns: structural", intro: "Seven known recipes for connecting objects together." },
-    "patterns-behavioral": { title: "Design patterns: behavioral", intro: "Eleven known recipes for how objects talk and share work." },
+    "patterns-creational": { title: "Design patterns: creational", intro: "Proven recipes for making objects." },
+    "patterns-structural": { title: "Design patterns: structural", intro: "Proven recipes for fitting objects together." },
+    "patterns-behavioral": { title: "Design patterns: behavioral", intro: "Proven recipes for how objects talk and share work." },
     "computer-basics": { title: "How computers & the internet work", intro: "Networks, processes and memory: what happens under your code." },
     tools: { title: "Everyday tools", intro: "Git, the terminal, how teams run projects, and the other tools every engineer uses daily." },
     testing: { title: "Testing", intro: "How to prove your code works, and keeps working after changes." },
@@ -17,15 +17,15 @@ export const foundationsText: TrackText = {
     // Programming
     python: {
       title: "Python",
-      line: "An easy-to-read language used for backends, data, automation and almost all AI work.",
+      line: "An easy-to-read language for web servers, data work, automation and almost all AI.",
       analogy: "Plain English instructions: you read the code almost like a sentence.",
-      example: "FastAPI backends, pandas data analysis and PyTorch models are all Python.",
+      example: "A script that renames 500 photos, a sales chart from a spreadsheet, and most AI models are all Python.",
     },
     "js-ts": {
       title: "JavaScript & TypeScript",
-      line: "JavaScript is the language of the browser. TypeScript is JavaScript with types that catch mistakes before you run it.",
+      line: "JavaScript runs in every browser. TypeScript is JavaScript plus types (number, text…) that catch mistakes before it runs.",
       analogy: "JavaScript is writing a note. TypeScript is the same note with a spell-checker switched on.",
-      example: "React frontends and Node.js servers are written in JavaScript or TypeScript.",
+      example: "Every button on a web page, and many servers through Node.js, run JavaScript or TypeScript.",
     },
     "static-dynamic-typing": {
       title: "Static vs dynamic typing",
@@ -47,7 +47,7 @@ export const foundationsText: TrackText = {
     },
     oop: {
       title: "Object-oriented programming (OOP)",
-      line: "Organising code as objects that hold data and the actions on that data, like a User with a name and a login() method.",
+      line: "Code organised as objects that hold data plus the actions on it, like a User with a name and login().",
       analogy: "A car is an object: it has data (colour, fuel) and actions (start, brake).",
       compare: [
         "Hide the inside details; others use only what you expose.",
@@ -80,10 +80,10 @@ export const foundationsText: TrackText = {
     "big-o": {
       title: "Big-O notation",
       line: "A way to describe how much slower code gets as the data grows.",
-      analogy: "Finding a name: in a phone book you split pages in half (fast); in an unsorted pile you check every page (slow).",
+      analogy: "Finding a name: halve a sorted phone book each time (fast), or check every page (slow).",
       compare: [
-        "Constant: same speed for any size (look up a dictionary key).",
-        "Logarithmic: halves the work each step (binary search).",
+        "Constant: same speed for any size (go straight to one array position).",
+        "Logarithmic: halves the work each step (the sorted phone book).",
         "Linear: grows with the data (check every item once).",
         "Quadratic: every item against every item (nested loops). Gets slow fast.",
       ],
@@ -115,9 +115,9 @@ export const foundationsText: TrackText = {
     },
     trees: {
       title: "Trees & binary search trees",
-      line: "Data arranged like a family tree: one root, branches and leaves. A binary search tree keeps smaller values left and larger right.",
+      line: "Data shaped like a family tree: one root, branches, leaves. A binary search tree keeps smaller values left, larger right.",
       analogy: "Folders on your computer: a main folder, sub-folders, then files.",
-      example: "The HTML page structure (DOM) and database indexes are trees.",
+      example: "A company org chart, a website's menu, and the fast lookups inside databases are all trees.",
     },
     heaps: {
       title: "Heaps & priority queues",
@@ -133,7 +133,7 @@ export const foundationsText: TrackText = {
     "bfs-dfs": {
       title: "BFS vs DFS",
       line: "Two ways to visit every node in a tree or graph.",
-      analogy: "BFS: ripples spreading in water, ring by ring. DFS: a maze, going as deep as you can before turning back.",
+      analogy: "BFS: ripples spreading ring by ring. DFS: a maze walk, going as deep as possible before turning back.",
       compare: [
         "Breadth-first: level by level. Finds the shortest path in an unweighted graph.",
         "Depth-first: one branch to the end first. Good for exploring every possibility.",
@@ -187,14 +187,14 @@ export const foundationsText: TrackText = {
         "A class should have one job and one reason to change.",
         "Add new behaviour by adding code, not by editing working code.",
         "A child class must work anywhere the parent class works.",
-        "Many small, focused interfaces beat one giant one.",
+        "Many small interfaces (lists of methods a class promises) beat one giant one.",
         "Depend on abstractions (an interface), not on concrete classes.",
       ],
     },
     "dry-kiss-yagni": {
       title: "DRY, KISS & YAGNI",
       line: "Three short reminders that keep code small and simple.",
-      analogy: "Packing for a trip: don't pack two of the same thing, keep the bag simple, and don't pack for a trip you are not taking.",
+      analogy: "Packing a bag: nothing twice, nothing fancy, and nothing for a trip you aren't taking.",
       compare: [
         "Don't Repeat Yourself: write a piece of logic once and reuse it.",
         "Keep It Simple, Stupid: the simplest solution that works usually wins.",
@@ -205,11 +205,11 @@ export const foundationsText: TrackText = {
       title: "Dependency injection",
       line: "Give a function what it needs from outside, instead of it creating those things itself.",
       analogy: "A chef who is handed ingredients, instead of growing the vegetables. Easy to swap in test ingredients.",
-      example: "FastAPI's Depends() hands each route a database session.",
+      example: "An OrderService gets its database passed in, so a test can pass in a fake one instead.",
     },
     refactoring: {
       title: "Refactoring",
-      line: "Improving how code is written without changing what it does.",
+      line: "Improving how code is written without changing what it does, with tests (code that checks code) as a safety net.",
       analogy: "Tidying your room: the same things, easier to find.",
       example: "Splitting a 200-line function into five small, named ones.",
     },
@@ -229,7 +229,7 @@ export const foundationsText: TrackText = {
       title: "Singleton",
       line: "Makes sure only one copy of something exists in the whole app.",
       analogy: "A country has one president at a time.",
-      example: "One shared database connection pool or settings object.",
+      example: "One shared settings object, or one logger the whole app writes to.",
     },
     "factory-method": {
       title: "Factory method",
@@ -258,7 +258,7 @@ export const foundationsText: TrackText = {
       title: "Adapter",
       line: "A wrapper that makes two things with different shapes work together.",
       analogy: "A travel plug adapter for a foreign socket.",
-      example: "Wrap a payment company's odd API so your code just calls pay().",
+      example: "Wrap a payment company's odd code library so your code just calls pay().",
     },
     bridge: {
       title: "Bridge",
@@ -293,7 +293,7 @@ export const foundationsText: TrackText = {
       title: "Proxy",
       line: "A stand-in that controls access to the real object.",
       analogy: "A security guard at the door who checks your ID before you meet the manager.",
-      example: "A cache in front of a slow API, or lazy loading of big images.",
+      example: "A stand-in that remembers slow answers (a cache), or loads a big image only when shown.",
     },
 
     // Behavioral patterns
@@ -301,11 +301,11 @@ export const foundationsText: TrackText = {
       title: "Observer",
       line: "Things subscribe to an object and are told automatically when it changes.",
       analogy: "Subscribing to a YouTube channel: you get an alert when a new video is posted.",
-      example: "React re-renders the screen when state changes; event listeners in JavaScript.",
+      example: "A button click tells every click listener; a price change updates every open screen.",
     },
     strategy: {
       title: "Strategy",
-      line: "Swap the way something is done at runtime, behind the same interface.",
+      line: "Swap the way something is done while the app runs, behind the same interface.",
       analogy: "Getting to campus by bus, tuk-tuk or bike: same goal, different method.",
     },
     command: {
@@ -329,7 +329,7 @@ export const foundationsText: TrackText = {
       title: "Chain of responsibility",
       line: "Pass a request along a line of handlers until one deals with it.",
       analogy: "A complaint goes to the staff, then the supervisor, then the manager.",
-      example: "Web middleware: auth check → logging → rate limit → your route.",
+      example: "A web request passes a login check, then logging, then a speed limit, then your page code.",
     },
     iterator: {
       title: "Iterator",
@@ -391,7 +391,7 @@ export const foundationsText: TrackText = {
       title: "IP addresses & ports",
       line: "An IP address finds the computer; a port number finds the program on it.",
       analogy: "The IP is the apartment building's address; the port is the flat number.",
-      example: "localhost:5432 is PostgreSQL on your own machine; port 443 is HTTPS.",
+      example: "localhost:5432 means port 5432 on your own computer, where the PostgreSQL database listens.",
     },
     "process-thread": {
       title: "Process vs thread",
@@ -404,26 +404,26 @@ export const foundationsText: TrackText = {
     },
     "concurrency-parallelism": {
       title: "Concurrency vs parallelism",
-      line: "Concurrency is juggling many tasks; parallelism is doing many tasks at the exact same moment.",
-      analogy: "Concurrency: one cook switching between three pots. Parallelism: three cooks, one pot each.",
+      line: "Concurrency: many tasks in progress, taking turns. Parallelism: many tasks running at the very same moment.",
+      analogy: "Concurrency: one cashier serving three queues in turn. Parallelism: three cashiers, one queue each.",
       compare: [
-        "Many tasks in progress, taking turns. Great for waiting on networks.",
-        "Many tasks running at the same time on several CPU cores. Great for heavy maths.",
+        "Tasks take turns on one worker. Great when most time is spent waiting.",
+        "Tasks run at once on several CPU cores. Great for heavy maths.",
       ],
     },
     "race-deadlock": {
       title: "Race conditions & deadlocks",
       line: "Two classic bugs when tasks share things at the same time.",
-      analogy: "Race: two people booking the last seat at once. Deadlock: two cars on a narrow bridge, each waiting for the other.",
+      analogy: "Race: two people grab the last seat at once. Deadlock: two cars on a narrow bridge, both waiting.",
       compare: [
-        "The result depends on who gets there first. Fix with locks or transactions.",
+        "The result depends on who gets there first. Fix with a lock: one task at a time.",
         "Each task waits for something the other holds, forever. Fix by locking in a fixed order.",
       ],
     },
     "stack-heap": {
       title: "Stack vs heap memory",
       line: "Two areas of memory: a fast, tidy one for function calls and a big, flexible one for objects.",
-      analogy: "Stack: a neat pile of plates you add to and take from the top. Heap: a big store room where things go anywhere.",
+      analogy: "Stack: a pile of plates, used only from the top. Heap: a big store room, things go anywhere.",
       compare: [
         "Small and very fast; cleaned up automatically when a function ends.",
         "Large and flexible; cleaned by a garbage collector or by you.",
@@ -435,7 +435,7 @@ export const foundationsText: TrackText = {
       analogy: "CPU: a few professors. GPU: a hall of thousands of students each doing one sum.",
       compare: [
         "Few powerful cores. Runs your OS, web server and normal code.",
-        "Thousands of small cores. Why deep learning trains on GPUs.",
+        "Thousands of small cores. Why AI models train on GPUs.",
       ],
     },
 
@@ -460,7 +460,7 @@ export const foundationsText: TrackText = {
       analogy: "Git Flow: separate rooms for each job. Trunk-based: everyone in one room, making small changes often.",
       compare: [
         "Long-lived develop, feature and release branches. Fits planned releases.",
-        "Short branches merged to main every day or two. Fits fast CI/CD teams.",
+        "Short branches merged to main every day or two. Fits teams that release many times a day.",
       ],
     },
     "linux-bash": {
@@ -476,14 +476,14 @@ export const foundationsText: TrackText = {
     },
     "env-vars": {
       title: "Environment variables",
-      line: "Settings like passwords and database links kept outside the code, different on each machine.",
-      analogy: "A house key you keep in your pocket, not taped to the front door.",
+      line: "Settings like database links and keys kept outside the code, so each machine can use its own.",
+      analogy: "A recipe says \"salt to taste\": the cook, not the recipe, decides the amount.",
     },
     debugging: {
       title: "Debugging",
       line: "Finding why code misbehaves: reproduce the bug, narrow it down, find the cause, fix it, check it.",
       analogy: "A doctor's method: symptoms, tests, diagnosis, treatment, follow-up.",
-      example: "Read the error message, add a print or breakpoint, test one idea at a time.",
+      example: "Read the error, add a print or a breakpoint (a pause point), and test one idea at a time.",
     },
     "ai-assistants": {
       title: "AI coding assistants",
