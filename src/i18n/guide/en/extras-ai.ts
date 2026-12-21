@@ -9,12 +9,14 @@ export const aiExtras: TrackExtras = {
         "Probability measures how likely something is, from 0 to 1.",
         "Vectors and matrices are lists and tables of numbers; models multiply them.",
         "Gradients point downhill to a smaller error.",
+        "An A/B test shows two versions at random and checks the gap isn't luck.",
       ],
       quiz: [
         { q: "Which is least affected by one billionaire in the data?", options: ["Mean", "Median", "Sum", "Maximum"], why: "The median is the middle value, so extremes barely move it." },
         { q: "A probability of 1 means…", options: ["Certain", "Impossible", "50/50", "Unknown"], why: "Probabilities run from 0 (never) to 1 (certain)." },
         { q: "During training, the gradient tells the model…", options: ["How many layers to add", "Which data to delete", "The final answer", "Which way to change the weights to reduce error"], why: "Training follows the gradient downhill." },
         { q: "A table of numbers is called a…", options: ["Scalar", "Vector", "Matrix", "Token"], why: "A vector is one row or column; a matrix is the whole table." },
+        { q: "Version B sold a bit more on one day. Before switching, you should…", options: ["Check the gap isn't just luck", "Switch at once", "Ask the designer", "Run it one more hour"], why: "An A/B test with enough users shows whether the gap is real." },
       ],
     },
     data: {
@@ -40,6 +42,7 @@ export const aiExtras: TrackExtras = {
         "Trees → Random Forest (bagging) → XGBoost (boosting).",
         "k-means groups, PCA compresses, Isolation Forest spots the odd one out.",
         "TF-IDF turns text into numbers. Recommenders use item features or the tastes of similar users.",
+        "Forecasts use lags and seasons and must beat \"same as last week\". LightGBM is often faster than XGBoost on huge tables.",
       ],
       quiz: [
         { q: "Predicting tomorrow's rainfall in mm is…", options: ["Clustering", "Classification", "Reinforcement learning", "Regression"], why: "The output is a number." },
@@ -48,6 +51,8 @@ export const aiExtras: TrackExtras = {
         { q: "For a table of farm data, a strong first choice is often…", options: ["XGBoost or Random Forest", "A Transformer", "A CNN", "An RNN"], why: "Tree ensembles are hard to beat on tabular data." },
         { q: "TF-IDF gives less weight to words that are…", options: ["Rare", "Long", "Common in every document", "At the end of a sentence"], why: "Words like \"the\" appear everywhere, so they say little about one document." },
         { q: "\"People with taste like yours also liked this\" is…", options: ["Content-based filtering", "Collaborative filtering", "k-means clustering", "Linear regression"], why: "Collaborative filtering learns from what similar users liked." },
+        { q: "To forecast next week's sales, the first thing to beat is…", options: ["A Transformer", "Random guesses", "XGBoost with 1,000 trees", "\"Same as last week\""], why: "That simple forecast is the baseline; a model must beat it to be worth using." },
+        { q: "With 20 million rows and little time, which boosting tool is often faster?", options: ["LightGBM", "k-means", "Naive Bayes", "PCA"], why: "It grows the most useful leaf first, so it is often faster on huge tables." },
       ],
     },
     evaluation: {
@@ -57,12 +62,15 @@ export const aiExtras: TrackExtras = {
         "Overfitting: great on training, bad on new data.",
         "With rare classes, use precision, recall, F1 and PR-AUC.",
         "Cross-validate and tune on validation data, never on test data.",
+        "Test forecasts walk-forward, give ranges and check they hold, and remember correlation is not causation.",
       ],
       quiz: [
         { q: "Train accuracy 99%, test accuracy 60%. The model is…", options: ["Underfitting", "Perfect", "Overfitting", "Leaking test data into production"], why: "It memorised the training data." },
         { q: "For finding rare fraud, missing a fraud is costly. Focus on…", options: ["Recall", "Accuracy", "R²", "MAE"], why: "Recall = how many real frauds you caught." },
         { q: "\"Of everything flagged, how much was really positive?\" is…", options: ["Recall", "Precision", "Accuracy", "RMSE"], why: "Precision is about false alarms." },
         { q: "Cross-validation gives…", options: ["A bigger dataset", "Faster training", "No need for a test set", "A fairer average score"], why: "Several train/test splits are averaged." },
+        { q: "How should you test a sales forecast?", options: ["Random 5-fold cross-validation", "Shuffle the rows first", "Train on the past, test on the period just after", "Test on the training data"], why: "Walk-forward testing never shows the model the future." },
+        { q: "Ice-cream sales and drownings rise together. This shows…", options: ["Ice cream causes drowning", "A link, not a cause", "A data error", "Overfitting"], why: "Hot weather drives both; correlation is not causation." },
       ],
     },
     "deep-learning": {
@@ -73,6 +81,7 @@ export const aiExtras: TrackExtras = {
         "CNNs for images, Transformers for text (and more).",
         "Transfer learning: start from a pretrained model.",
         "Classification names the image, detection draws boxes, segmentation labels pixels. Diffusion models create images by removing noise.",
+        "Augment training data and stop with patience. Mixed precision, distillation and ONNX make models faster and smaller.",
       ],
       quiz: [
         { q: "Which step works out how much each weight caused the error?", options: ["Dropout", "Backpropagation", "Tokenisation", "Normalisation"], why: "Backprop sends the error backwards through the layers." },
@@ -81,6 +90,8 @@ export const aiExtras: TrackExtras = {
         { q: "You have only 500 leaf photos. Best start?", options: ["Train a huge model from zero", "Use linear regression", "Fine-tune a pretrained image model", "Collect no more data"], why: "Transfer learning reuses what a big model already knows." },
         { q: "Drawing a box around every car in a photo is…", options: ["Classification", "Segmentation", "Object detection", "Regression"], why: "Detection gives a box and a label for each object it finds." },
         { q: "Most of today's text-to-image tools are…", options: ["Diffusion models", "Decision trees", "k-NN models", "Linear models"], why: "They start from random noise and remove it step by step until a picture appears." },
+        { q: "Validation loss was best at epoch 6, then rose. With early stopping you keep…", options: ["The last epoch's weights", "Random weights", "A bigger learning rate", "Epoch 6's weights"], why: "Early stopping restores the best weights, not the last ones." },
+        { q: "Which change is NOT safe augmentation for a digit reader?", options: ["A small shift", "A slight brightness change", "Flipping upside down", "A small zoom"], why: "Upside down, a 6 looks like a 9, so the label would be wrong." },
       ],
     },
     llm: {
@@ -91,6 +102,7 @@ export const aiExtras: TrackExtras = {
         "Agents loop: think, use a tool, check, repeat.",
         "Evals, guardrails and cost control turn demos into products.",
         "RAG works better with well-sized chunks and a reranker that keeps only the best few.",
+        "BPE builds tokens by merging common pairs. MCP servers offer tools, resources and prompts: trust few, give least rights, trace every request.",
       ],
       quiz: [
         { q: "A chatbot must answer from your university handbook. Use…", options: ["RAG", "A bigger temperature", "Fewer tokens", "A CNN"], why: "Retrieve the right pages, then let the model answer from them." },
@@ -99,6 +111,8 @@ export const aiExtras: TrackExtras = {
         { q: "Hidden text in a document telling the model to leak data is…", options: ["Hallucination", "Prompt injection", "Quantisation", "Overfitting"], why: "Guardrails and careful tool permissions defend against it." },
         { q: "In RAG, a reranker…", options: ["Splits documents into chunks", "Reorders the found chunks so the best come first", "Trains the language model", "Stores the embeddings"], why: "Fast search finds many likely chunks; the reranker reads them and keeps the most useful." },
         { q: "You change the chunk size. How do you know the answers improved?", options: ["Guess", "Ask the model if it feels better", "Run your evals again", "Use a bigger GPU"], why: "Evals measure answers on fixed questions, so you can compare before and after." },
+        { q: "How many rights should an MCP server get?", options: ["Admin rights, to be safe", "The fewest it needs", "Access to every account", "Whatever it asks for"], why: "Least privilege limits the damage if a server or a tool result is malicious." },
+        { q: "BPE makes new tokens by…", options: ["Translating to English", "Removing vowels", "Picking random words", "Merging the most common pair of pieces"], why: "Common pairs keep merging until the token list is full." },
       ],
     },
     mlops: {
@@ -108,12 +122,14 @@ export const aiExtras: TrackExtras = {
         "Serve models behind an API; batch or real time.",
         "Track experiments and version models.",
         "Watch for drift: the world changes.",
+        "A feature store gives training and serving the same feature values.",
       ],
       quiz: [
         { q: "Your fraud model gets worse as shopping habits change. That's…", options: ["Overfitting", "Leakage", "Drift", "Quantisation"], why: "The world moved away from the training data." },
         { q: "Scoring every shop's demand once a night is…", options: ["Online inference", "Batch inference", "Fine-tuning", "Streaming"], why: "Many predictions on a schedule." },
         { q: "MLflow and Weights & Biases are used for…", options: ["Experiment tracking", "Front-end design", "DNS", "Password hashing"], why: "They record settings, data versions and scores." },
         { q: "Why fix random seeds and pin library versions?", options: ["Faster GPUs", "Smaller models", "Better UI", "Reproducible results"], why: "Anyone can re-run training and get the same model." },
+        { q: "Training and the live fraud API both read \"orders in the last 7 days\" from one place. That place is a…", options: ["Model registry", "CDN", "Feature store", "Vector database"], why: "It computes each feature once for training and serving." },
       ],
     },
     "responsible-ai": {
@@ -224,7 +240,7 @@ export const aiExtras: TrackExtras = {
     "naive-bayes": {
       example: "An email full of \"winner\", \"free\" and \"claim now\" gets a high spam probability in a few microseconds.",
       use: ["Text classification", "A very fast baseline"],
-      table: { head: ["Word", "In spam", "In normal mail"], rows: [["\"winner\"", "often", "rarely"], ["\"meeting\"", "rarely", "often"]] },
+      table: { head: ["Word", "Mostly in"], rows: [["\"winner\"", "Spam"], ["\"meeting\"", "Normal mail"]] },
     },
     "random-forest": {
       example: "Predicting crop suitability from soil and climate with 200 trees voting.",
@@ -399,7 +415,7 @@ export const aiExtras: TrackExtras = {
     },
     temperature: {
       use: ["Low for facts, code, data extraction", "Higher for ideas and creative writing"],
-      table: { head: ["Temperature", "Behaviour", "Use for"], rows: [["0 – 0.3", "Predictable", "Code, facts"], ["0.7", "Balanced", "Chat"], ["1.0+", "Creative", "Brainstorming"]] },
+      table: { head: ["Temperature", "Gives"], rows: [["0 – 0.3", "Predictable: code, facts"], ["0.7", "Balanced: chat"], ["1.0+", "Creative: brainstorming"]] },
     },
     prompting: {
       example: "\"Summarise this\" is weak; \"Summarise for a farmer in 3 bullet points, in simple Sinhala\" is strong.",
@@ -426,7 +442,7 @@ export const aiExtras: TrackExtras = {
     "prompt-rag-finetune": {
       example: "A support bot: start with a good prompt, add RAG for your help articles, fine-tune only if the tone is still wrong.",
       use: ["Always try them in order", "Most products never need fine-tuning"],
-      table: { head: ["Method", "Cost", "Adds"], rows: [["Prompting", "Low", "Instructions"], ["RAG", "Medium", "Your knowledge"], ["Fine-tuning", "High", "Style or skill"]] },
+      table: { head: ["Method (cost)", "Adds"], rows: [["Prompting (low)", "Instructions"], ["RAG (medium)", "Your knowledge"], ["Fine-tuning (high)", "Style or skill"]] },
     },
     "fine-tuning": {
       example: "Fine-tune a small open model with LoRA on 2,000 examples of your company's support replies.",
@@ -442,7 +458,7 @@ export const aiExtras: TrackExtras = {
     },
     evals: {
       use: ["Before changing prompts or models", "Measuring quality over time"],
-      table: { head: ["Question", "Expected", "Pass?"], rows: [["Paddy season?", "Maha + Yala", "✓"], ["Fertiliser dose?", "From the guide", "✓"], ["Off-topic joke", "Polite refusal", "✗"]] },
+      table: { head: ["Question", "Expected"], rows: [["Paddy season?", "Maha + Yala ✓"], ["Fertiliser dose?", "From the guide ✓"], ["Off-topic joke", "Polite refusal ✗"]] },
     },
     guardrails: {
       use: ["Public-facing AI features", "Any agent with real tools"],
@@ -462,7 +478,7 @@ export const aiExtras: TrackExtras = {
     quantization: {
       example: "A 16 GB model shrinks to about 4 GB in 4-bit and runs on a gaming laptop.",
       use: ["Running models on smaller hardware", "Cheaper, faster serving"],
-      table: { head: ["Precision", "Size", "Quality"], rows: [["16-bit", "16 GB", "Best"], ["8-bit", "8 GB", "Nearly the same"], ["4-bit", "4 GB", "Small drop"]] },
+      table: { head: ["Bits", "Size", "Quality"], rows: [["16-bit", "16 GB", "Best"], ["8-bit", "8 GB", "Nearly the same"], ["4-bit", "4 GB", "Small drop"]] },
     },
     "kv-cache": {
       example: "Why the second word of a reply appears much faster than the time it takes to read your whole prompt.",
