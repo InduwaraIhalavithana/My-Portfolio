@@ -49,7 +49,7 @@ export type GuideText = {
   ui: {
     title: string;
     intro: string;
-    stats: { topics: string; tracks: string; languages: string };
+    stats: { topics: string; tracks: string };
     tracks: Record<TrackId | "all", string>;
     trackIntro: Record<TrackId, string>;
     priority: Record<Priority, string>;

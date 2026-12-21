@@ -1,27 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { guideEn } from "@/i18n/guide/en";
-import { guideSi } from "@/i18n/guide/si";
-import { guideTa } from "@/i18n/guide/ta";
 import type { GuideText } from "@/i18n/guide/types";
 import { chartIds, guideSections, nextDeckOf, resources, roleIds, rolePaths, trackIds } from ".";
 
-const texts: Record<string, GuideText> = { en: guideEn, si: guideSi, ta: guideTa };
+// The guide is English only (owner, 2026-12-21).
+const texts: Record<string, GuideText> = { en: guideEn };
 const allTopics = guideSections.flatMap((s) => s.topics);
-
-// Every leaf path with its value, e.g. ["topics.big-o.compare.0", "Constant: …"].
-function leaves(value: unknown, path = ""): [string, unknown][] {
-  if (value && typeof value === "object") {
-    return Object.entries(value).flatMap(([k, v]) => leaves(v, path ? `${path}.${k}` : k));
-  }
-  return [[path, value]];
-}
-
-// Titles may stay English technical names; table cells and diagram labels often are code or numbers.
-const mayStayEnglish = (path: string) =>
-  /^(topics|sections)\.[^.]+\.title$/.test(path) ||
-  /^topics\.[^.]+\.(labels|table)\./.test(path) ||
-  /^sections\.[^.]+\.character\.name$/.test(path) ||
-  /^sections\.[^.]+\.quiz\.\d+\.options\./.test(path);
 
 describe("study guide data", () => {
   it("has unique section and topic ids", () => {
@@ -52,6 +36,15 @@ describe("study guide data", () => {
   it("builds role paths only from real decks", () => {
     const ids = new Set(guideSections.map((s) => s.id));
     for (const role of roleIds) for (const id of rolePaths[role]) expect(ids.has(id), `${role}: ${id}`).toBe(true);
+  });
+
+  // Each deck builds on the ones before it, so a role path may skip decks but never go back.
+  it("keeps every role path in deck order", () => {
+    const place = guideSections.map((s) => s.id);
+    for (const role of roleIds) {
+      const steps = rolePaths[role].map((id) => place.indexOf(id));
+      expect(steps, role).toEqual([...steps].sort((a, b) => a - b));
+    }
   });
 
   it("links resources over https with unique ids", () => {
@@ -99,41 +92,5 @@ describe.each(Object.entries(texts))("study guide text (%s)", (_, g) => {
 
   it("describes every resource", () => {
     expect(Object.keys(g.practice.resources).sort()).toEqual(resources.map((r) => r.id).sort());
-  });
-});
-
-describe.each([
-  ["si", guideSi, /[඀-෿]/],
-  ["ta", guideTa, /[஀-௿]/],
-] as const)("study guide translation (%s)", (_, g, script) => {
-  it("has exactly the same strings and list lengths as English", () => {
-    expect(leaves(g).map(([p]) => p).sort()).toEqual(leaves(guideEn).map(([p]) => p).sort());
-  });
-
-  it("has no empty strings", () => {
-    // Table corner cells may be blank on purpose, as in English.
-    const blank = leaves(g).filter(([p, v]) => typeof v === "string" && v.trim() === "" && !p.includes(".table."));
-    expect(blank).toEqual([]);
-  });
-
-  // Catches an English sentence left behind by mistake.
-  it("writes every sentence in its own script", () => {
-    const sentences = leaves(g).filter(([p, v]) => typeof v === "string" && v.length > 25 && !mayStayEnglish(p));
-    expect(sentences.filter(([, v]) => !script.test(v as string))).toEqual([]);
-  });
-
-  // Catches one stray letter of the other language typed inside a word, which looks almost right on screen.
-  it("never mixes in letters of the other script", () => {
-    const other = script.test("අ") ? /[஀-௿]/ : /[඀-෿]/;
-    // The i18n slide shows the same words in every language on purpose.
-    const mixed = leaves(g).filter(([p, v]) => typeof v === "string" && other.test(v) && !p.startsWith("topics.i18n."));
-    expect(mixed).toEqual([]);
-  });
-
-  it("keeps the {placeholders} the UI fills in", () => {
-    for (const key of ["slides", "slideOf"] as const) {
-      const want = guideEn.ui[key].match(/\{\w+\}/g)?.sort();
-      expect(g.ui[key].match(/\{\w+\}/g)?.sort()).toEqual(want);
-    }
   });
 });

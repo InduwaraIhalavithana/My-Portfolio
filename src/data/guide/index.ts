@@ -20,9 +20,9 @@ export const nextDeckOf = (id: string) => guideSections[deckNumber[id]];
 export const roleIds = ["fullstack", "ai", "ml", "dl"] as const;
 export type RoleId = (typeof roleIds)[number];
 
-// Suggested learning order for each role, as section ids. Section names come from the dictionary.
+// Suggested learning order for each role, as section ids, in the same order as the decks. Names come from the dictionary.
 export const rolePaths: Record<RoleId, readonly string[]> = {
-  fullstack: ["programming", "dsa", "tools", "frontend", "react", "backend", "databases", "auth", "testing", "security", "devops", "architecture", "system-design"],
+  fullstack: ["programming", "tools", "dsa", "frontend", "react", "backend", "databases", "security", "auth", "testing", "devops", "architecture", "system-design"],
   ai: ["programming", "tools", "backend", "data", "classic-ml", "evaluation", "llm", "mlops", "responsible-ai"],
   ml: ["programming", "math", "data", "classic-ml", "evaluation", "deep-learning", "mlops", "responsible-ai"],
   dl: ["programming", "math", "data", "evaluation", "deep-learning", "llm", "mlops"],

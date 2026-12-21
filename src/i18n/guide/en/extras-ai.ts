@@ -293,7 +293,7 @@ export const aiExtras: TrackExtras = {
     "cross-validation": {
       example: "With only 800 rows, 5-fold cross-validation gives a much fairer score than one split.",
       use: ["Small datasets", "Comparing models fairly"],
-      table: { head: ["Round", "Test fold", "Score"], rows: [["1", "Part 1", "0.84"], ["2", "Part 2", "0.81"], ["3", "Part 3", "0.86"], ["Average", "", "0.84"]] },
+      table: { head: ["Round", "Test fold", "Score"], rows: [["1", "Part 1", "0.84"], ["2", "Part 2", "0.81"], ["3", "Part 3", "0.86"], ["Average", "All", "0.84"]] },
     },
     "confusion-matrix": {
       example: "A disease test with many false negatives sends sick people home, which is the worst kind of error here.",
@@ -359,7 +359,7 @@ export const aiExtras: TrackExtras = {
       use: ["Adam: default start", "SGD: when you have time to tune"],
     },
     "dropout-batchnorm": {
-      example: "Adding dropout 0.3 and early stopping stops a model from memorising a small dataset.",
+      example: "Adding dropout 0.3 stops a model from memorising a small dataset, and batch norm makes its training steadier.",
       use: ["Deep networks that overfit", "Training that's unstable or slow"],
     },
     "vanishing-gradients": {

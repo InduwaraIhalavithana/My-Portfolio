@@ -120,8 +120,9 @@ export const foundationsExtras: TrackExtras = {
         "Secrets live in environment variables, never in code.",
         "Debug like a doctor; use AI assistants, then check their work.",
         "Servers: file rights with chmod, services with systemctl, login with SSH keys.",
-        ".env stays in .gitignore; share a .env.example. Bundlers like Vite pack code for the browser.",
+        ".env stays in .gitignore; share a .env.example.",
         "Site down? ping, curl -I, dig and ss are the first checks.",
+        "CI tests every change; CD ships the ones that pass.",
       ],
       quiz: [
         { q: "Where should a database password live?", options: ["In the source code", "In a README", "In a Git commit message", "In an environment variable or secret store"], why: "Secrets stay out of code and Git, so they can't leak with them." },
@@ -131,6 +132,7 @@ export const foundationsExtras: TrackExtras = {
         { q: "Which file do you commit so teammates know which settings the app needs?", options: ["A .env.example with fake values", "The .env with real keys", "A screenshot of your .env", "None; tell them in chat"], why: "The real .env stays in .gitignore; the example lists the names with fake values." },
         { q: "With SSH keys, what do you put on the server?", options: ["The private key", "Your password", "The public key", "Both keys"], why: "The public key can be shared; the private key never leaves your computer." },
         { q: "shop.example.com seems to reach the wrong server. Which command shows where the name points?", options: ["ping", "dig", "ss", "chmod"], why: "dig shows the DNS records, so you see which IP address the name points to." },
+        { q: "Running tests automatically on every push is…", options: ["CD", "IaaS", "CI", "SSR"], why: "Continuous integration checks every change." },
       ],
     },
     testing: {
@@ -141,7 +143,7 @@ export const foundationsExtras: TrackExtras = {
         "TDD: red, green, refactor.",
         "Coverage is a hint, not a goal; linters catch mistakes early.",
         "Test the edges, the joins and the screens. Smoke-test every deployment; load and stress tests find the limits.",
-        "Type checkers find bugs before running; Testcontainers give tests a real database.",
+        "Type checkers find bugs before running.",
         "Contract tests keep both sides of an API in step; mutation tests check the tests themselves.",
       ],
       quiz: [
@@ -242,7 +244,7 @@ export const foundationsExtras: TrackExtras = {
     sorting: {
       example: "Showing products from cheapest to most expensive.",
       use: ["Use the language's built-in sort", "Know the speeds for interviews"],
-      table: { head: ["Algorithm", "Typical speed", "Good for"], rows: [["Bubble", "O(n²)", "Learning only"], ["Merge", "O(n log n)", "Steady, predictable"], ["Quick", "O(n log n)", "Fastest in practice"]] },
+      table: { head: ["Algorithm", "Speed", "Good for"], rows: [["Bubble", "O(n²)", "Learning only"], ["Merge", "O(n log n)", "Steady, predictable"], ["Quick", "O(n log n)", "Fastest in practice"]] },
     },
     "two-pointers": {
       use: ["Pairs or ranges in a sorted list", "Best sum over a window of days"],
@@ -273,7 +275,7 @@ export const foundationsExtras: TrackExtras = {
     // Clean code
     "readable-code": {
       use: ["Always: someone will read it later", "Especially in teams and code reviews"],
-      table: { head: ["Hard to read", "Easy to read"], rows: [["d = 7", "days_until_due = 7"], ["calc2()", "calculate_delivery_fee()"], ["200-line function", "five small named functions"]] },
+      table: { head: ["Hard to read", "Easy to read"], rows: [["d = 7", "days_until_due = 7"], ["calc2()", "delivery_fee()"], ["200-line function", "five small named functions"]] },
     },
     "dry-kiss-yagni": {
       example: "The same tax formula copied into five files? Put it in one function. Building a plugin system for one user? Skip it.",
@@ -347,7 +349,7 @@ export const foundationsExtras: TrackExtras = {
     },
     bridge: {
       use: ["Two things that both vary independently", "Avoiding a class explosion"],
-      table: { head: ["", "Screen", "PDF"], rows: [["Circle", "draw on screen", "draw in PDF"], ["Square", "draw on screen", "draw in PDF"]] },
+      table: { head: ["Shape", "Screen", "PDF"], rows: [["Circle", "draw on screen", "draw in PDF"], ["Square", "draw on screen", "draw in PDF"]] },
     },
     flyweight: {
       example: "A text editor shares one object per letter style instead of one per character typed.",
@@ -393,7 +395,7 @@ export const foundationsExtras: TrackExtras = {
     },
     visitor: {
       use: ["Many operations over a fixed set of types", "Compilers and exporters"],
-      table: { head: ["", "Shop", "Home", "Factory"], rows: [["Tax visit", "Sales tax", "Property tax", "Industry tax"]] },
+      table: { head: ["Visit", "Shop", "Home", "Factory"], rows: [["Tax", "Sales tax", "Property tax", "Industry tax"]] },
     },
     interpreter: {
       use: ["Small rule languages and filters", "Calculators and query parsers"],

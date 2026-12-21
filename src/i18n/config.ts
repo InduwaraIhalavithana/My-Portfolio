@@ -2,6 +2,9 @@ export const locales = ["en", "si", "ta"] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = "en";
 
+// The study guide is written in English only; /si/guide and /ta/guide redirect here.
+export const guideLocale = "en" satisfies Locale;
+
 // Each language named in its own script, as shown in the switcher.
 export const localeNames: Record<Locale, string> = {
   en: "English",

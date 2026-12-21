@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import { sectionIds, site } from "@/data/site";
-import type { Locale } from "@/i18n/config";
+import { guideLocale, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import { GitHubIcon } from "@/components/brand-icons";
 import { LanguageSwitcher } from "@/components/language-switcher";
@@ -17,13 +17,14 @@ type SiteHeaderProps = {
   nav: Dictionary["nav"];
   /** Which page the header sits on; section links point back to the home page from the others. */
   page?: "home" | "guide" | "case-study";
-  /** Path after the language segment, kept when switching language. Defaults to the page's own. */
+  /** Path after the language segment, kept when switching language. The English-only guide switches to the home page. */
   path?: string;
 };
 
 export function SiteHeader({ lang, nav, page = "home", path }: SiteHeaderProps) {
   const sectionHref = (id: string) => (page === "home" ? `#${id}` : `/${lang}#${id}`);
-  const guideHref = `/${lang}/guide`;
+  // The study guide is English only, so every language links to the English guide.
+  const guideHref = `/${guideLocale}/guide`;
   // Section links, with the study guide page right after Research.
   const links = sectionIds.flatMap((id) => {
     const section = { key: id, href: sectionHref(id), label: nav[id], current: false };
@@ -87,7 +88,7 @@ export function SiteHeader({ lang, nav, page = "home", path }: SiteHeaderProps) 
           </nav>
 
           <div className="flex items-center gap-0.5">
-            <LanguageSwitcher lang={lang} label={nav.language} path={path ?? (page === "guide" ? "/guide" : "")} />
+            <LanguageSwitcher lang={lang} label={nav.language} path={page === "guide" ? "" : (path ?? "")} />
             <Button variant="ghost" size="icon" asChild className="hidden rounded-full sm:inline-flex">
               <a href={site.links.github} target="_blank" rel="noreferrer" aria-label={nav.githubProfile}>
                 <GitHubIcon className="size-5" />

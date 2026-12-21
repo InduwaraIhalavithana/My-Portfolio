@@ -32,7 +32,7 @@ export const guideEn: GuideText = {
     title: "What you need to know to become a full-stack or AI/ML engineer",
     intro:
       "{count} short slide decks that take you from the fundamentals to the hard parts. Every idea comes with a picture, a real scenario and when to use it, and every deck ends with a recap and a quick quiz.",
-    stats: { topics: "Slides", tracks: "Tracks", languages: "Languages" },
+    stats: { topics: "Slides", tracks: "Tracks" },
     tracks: { all: "All", foundations: "Foundations", fullstack: "Full-stack", ai: "AI / ML / DL" },
     trackIntro: {
       foundations: "What every engineer needs, whichever path you choose.",

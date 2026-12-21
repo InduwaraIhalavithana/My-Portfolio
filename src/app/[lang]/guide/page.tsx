@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Compass } from "lucide-react";
 import { guideSections, topicCount, trackIds } from "@/data/guide";
-import { hasLocale, locales } from "@/i18n/config";
+import { guideLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getGuideText } from "@/i18n/guide";
 import { SiteFooter } from "@/components/site-footer";
@@ -16,15 +16,12 @@ import { Button } from "@/components/ui/button";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/guide">): Promise<Metadata> {
   const { lang } = await params;
-  if (!hasLocale(lang)) return {};
-  const g = await getGuideText(lang);
+  if (lang !== guideLocale) return {};
+  const g = await getGuideText();
   return {
     title: g.meta.title,
     description: g.meta.description,
-    alternates: {
-      canonical: `/${lang}/guide`,
-      languages: Object.fromEntries(locales.map((l) => [l, `/${l}/guide`])),
-    },
+    alternates: { canonical: `/${lang}/guide` },
     openGraph: { type: "website", title: g.meta.title, description: g.meta.description, url: `/${lang}/guide` },
     twitter: { card: "summary_large_image", title: g.meta.title, description: g.meta.description },
   };
@@ -32,8 +29,9 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/guide">): 
 
 export default async function GuidePage({ params }: PageProps<"/[lang]/guide">) {
   const { lang } = await params;
-  if (!hasLocale(lang)) notFound();
-  const [dict, g] = await Promise.all([getDictionary(lang), getGuideText(lang)]);
+  // English only; the proxy sends /si/guide and /ta/guide here.
+  if (lang !== guideLocale) notFound();
+  const [dict, g] = await Promise.all([getDictionary(lang), getGuideText()]);
   const { ui } = g;
   // Only what the deck cards need, so the page stays light.
   const cardText = Object.fromEntries(
@@ -46,7 +44,7 @@ export default async function GuidePage({ params }: PageProps<"/[lang]/guide">) 
   const stats = [
     { value: `${guideSections.length}`, label: ui.decksTitle },
     { value: `${topicCount}`, label: ui.stats.topics },
-    { value: `${locales.length}`, label: ui.stats.languages },
+    { value: `${trackIds.length}`, label: ui.stats.tracks },
   ];
 
   return (
