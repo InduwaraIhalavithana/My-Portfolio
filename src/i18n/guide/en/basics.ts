@@ -239,6 +239,19 @@ export const basicsText: TrackText = {
       use: ["Every call to an API or a file", "Always handle the error case too"],
       labels: ["Call fetch", "Promise: waiting", "Other code runs", "Answer arrives", "await continues"],
     },
+    "mobile-desktop": {
+      title: "Native vs cross-platform vs web apps",
+      line: "Three ways to build for phones and computers: one app per platform, one shared codebase, or a website.",
+      analogy: "Clothes made to measure, one stretchy size for all, or off the rack in any shop.",
+      example: "A bank builds native apps for the smoothest feel. A startup ships one Flutter app. A café menu is a PWA.",
+      compare: [
+        "Swift (SwiftUI) for iPhone, Kotlin (Jetpack Compose) for Android. Smoothest, but two codebases.",
+        "React Native or Flutter: one codebase for iPhone and Android. Most teams start here.",
+        "A website that installs to the home screen and can work offline. No app store needed.",
+        "Electron or Tauri wraps web code as a desktop app. VS Code is built with Electron.",
+      ],
+      use: ["Pick by budget, team skills and how native it must feel", "Try a responsive site or PWA first; build store apps when users need them"],
+    },
 
     // Backend
     "data-formats": {
@@ -253,6 +266,50 @@ export const basicsText: TrackText = {
         "Tags like HTML. Long, but strict; found in older business systems.",
       ],
       use: ["JSON for APIs, YAML for config, CSV for tables", "Check incoming data; never trust its shape"],
+    },
+    openapi: {
+      title: "OpenAPI (Swagger)",
+      line: "One file that describes every endpoint of an API: its address, inputs and answers. Tools read it.",
+      analogy: "A restaurant menu: every dish, what goes in it, and what you get.",
+      example: "FastAPI writes the OpenAPI file by itself. Its /docs page lets you try each endpoint, and a tool generates the frontend client.",
+      use: ["Any API others call: docs, client code and tests from one file", "Generate it from the code, so it never goes out of date"],
+    },
+    "timeouts-circuit-breaker": {
+      title: "Timeouts & circuit breakers",
+      line: "Never wait forever on another service. Set a time limit, and after many failures stop calling it for a while.",
+      analogy: "A fuse box: when something goes wrong, the switch trips so the whole house stays safe.",
+      example: "The payment service hangs. After 5 failures the breaker opens, checkout says \"try again soon\" at once, and a test call later closes it.",
+      use: ["Every call to another service, database or outside API", "Retries help, but never retry while the breaker is open"],
+      labels: ["Call with a time limit", "Many failures: open", "Fail fast, no calls", "Try one call later", "Works: close again"],
+    },
+    "durable-workflows": {
+      title: "Durable workflows",
+      line: "Long, many-step jobs that save their progress, so after a crash or restart they continue from the last step.",
+      analogy: "A save point in a video game: lose a life and you restart there, not at level one.",
+      example: "Sign-up: create the account, wait three days, send a tips email. Temporal remembers each step even if the servers restart.",
+      use: ["Orders, sign-up journeys and jobs that wait hours or days", "Each step must be safe to repeat; a plain queue is enough for short jobs"],
+      labels: ["Step 1 runs", "Progress saved", "Server restarts", "Goes on at step 2", "Done"],
+    },
+
+    // Auth
+    baas: {
+      title: "Firebase vs Supabase vs your own backend",
+      line: "A backend as a service (BaaS) gives ready-made sign-in, database and file storage, so you write less server code.",
+      analogy: "A furnished flat lets you move in today; building your own house takes longer but fits exactly.",
+      example: "A two-person startup launches on Supabase in a week. Years later, with special rules and rising costs, it moves parts to its own API.",
+      compare: [
+        "Google's service: a live NoSQL database and easy mobile sign-in. Hard to leave later (lock-in).",
+        "Built on PostgreSQL, so your data is plain SQL you can take elsewhere. Open source.",
+        "FastAPI, Spring or Node with your own database. The most work, and full control.",
+      ],
+      use: ["Prototypes, small teams and mobile apps", "Before you start, check how you would export your data and move off"],
+    },
+    "row-level-security": {
+      title: "Row-level security (RLS)",
+      line: "Rules in the database that decide which rows each user may see or change, even if the app forgets.",
+      analogy: "A bank's safe-deposit room: your key opens only your own box.",
+      example: "With Supabase, the browser talks to the database directly. An RLS rule returns only the orders whose user_id is the signed-in user.",
+      use: ["Supabase, and apps where many customers share one database", "Turn it on for every table; test as another user and expect no rows"],
     },
 
     // Databases
@@ -271,6 +328,104 @@ export const basicsText: TrackText = {
         ],
       },
     },
+    "money-time": {
+      title: "Money & time: decimals and UTC",
+      line: "Store money as exact decimals or whole cents, not floats, which round. Store times in UTC, the world clock.",
+      analogy: "A till counts exact cents; airlines plan in one world clock and print local times.",
+      example: "With floats, 0.1 + 0.2 is 0.30000000000000004. An order at 11 pm in Colombo is saved as 17:30 UTC and shown locally.",
+      use: ["Prices, payments, bookings and deadlines", "Round once, at the end, with one rule; keep the time zone's name, not only its offset"],
+      table: {
+        head: ["Value", "Store as"],
+        rows: [
+          ["Money", "DECIMAL(12,2) or cents"],
+          ["Currency", "A code: LKR, USD"],
+          ["Time", "timestamptz in UTC"],
+          ["On screen", "The user's local time"],
+        ],
+      },
+    },
+    "orm-tools": {
+      title: "ORMs in each language",
+      line: "Every main language has its own ORM, a library that maps tables to classes. The ideas stay the same.",
+      analogy: "The same car sold under different badges in different countries.",
+      example: "A Java team uses Hibernate, a C# team Entity Framework, a Node team Prisma. All three define a User class and query it.",
+      use: ["Learn one well; the others then feel familiar", "Still learn SQL, and look at the queries it sends"],
+      table: {
+        head: ["Language", "ORM"],
+        rows: [
+          ["Java", "Hibernate (JPA)"],
+          ["C#", "Entity Framework"],
+          ["TypeScript", "Prisma, Drizzle"],
+          ["Python", "SQLAlchemy, Django ORM"],
+        ],
+      },
+    },
+    "transactions-locking": {
+      title: "Isolation levels & locking",
+      line: "Isolation levels set how much running transactions see of each other's changes. Locks stop two edits overwriting each other.",
+      analogy: "Pessimistic: lock the door while you work. Optimistic: work freely, but check nothing changed before saving.",
+      example: "Two admins edit one product. Each save needs version 3; the second finds version 4 and is asked to reload.",
+      compare: [
+        "Lock the row first (SELECT … FOR UPDATE); others wait. Best when clashes are common.",
+        "Add a version column; save only if it has not changed. No waiting; best when clashes are rare.",
+      ],
+      use: ["Edit forms, stock, and anything two people may change at once", "PostgreSQL's default level, Read Committed, suits most apps"],
+    },
+    "audit-logs": {
+      title: "Audit logs",
+      line: "A history of important actions, who did what and when, that is only ever added to, never edited.",
+      analogy: "A bank passbook: every deposit and withdrawal is printed, and old lines are never rubbed out.",
+      example: "A customer says \"I never changed my email.\" The audit log shows the change, the time, and the account and IP behind it.",
+      use: ["Logins, payments, role changes, deletes and exports", "No passwords or card numbers in it; the app may add rows, never change them"],
+    },
+
+    // Architecture
+    "eight-layers": {
+      title: "The eight parts of a web product",
+      line: "Most products have the same eight parts. Knowing them tells you where each new piece of work belongs.",
+      analogy: "A house: rooms, plumbing, wiring and foundations. Each trade knows which part is theirs.",
+      example: "\"Add password reset\" touches the frontend form, a backend route, a database table, an email service, the tests and monitoring.",
+      use: ["Planning a feature or reading a new codebase", "Tests and monitoring are parts too, not extras"],
+      table: {
+        head: ["Part", "Example"],
+        rows: [
+          ["Frontend", "React pages"],
+          ["Backend", "FastAPI routes"],
+          ["Database", "PostgreSQL"],
+          ["Git", "GitHub repo"],
+          ["Hosting", "Vercel, a VM"],
+          ["Tests", "pytest, Playwright"],
+          ["Monitoring", "Logs, alerts"],
+          ["Outside services", "Email, payments"],
+        ],
+      },
+    },
+    "ddd-cqrs": {
+      title: "DDD & CQRS",
+      line: "Two ideas for big systems: split the code by business area, and use separate models for reading and writing.",
+      analogy: "A hospital: each ward has its own staff and words; the visitor board is separate from patient notes.",
+      example: "A shop splits into Orders, Payments and Shipping, each with its own meaning of \"customer\". Product pages read from a fast read-only copy.",
+      compare: [
+        "Domain-driven design: shape the code like the business, in areas (bounded contexts) that each keep their own words.",
+        "Command query responsibility segregation: writes go through one model, reads through another built for fast screens.",
+      ],
+      use: ["Large systems with many teams and complex rules", "Too much for a simple app; start with one model"],
+    },
+    outbox: {
+      title: "The outbox pattern",
+      line: "Save the change and the message to send in one transaction; a worker sends the message afterwards.",
+      analogy: "Dropping a letter in the office out-tray; the postman always collects it later.",
+      example: "An order is saved, then the server crashes before telling the email service. An outbox row, saved with the order, still gets sent.",
+      use: ["Services that save data and then announce an event", "A message may go twice, so receivers must handle duplicates"],
+      labels: ["Save order + outbox row", "One transaction", "Worker reads the outbox", "Sends the event", "Marks it sent"],
+    },
+    "headless-cms": {
+      title: "Headless CMS",
+      line: "A content management system with no website of its own: editors write content, and your site fetches it by API.",
+      analogy: "A newsroom writes the stories; the paper, the app and the TV each show them their own way.",
+      example: "The marketing team edits the home page text in Sanity. The Next.js site fetches it and rebuilds, with no developer needed.",
+      use: ["Marketing sites, blogs and apps whose text changes often", "Strapi and Payload you host yourself; Sanity and Contentful are paid services"],
+    },
 
     // DevOps
     "backups-recovery": {
@@ -280,6 +435,60 @@ export const basicsText: TrackText = {
       example: "A wrong command deletes a table. The team restores last night's backup to a new database and copies the table back.",
       use: ["Every database and every folder of uploaded files", "Practise a restore; an untested backup may not work"],
       labels: ["Automatic backup", "Kept in another place", "Practise a restore", "Write down the steps"],
+    },
+    "object-storage": {
+      title: "Object storage & signed links",
+      line: "Keep files in object storage like S3 or R2, not on the server disk, and hand out short-lived signed links.",
+      analogy: "A cloakroom: your coat is kept elsewhere, and a ticket lets you collect it for a while.",
+      example: "A user's invoice PDF sits in a private S3 bucket. The app gives a link that works for 5 minutes, then expires.",
+      use: ["Photos, documents and backups; servers can be replaced without losing files", "Keep buckets private by default; public buckets leak data"],
+      labels: ["Browser asks the app", "App checks rights", "App signs a link", "Browser uses the link", "Link expires"],
+    },
+    "health-checks": {
+      title: "Health checks",
+      line: "An address like /health that answers \"I'm OK\". The host calls it often and restarts the app if it fails.",
+      analogy: "A nurse checking a patient's pulse every few minutes.",
+      example: "The app freezes at 3 am. /health stops answering, so the platform restarts it and sends traffic only to healthy copies.",
+      use: ["Every app behind a load balancer, Docker or Kubernetes", "Check the database too, but keep it fast and show no details"],
+    },
+    "error-tracking-logs": {
+      title: "Error tracking & structured logs",
+      line: "Send crashes to an error tracker such as Sentry. Log fields, not sentences, with a request id on each line.",
+      analogy: "A flight recorder: every event is stamped with the flight number, so one trip can be replayed.",
+      example: "A user reports a failed payment. Sentry shows the exact line and browser; the request id finds every log line for that click.",
+      use: ["Every production app, frontend and backend", "Never log passwords, tokens or card numbers"],
+    },
+    "slo-error-budget": {
+      title: "SLOs & error budgets",
+      line: "A service level objective (SLO) is a target like \"99.9% of requests work\". The 0.1% left is the error budget.",
+      analogy: "A monthly phone data allowance: use it up and you slow down until next month.",
+      example: "99.9% allows about 43 minutes of failure a month. The team has used 40, so risky releases wait until next month.",
+      use: ["Deciding when to ship fast and when to slow down", "Measure what users feel, errors and speed; 100% is never the goal"],
+    },
+    "feature-flags": {
+      title: "Feature flags",
+      line: "Ship new code switched off, then turn it on for some users, or off again, without a new release.",
+      analogy: "A light switch wired in early: the room is ready, and the light comes on when you choose.",
+      example: "The new checkout goes live for staff, then for 10% of users. Errors rise, so the team switches it off in seconds.",
+      use: ["Risky features, trials with some users, and switching off a broken part fast", "Remove old flags; too many make the code hard to follow"],
+    },
+    "gitops-ansible": {
+      title: "GitOps vs Ansible",
+      line: "Two ways to make servers match files in Git: a tool pulls changes in, or pushes setup steps out.",
+      analogy: "GitOps: each shop copies the head-office plan by itself. Ansible: a manager visits every shop with a checklist.",
+      example: "A merged pull request sets replicas to 3; Argo CD sees it and updates Kubernetes. Ansible installs Nginx on ten new VMs over SSH.",
+      compare: [
+        "Git holds the wanted state; Argo CD or Flux runs in the cluster and keeps it matching. To undo: git revert.",
+        "Playbooks, YAML lists of steps, run over SSH to set up servers: install, copy files, restart. No agent needed.",
+      ],
+      use: ["GitOps for Kubernetes; Ansible for plain servers and VMs", "Never change servers by hand; the next run undoes it"],
+    },
+    "cost-caps": {
+      title: "Cost caps & budget alerts",
+      line: "Budget alerts and spending limits stop a bug, a bot or a leaked key from running up a big bill.",
+      analogy: "A prepaid phone card: when the credit is gone, calls stop instead of a shock bill.",
+      example: "A loop calls an AI API all night. At 50% of the monthly budget an email arrives; at 100% the key stops working.",
+      use: ["Every cloud account and paid API key, from day one", "Alerts only warn; add hard or rate limits where the provider allows"],
     },
 
     // Classic ML

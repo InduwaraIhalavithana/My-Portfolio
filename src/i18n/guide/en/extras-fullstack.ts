@@ -10,6 +10,7 @@ export const fullstackExtras: TrackExtras = {
         "Accessibility means everyone can use it.",
         "Measure speed with Core Web Vitals: LCP, INP, CLS.",
         "Every element is a box: content, padding, border, margin. await lets slow work like fetch wait without freezing the page.",
+        "Apps reach people as native, cross-platform, web (PWA) or desktop builds: pick by budget and feel.",
       ],
       quiz: [
         { q: "Which tag best wraps a site's main menu?", options: ["<nav>", "<div>", "<span>", "<b>"], why: "Semantic tags like <nav> tell browsers and screen readers what the part is." },
@@ -18,6 +19,7 @@ export const fullstackExtras: TrackExtras = {
         { q: "CLS measures…", options: ["Server cost", "Login speed", "Image size", "How much the layout jumps while loading"], why: "Cumulative Layout Shift: content jumping around makes people mis-tap." },
         { q: "From the inside out, a CSS box is…", options: ["Margin, border, padding, content", "Content, padding, border, margin", "Padding, content, margin, border", "Border, content, padding, margin"], why: "Content sits in the middle; padding, then border, then margin wrap around it." },
         { q: "While await fetch(…) waits for the server, JavaScript…", options: ["Freezes the whole page", "Cancels the request", "Restarts the page", "Runs other code"], why: "The promise waits in the background, and the event loop runs other work meanwhile." },
+        { q: "One codebase for both the iPhone and the Android app is…", options: ["SwiftUI", "Jetpack Compose", "React Native or Flutter", "Electron"], why: "Cross-platform tools share one codebase; SwiftUI and Compose are native to one platform each." },
       ],
     },
     react: {
@@ -46,6 +48,7 @@ export const fullstackExtras: TrackExtras = {
         "Validate every input on the server; cache what's expensive.",
         "Push slow work to queues; pick the right real-time method.",
         "The same ideas live in other stacks: Spring Boot (Java), ASP.NET Core (C#). RabbitMQ hands out jobs, Kafka keeps an event log.",
+        "OpenAPI describes the API in one file; timeouts and circuit breakers stop waiting on broken services; durable workflows survive restarts.",
       ],
       quiz: [
         { q: "Which HTTP method should only read data?", options: ["POST", "GET", "DELETE", "PATCH"], why: "GET is for reading; it should never change anything." },
@@ -54,6 +57,8 @@ export const fullstackExtras: TrackExtras = {
         { q: "Status code 404 means…", options: ["Server crashed", "Created", "Not found", "Not logged in"], why: "404 = the thing you asked for doesn't exist." },
         { q: "Billing, stock and reports must each read the same \"order paid\" event, even later. Use…", options: ["RabbitMQ", "Kafka", "A cron job", "A CSV file"], why: "Kafka keeps events for a chosen time, so many services can read them again." },
         { q: "A CI pipeline file is usually written in…", options: ["CSV", "XML", "YAML", "Markdown"], why: "YAML is easy for people to read and edit, so config and CI files use it." },
+        { q: "Another service keeps hanging. To stop every request waiting on it, add…", options: ["A bigger database", "More logging", "A CDN", "A timeout and a circuit breaker"], why: "The timeout limits each wait; the breaker stops calling the broken service for a while." },
+        { q: "A file that lists every endpoint with its inputs and answers, and powers the /docs page, is…", options: ["An OpenAPI file", "A .env file", "package.json", "A Dockerfile"], why: "OpenAPI describes the whole API, so tools can make docs, client code and tests from it." },
       ],
     },
     auth: {
@@ -63,12 +68,14 @@ export const fullstackExtras: TrackExtras = {
         "Sessions are easy to revoke; JWTs scale easily.",
         "Short access tokens + refresh tokens limit the damage of leaks.",
         "Roles (RBAC) cover most apps; OAuth powers \"Sign in with Google\".",
+        "A BaaS (Firebase, Supabase) gives sign-in and data ready-made; row-level security lets the database itself hide other users' rows.",
       ],
       quiz: [
         { q: "Which is safe for storing passwords?", options: ["MD5", "Plain text", "bcrypt or Argon2", "Base64"], why: "They are slow, salted hashes designed for passwords." },
         { q: "The easiest way to log a user out instantly everywhere is…", options: ["Server-side sessions", "Long-lived JWTs", "localStorage flags", "Bigger cookies"], why: "Deleting the server session ends it at once." },
         { q: "\"Sign in with Google\" is built on…", options: ["CORS", "CSRF", "RBAC", "OAuth 2.0 / OpenID Connect"], why: "OAuth gives permission; OpenID Connect adds who you are." },
         { q: "Your React app on port 5173 can't call your API on 8000. You likely need to set…", options: ["HTTPS", "CORS on the API", "A CDN", "MFA"], why: "The browser blocks cross-origin calls unless the API allows them." },
+        { q: "With row-level security, what stops user A reading user B's rows?", options: ["The browser", "The database itself", "The CSS", "The CDN"], why: "The rule lives in the database, so it holds even when the app forgets to check." },
       ],
     },
     databases: {
@@ -79,6 +86,7 @@ export const fullstackExtras: TrackExtras = {
         "Transactions are all-or-nothing (ACID).",
         "Watch for N+1 queries; scale with replicas and shards.",
         "GROUP BY gives one summary per group; logic can also live inside the database (PL/SQL); search engines find words fast, even misspelt.",
+        "Money as decimals or cents, time in UTC; optimistic locking checks a version number; audit logs are only ever added to.",
       ],
       quiz: [
         { q: "Bank transfers need…", options: ["Eventual consistency", "ACID transactions", "No database", "A cache only"], why: "Money must never be half-moved." },
@@ -87,6 +95,8 @@ export const fullstackExtras: TrackExtras = {
         { q: "Adding a column to a live production table safely is done with…", options: ["A migration", "Editing rows by hand", "Restarting the server", "A new database"], why: "Migrations are versioned, repeatable structure changes." },
         { q: "To keep only customers whose total spend is above 5,000 after grouping, use…", options: ["WHERE", "ORDER BY", "HAVING", "LIMIT"], why: "WHERE filters rows before grouping; HAVING filters the groups afterwards." },
         { q: "A shop's search must still find \"iPhone\" when people type \"ipone\". Add…", options: ["A search engine such as Elasticsearch", "More RAM", "A stored procedure", "A second SQL table"], why: "Search engines build a word index and handle spelling mistakes and ranking." },
+        { q: "Which type is right for prices?", options: ["float", "DECIMAL or whole cents", "text", "boolean"], why: "Floats round, so 0.1 + 0.2 is not exactly 0.3; decimals and cents are exact." },
+        { q: "Two admins save the same product. A version column that refuses the second save is…", options: ["Sharding", "An index", "A foreign key", "Optimistic locking"], why: "Each save checks the version it read; if it changed, someone else saved first." },
       ],
     },
     architecture: {
@@ -97,6 +107,7 @@ export const fullstackExtras: TrackExtras = {
         "Stateless servers scale easily.",
         "Events decouple parts; a gateway gives services one front door.",
         "A stack is one choice per layer, and the ideas carry over. Enterprise systems (ERP, EAM, FSM) run whole companies for decades.",
+        "A product has eight parts; DDD splits code by business area and CQRS splits reads from writes; an outbox sends events safely.",
       ],
       quiz: [
         { q: "A small team building a new product should usually start with…", options: ["A modular monolith", "50 microservices", "Serverless only", "No backend"], why: "It's simple to build and test, and can be split later." },
@@ -105,6 +116,8 @@ export const fullstackExtras: TrackExtras = {
         { q: "In a layered app, routes should call…", options: ["The database directly", "Services, which call repositories", "The frontend", "Other routes"], why: "Each layer only talks to the one below." },
         { q: "Software that runs finance, stock, staff and projects together is…", options: ["A CDN", "An ERP system", "A linter", "A load balancer"], why: "ERP means enterprise resource planning: one system for the whole company." },
         { q: "The ideas you learn in one stack…", options: ["Are useless elsewhere", "Work only in Python", "Expire every year", "Carry over to other stacks"], why: "Controllers, services, databases and caches look the same in every stack; only the names change." },
+        { q: "You save an order and must also announce \"order placed\", losing neither if the server crashes. Use…", options: ["Two separate requests", "The outbox pattern", "A bigger server", "An hourly cron job"], why: "The order and the message are saved in one transaction; a worker sends the message later." },
+        { q: "A headless CMS…", options: ["Has no database", "Runs only on phones", "Lets editors write content that the site fetches by API", "Replaces Git"], why: "It stores and edits content but has no website of its own; your site asks for the content." },
       ],
     },
     devops: {
@@ -115,6 +128,7 @@ export const fullstackExtras: TrackExtras = {
         "Proxies, load balancers and CDNs sit in front of your app.",
         "Watch production with logs, metrics and traces.",
         "Nginx serves files, holds HTTPS and forwards /api to the backend. A backup counts only after you have practised a restore.",
+        "Files live in object storage behind signed links; /health, error tracking and SLOs keep production in view; feature flags and budgets limit damage.",
       ],
       quiz: [
         { q: "\"It works on my machine\" is mainly solved by…", options: ["More RAM", "Code comments", "A CDN", "Containers (Docker)"], why: "The container carries the same environment everywhere." },
@@ -123,6 +137,9 @@ export const fullstackExtras: TrackExtras = {
         { q: "To see how long one slow request spent in each service, use…", options: ["Logs only", "Traces", "A CDN", "Docker Compose"], why: "A trace follows one request across every service." },
         { q: "In Kubernetes, the smallest unit that runs your container is a…", options: ["Node", "Cluster", "Pod", "Service"], why: "A pod usually holds one container; nodes are the machines that run pods." },
         { q: "When is a backup proven to work?", options: ["When the file exists", "When it is large", "When it is encrypted", "After you practise restoring it"], why: "Only a real restore shows that the backup is complete and that you know the steps." },
+        { q: "A new feature can be switched off in seconds, with no release, using…", options: ["A feature flag", "A migration", "A CDN", "A backup"], why: "The code is already live; the flag decides who sees it." },
+        { q: "\"99.9% of requests succeed\" is an example of…", options: ["A Dockerfile", "An SLO", "A health check", "A canary"], why: "A service level objective is a target; the 0.1% left over is the error budget." },
+        { q: "Where should uploaded photos live, so replacing a server loses none?", options: ["The server's disk", "The Git repository", "Object storage such as S3", "A cookie"], why: "Object storage keeps files apart from servers, which can then come and go." },
       ],
     },
     "system-design": {
@@ -406,7 +423,7 @@ export const fullstackExtras: TrackExtras = {
     "cloud-models": {
       example: "A Next.js site on Vercel is PaaS; renting an Azure VM and installing everything yourself is IaaS.",
       use: ["PaaS to launch fast", "IaaS for full control"],
-      table: { head: ["Model", "You manage", "Example"], rows: [["IaaS", "OS and up", "Azure VM"], ["PaaS", "Just your code", "Vercel"], ["SaaS", "Nothing", "Gmail"], ["Serverless", "Single functions", "AWS Lambda"]] },
+      table: { head: ["Model", "You manage"], rows: [["IaaS", "OS and up"], ["PaaS", "Just your code"], ["SaaS", "Nothing"], ["Serverless", "Functions"]] },
     },
     "proxy-load-balancer": {
       example: "Nginx terminates HTTPS and forwards /api to FastAPI and everything else to the frontend.",
