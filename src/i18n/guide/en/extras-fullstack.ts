@@ -430,7 +430,7 @@ export const fullstackExtras: TrackExtras = {
       use: ["Blue-green: instant rollback", "Canary: risky changes"],
     },
     iac: {
-      example: "One Terraform file recreates your whole cloud setup in a new region in minutes.",
+      example: "One Terraform file recreates your whole cloud setup in a new region in minutes. Running it twice changes nothing the second time: it only fixes what differs.",
       use: ["Cloud setups you'll rebuild or copy", "Teams that review infrastructure changes"],
     },
 

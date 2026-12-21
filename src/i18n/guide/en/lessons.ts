@@ -131,7 +131,7 @@ export const lessonsText: TrackText = {
       title: "Idempotency",
       line: "Doing the same request twice has the same effect as doing it once.",
       analogy: "Pressing a lift button five times still calls one lift.",
-      example: "A user double-taps “Request”. Both calls carry the same key; the server creates one request and returns it both times.",
+      example: "A user double-taps “Request”. Both calls carry the same key; the server creates one request and returns it both times. No key? Set a value instead of adding to it, or let a unique rule refuse the copy (upsert, “insert if not exists”).",
       use: ["Payments, orders and sign-ups","Anything that may be retried"],
       labels: ["Request with a key","Key seen before?","No: do the work","Yes: return the first result"],
     },
