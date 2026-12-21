@@ -419,9 +419,9 @@ export const fullstackExtras: TrackExtras = {
       labels: ["Dockerfile", "docker build → image", "docker run → container"],
     },
     "ci-cd": {
-      example: "Push to main → GitHub Actions runs 800 tests → if green, the new version goes live automatically.",
-      use: ["Every team project", "Even solo: catch mistakes before users do"],
-      labels: ["Push code", "Lint + test", "Build", "Deploy"],
+      example: "Push to main → a CI tool runs 800 tests → if all pass, the new version goes live by itself.",
+      use: ["Every project, even solo ones", "Slow or flaky checks get ignored; keep them fast and reliable"],
+      labels: ["Push code", "Check + test", "Build", "Deploy"],
     },
     "cloud-models": {
       example: "A Next.js site on Vercel is PaaS; renting an Azure VM and installing everything yourself is IaaS.",

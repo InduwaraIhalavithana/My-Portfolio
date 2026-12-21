@@ -459,10 +459,10 @@ export const fullstackText: TrackText = {
     },
     "ci-cd": {
       title: "CI vs CD",
-      line: "Automatically test every change, then automatically ship the changes that pass.",
+      line: "Run the tests (code that checks your code) on every change, then ship the changes that pass.",
       analogy: "A factory line: every product is quality-checked (CI), then packed and shipped (CD).",
       compare: [
-        "Continuous integration: every push runs lint, tests and a build. GitHub Actions.",
+        "Continuous integration: every push runs style checks (lint), tests and a build.",
         "Continuous delivery or deployment: passing builds are released automatically.",
       ],
     },
