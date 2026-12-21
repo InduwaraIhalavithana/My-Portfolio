@@ -121,6 +121,7 @@ export const foundationsExtras: TrackExtras = {
         "Debug like a doctor; use AI assistants, then check their work.",
         "Servers: file rights with chmod, services with systemctl, login with SSH keys.",
         ".env stays in .gitignore; share a .env.example. Bundlers like Vite pack code for the browser.",
+        "Site down? ping, curl -I, dig and ss are the first checks.",
       ],
       quiz: [
         { q: "Where should a database password live?", options: ["In the source code", "In a README", "In a Git commit message", "In an environment variable or secret store"], why: "Secrets stay out of code and Git, so they can't leak with them." },
@@ -129,6 +130,7 @@ export const foundationsExtras: TrackExtras = {
         { q: "The first step of debugging is to…", options: ["Rewrite everything", "Reproduce the bug", "Delete the tests", "Ask for a new laptop"], why: "If you can make it happen again, you can narrow down the cause." },
         { q: "Which file do you commit so teammates know which settings the app needs?", options: ["A .env.example with fake values", "The .env with real keys", "A screenshot of your .env", "None; tell them in chat"], why: "The real .env stays in .gitignore; the example lists the names with fake values." },
         { q: "With SSH keys, what do you put on the server?", options: ["The private key", "Your password", "The public key", "Both keys"], why: "The public key can be shared; the private key never leaves your computer." },
+        { q: "shop.example.com seems to reach the wrong server. Which command shows where the name points?", options: ["ping", "dig", "ss", "chmod"], why: "dig shows the DNS records, so you see which IP address the name points to." },
       ],
     },
     testing: {

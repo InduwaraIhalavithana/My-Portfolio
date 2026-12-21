@@ -121,6 +121,7 @@ export const foundationsExtras: TrackExtras = {
         "மருத்துவர் போல debug செய்யுங்கள்; AI உதவியாளர்களைப் பயன்படுத்தி, அவர்களின் வேலையைச் சரிபாருங்கள்.",
         "Server கள்: chmod மூலம் கோப்பு உரிமைகள், systemctl மூலம் service கள், SSH key மூலம் login.",
         ".env, .gitignore இல் இருக்கும்; .env.example ஐப் பகிருங்கள். Vite போன்ற bundler கள் browser க்காக code ஐப் பொதி செய்கின்றன.",
+        "Site down ஆ? ping, curl -I, dig, ss ஆகியவை முதல் சோதனைகள்.",
       ],
       quiz: [
         { q: "தரவுத்தளக் கடவுச்சொல் எங்கே இருக்க வேண்டும்?", options: ["Source code இல்", "README இல்", "Git commit செய்தியில்", "Environment variable அல்லது secret store இல்"], why: "இரகசியங்கள் code க்கும் Git க்கும் வெளியே இருப்பதால் அவற்றுடன் கசிய முடியாது." },
@@ -129,6 +130,7 @@ export const foundationsExtras: TrackExtras = {
         { q: "Debugging இன் முதல் படி எது?", options: ["எல்லாவற்றையும் மீண்டும் எழுதுதல்", "பிழையை மீண்டும் உருவாக்குதல்", "சோதனைகளை நீக்குதல்", "புதிய மடிக்கணினி கேட்டல்"], why: "பிழையை மீண்டும் நிகழ வைக்க முடிந்தால், அதன் காரணத்தைப் படிப்படியாகக் கண்டறியலாம்." },
         { q: "App க்குத் தேவையான அமைப்புகளைக் குழு அறிய நீங்கள் commit செய்யும் கோப்பு எது?", options: ["போலி மதிப்புகளுடன் .env.example", "உண்மையான key களுடன் .env", "உங்கள் .env இன் screenshot", "எதுவுமில்லை; chat இல் சொல்லுங்கள்"], why: "உண்மையான .env, .gitignore இல் இருக்கும்; உதாரணக் கோப்பு பெயர்களைப் போலி மதிப்புகளுடன் பட்டியலிடும்." },
         { q: "SSH key களுடன், server இல் எதை வைக்கிறீர்கள்?", options: ["Private key", "உங்கள் கடவுச்சொல்", "Public key", "இரண்டு key களும்"], why: "Public key ஐப் பகிரலாம்; private key உங்கள் கணினியை விட்டு ஒருபோதும் வெளியேறாது." },
+        { q: "shop.example.com தவறான server க்குச் செல்வது போலத் தெரிகிறது. பெயர் எங்கே சுட்டுகிறது என்று காட்டும் command எது?", options: ["ping", "dig", "ss", "chmod"], why: "dig, DNS records ஐக் காட்டுகிறது; எனவே பெயர் சுட்டும் IP முகவரி தெரியும்." },
       ],
     },
     testing: {

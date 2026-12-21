@@ -121,6 +121,7 @@ export const foundationsExtras: TrackExtras = {
         "වෛද්‍යවරයෙක් මෙන් debug කරන්න; AI සහායකයින් භාවිත කළද, ඔවුන්ගේ වැඩ පරීක්ෂා කරන්න.",
         "Server: chmod මඟින් ගොනු අයිතීන්, systemctl මඟින් service, SSH key මඟින් පිවිසීම.",
         ".env එක .gitignore හි රැඳේ; .env.example එකක් බෙදා ගන්න. Vite වැනි bundler, browser එක සඳහා කේත අසුරයි.",
+        "Site එක down ද? ping, curl -I, dig සහ ss පළමු පරීක්ෂා වේ.",
       ],
       quiz: [
         { q: "දත්ත සමුදා මුරපදයක් තිබිය යුත්තේ කොතැනද?", options: ["Source code එකේ", "README ගොනුවක", "Git commit පණිවිඩයක", "Environment variable එකක හෝ secret store එකක"], why: "රහස් කේතයෙන් සහ Git වලින් පිටත තබන නිසා, කේතය සමඟ ඒවා කාන්දු විය නොහැකිය." },
@@ -129,6 +130,7 @@ export const foundationsExtras: TrackExtras = {
         { q: "Debug කිරීමේ පළමු පියවර කුමක්ද?", options: ["සියල්ල නැවත ලිවීම", "දෝෂය නැවත ඇති කර බැලීම", "පරීක්ෂණ මකා දැමීම", "අලුත් ලැප්ටොප් එකක් ඉල්ලීම"], why: "දෝෂය නැවත ඇති කළ හැකි නම්, එහි හේතුව ක්‍රමයෙන් සොයා ගත හැකිය." },
         { q: "App එකට අවශ්‍ය සැකසුම් කණ්ඩායමට දැනගැනීමට ඔබ commit කරන ගොනුව කුමක්ද?", options: ["ව්‍යාජ අගයන් සහිත .env.example එකක්", "සැබෑ key සහිත .env", "ඔබේ .env හි screenshot එකක්", "කිසිවක් නැත; chat එකේ කියන්න"], why: "සැබෑ .env එක .gitignore හි රැඳේ; උදාහරණ ගොනුව නම් ව්‍යාජ අගයන් සමඟ ලැයිස්තුගත කරයි." },
         { q: "SSH key භාවිතයේදී ඔබ server එකේ තබන්නේ කුමක්ද?", options: ["Private key එක", "ඔබේ මුරපදය", "Public key එක", "Key දෙකම"], why: "Public key එක බෙදා ගත හැකිය; private key එක කිසිවිටෙක ඔබේ පරිගණකයෙන් පිට නොයයි." },
+        { q: "shop.example.com වැරදි server එකකට යන බව පෙනේ. නම යොමු වන්නේ කොහේටදැයි පෙන්වන්නේ කුමන command එකද?", options: ["ping", "dig", "ss", "chmod"], why: "dig මගින් DNS records පෙන්වයි, එබැවින් නම යොමු වන IP ලිපිනය ඔබට පෙනේ." },
       ],
     },
     testing: {
