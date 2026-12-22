@@ -9,7 +9,7 @@ export const fullstackText: TrackText = {
     databases: { title: "Databases", intro: "Storing data safely, finding it fast and changing its shape over time." },
     architecture: { title: "Software architecture", intro: "How to split a growing app into parts that stay easy to change." },
     devops: { title: "DevOps & deployment", intro: "Packaging, testing and shipping your app to real users, then watching it run." },
-    "system-design": { title: "System design", intro: "Planning apps for millions of users. A favourite interview topic." },
+    "system-design": { title: "System design", intro: "Planning apps for millions of users." },
   },
   topics: {
     // Frontend

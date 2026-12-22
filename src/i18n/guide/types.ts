@@ -10,7 +10,7 @@ export type TopicText = {
   example?: string;
   /** One description per name in the topic's `compare` list, same order. */
   compare?: readonly string[];
-  /** "Use it when…" points. */
+  /** Two items: when to use it, then one pitfall (shown under "Watch out"). */
   use?: readonly string[];
   /** Box labels for flow, cycle and layers pictures. */
   labels?: readonly string[];

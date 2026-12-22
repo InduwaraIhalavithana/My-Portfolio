@@ -210,7 +210,6 @@ export function TopicSlide({
   index,
   total,
   ui,
-  pitfall,
 }: {
   topic: GuideTopic;
   text: TopicText;
@@ -218,8 +217,6 @@ export function TopicSlide({
   index: number;
   total: number;
   ui: UI;
-  /** The second `use` item is a pitfall, shown under its own "Watch out" heading. */
-  pitfall: boolean;
 }) {
   const s = deckStyle[color];
   const visual = topicVisual({ topic, text, color });
@@ -279,14 +276,15 @@ export function TopicSlide({
               <div className="rounded-md border bg-card p-4">
                 <p className="text-sm font-bold text-primary">{ui.useWhen}</p>
                 <ul className="mt-2 space-y-1.5">
-                  {(pitfall ? text.use.slice(0, 1) : text.use).map((u) => (
+                  {text.use.slice(0, 1).map((u) => (
                     <li key={u} className="flex gap-2 text-sm leading-relaxed">
                       <Check className="mt-0.5 size-4 shrink-0 text-primary" strokeWidth={3} />
                       {u}
                     </li>
                   ))}
                 </ul>
-                {pitfall && text.use.length > 1 && (
+                {/* The second `use` item is a pitfall, shown under its own "Watch out" heading. */}
+                {text.use.length > 1 && (
                   <>
                     <p className="mt-3 text-sm font-bold text-primary">{ui.watchOut}</p>
                     <ul className="mt-2 space-y-1.5">

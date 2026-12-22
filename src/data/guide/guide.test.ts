@@ -75,10 +75,11 @@ describe.each(Object.entries(texts))("study guide text (%s)", (_, g) => {
     });
   });
 
-  it.each(allTopics)("slide $id has its definition, analogy, scenario, use-when and picture text", (topic) => {
+  it.each(allTopics)("slide $id has its definition, analogy, scenario, use-when, pitfall and picture text", (topic) => {
     const t = g.topics[topic.id];
     for (const field of [t.title, t.line, t.analogy, t.example ?? ""]) expect(field.trim()).not.toBe("");
-    expect(t.use?.length ?? 0).toBeGreaterThanOrEqual(1);
+    // First item: when to use it. Second: one pitfall, shown under "Watch out".
+    expect(t.use).toHaveLength(2);
     expect(t.compare?.length ?? 0).toBe(topic.compare?.length ?? 0);
     if (topic.visual === "flow" || topic.visual === "cycle" || topic.visual === "layers") {
       expect(t.labels?.length ?? 0).toBeGreaterThanOrEqual(2);

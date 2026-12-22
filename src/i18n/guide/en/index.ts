@@ -143,7 +143,7 @@ export const guideEn: GuideText = {
       mdn: "The reference for HTML, CSS and JavaScript.",
       "react-dev": "The official React course, with live examples.",
       "full-stack-open": "A free university course: React, Node, databases, testing.",
-      "system-design-primer": "How large systems are built, with interview questions.",
+      "system-design-primer": "How large systems are built, step by step.",
       owasp: "The ten most common web security risks.",
       "google-ml": "A fast, practical intro to machine learning.",
       "kaggle-learn": "Short hands-on lessons with free notebooks and data.",
