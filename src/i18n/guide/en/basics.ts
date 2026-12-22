@@ -182,7 +182,7 @@ export const basicsText: TrackText = {
       line: "Tools that turn many source files (TypeScript, CSS, images) into a few small, fast files the browser can load.",
       analogy: "Packing for a trip: many loose things folded into one neat suitcase.",
       example: "While you work, Vite updates the page as you save. For release, it joins and shrinks the files so the site loads fast.",
-      use: ["Every modern frontend; the framework usually sets one up", "Vite for new projects; webpack in many older ones"],
+      use: ["Every modern frontend; Vite for new projects", "Big bundles load slowly: check what each library adds"],
       labels: ["Many source files", "Bundler joins them", "Unused code removed", "Shrunk (minified)", "A few small files"],
     },
 
@@ -197,40 +197,40 @@ export const basicsText: TrackText = {
     },
     "static-analysis": {
       title: "Static analysis & type checkers",
-      line: "Tools that read your code without running it and find bugs: wrong types, values that may be missing, code that can never run.",
+      line: "Tools that read code without running it and find bugs: wrong types, missing values, code that never runs.",
       analogy: "A proofreader who reads the whole contract before anyone signs it.",
       example: "mypy warns that a function can return None, but the caller treats it as a number. SonarQube shows such bugs on a dashboard.",
-      use: ["In the editor and in CI, on every pull request", "Linters check style; these check the code makes sense. Turn on TypeScript strict mode"],
+      use: ["In the editor and in CI, on every pull request", "Silencing warnings with any or ignore comments hides the bugs they find"],
     },
     "contract-tests": {
       title: "Contract tests",
-      line: "The frontend and backend agree on one written API contract, often an OpenAPI file, and a test fails when either side breaks it.",
+      line: "Both sides of an API test against one written contract (often an OpenAPI file), so a break fails CI.",
       analogy: "A plug and a socket made to the same standard, so they always fit.",
       example: "A backend developer renames price to amount. The contract test fails in CI before the mobile app, which still reads price, breaks for users.",
-      use: ["Separate teams or services that talk over an API", "Pact, Schemathesis, or checking answers against the OpenAPI file"],
+      use: ["Separate teams or services that talk over an API", "A contract nobody updates: generate it from the code"],
       labels: ["Write the contract", "Backend test: answers match", "Frontend test: requests match", "A change breaks it: CI fails"],
     },
     "mutation-tests": {
       title: "Mutation testing",
-      line: "A tool changes your code a little on purpose, such as > into >=. If no test fails, your tests missed something.",
+      line: "A tool makes small changes on purpose, like > into >=. If no test fails, your tests missed it.",
       analogy: "A fire drill: a pretend fire shows whether the alarms really work.",
       example: "Coverage is 95%, yet 30% of the changes go unnoticed: the tests ran those lines but never checked the results.",
-      use: ["Checking how good your tests are, not just how many", "It is slow: run it on important code, or at night. Stryker, mutmut, PIT"],
+      use: ["Checking how good your tests are, not just how many", "It is slow: run it on important code, or at night"],
     },
 
     // Security
     "never-trust-client": {
       title: "Never trust the client",
-      line: "Anything the browser sends can be changed. The server decides prices, roles, user ids and limits by itself.",
+      line: "Anything the browser sends can be changed. The server decides prices, roles (admin or not), user ids and limits.",
       analogy: "A cashier scans the price tag; they don't ask the customer what the item costs.",
-      example: "A user edits the request in DevTools to send price: 1. The server ignores it and reads the real price from the database.",
-      use: ["Every form, API call and hidden field", "Check in the browser for speed, and again on the server for safety"],
+      example: "A user edits the request in the browser's developer tools to send price: 1. The server reads the real price from the database.",
+      use: ["Every form, API call and hidden field", "A hidden form field can still be edited: never trust it"],
       table: {
         head: ["Value", "Server takes it from"],
         rows: [
           ["Price", "The database"],
-          ["Role", "The signed-in session"],
-          ["User id", "The login token"],
+          ["Role", "The signed-in account"],
+          ["User id", "The login, not the form"],
           ["Discount", "Its own rules"],
         ],
       },
@@ -240,28 +240,28 @@ export const basicsText: TrackText = {
       line: "Insecure direct object reference: the app shows record 42 to anyone who asks for 42, without checking it is theirs.",
       analogy: "A hotel that opens any room for whoever says its number.",
       example: "/orders/42 shows your order. Change it to /orders/43 and you see a stranger's address. The fix: check the owner on the server.",
-      use: ["Every page or API that takes an id", "Test it: sign in as user B, open user A's ids, and expect 404"],
+      use: ["Every page or API that takes an id", "Random-looking ids don't fix it: still check the owner"],
     },
     "fake-packages": {
       title: "Fake & invented packages",
-      line: "AI assistants sometimes suggest packages that do not exist. Attackers publish harmful code under those names, or names one letter off.",
+      line: "AI assistants sometimes suggest packages that don't exist. Attackers publish harmful code under those names, or one letter off.",
       analogy: "A parcel at your door from a company that doesn't exist: don't open it.",
       example: "The AI suggests a helpful-sounding package: two weeks old, one author, no source link. Use the well-known library instead.",
-      use: ["Before installing any package an AI or a stranger suggests", "Check downloads, age, source and maintainer; pin the version in a lockfile"],
+      use: ["Before installing any package an AI or a stranger suggests", "Installing on trust: check downloads, age, source and maintainer first"],
     },
     "silent-failures": {
       title: "Silent failures",
-      line: "Code that hides an error instead of fixing it: an empty catch, @ts-ignore, the any type, or a quiet fallback value.",
+      line: "Code that hides an error instead of handling it: an empty catch, @ts-ignore, the any type, or a quiet default.",
       analogy: "Putting tape over the warning light in your car.",
       example: "An empty catch swallows a payment error: the user sees \"Order placed\", but no money was taken. AI code often does this.",
       use: ["Review every catch, ignore comment and any", "Catch only what you can handle; log the rest and let it fail loudly"],
     },
     "webhook-signatures": {
       title: "Webhook signatures",
-      line: "A webhook is another service calling your URL. Check its signature, made with a shared secret, so nobody can fake \"payment succeeded\".",
+      line: "A webhook is another service calling your URL. Its signature, made with a shared secret, proves the message is real.",
       analogy: "A letter with a wax seal that only the real sender owns.",
       example: "Anyone could post \"paid\" to your webhook. Your server checks the signature with its secret and rejects old messages, so fakes fail.",
-      use: ["Payments, Git hosting events, any incoming webhook", "Use the provider's library; compare signatures safely"],
+      use: ["Payments, Git hosting events, any incoming webhook", "A plain == check lets attackers guess the signature byte by byte: use a safe compare"],
       labels: ["Provider signs the body", "Sends it to your URL", "You recompute the signature", "Match: process it", "No match: reject"],
     },
     "threat-modelling": {
@@ -269,7 +269,7 @@ export const basicsText: TrackText = {
       line: "Before building, list what could go wrong and how you will stop it. STRIDE gives six questions to ask.",
       analogy: "Walking round a new house before moving in, checking every door and window.",
       example: "A new file upload: could someone upload a script, read others' files, or fill the disk? Each answer becomes a check.",
-      use: ["When designing a new feature", "Keep it short: one table of threats and fixes"],
+      use: ["When designing a new feature", "A long document nobody reads: keep it to one table of threats and fixes"],
       table: {
         head: ["Threat", "Stopped by"],
         rows: [
@@ -293,15 +293,15 @@ export const basicsText: TrackText = {
         "Content, padding, border, margin: from the inside out.",
         "An id beats a class, and a class beats a tag. When they are equal, the later rule wins.",
       ],
-      use: ["Fixing anything that is the wrong size or in the wrong place", "Use classes, and avoid !important"],
+      use: ["Fixing anything that is the wrong size or in the wrong place", "Avoid !important: it beats every rule and is hard to undo"],
       labels: ["Content", "Padding", "Border", "Margin"],
     },
     "async-event-loop": {
       title: "Promises, async/await & the event loop",
-      line: "JavaScript runs one thing at a time. Slow work like fetch returns a promise, and the code goes on while it waits.",
-      analogy: "Ordering at a food court: you get a buzzer (the promise) and sit down; it buzzes when the food is ready.",
+      line: "JavaScript does one thing at a time. Slow work, like fetching data, gives a promise; other code runs meanwhile.",
+      analogy: "A food-court buzzer (the promise): you sit down, and it buzzes when the food is ready.",
       example: "The page loads orders with fetch. The log line prints first, and the orders appear when the server answers.",
-      use: ["Every call to an API or a file", "Always handle the error case too"],
+      use: ["Every call to a server or a file", "A missing await or error check leaves the page stuck or broken"],
       labels: ["Call fetch", "Promise: waiting", "Other code runs", "Answer arrives", "await continues"],
     },
     "mobile-desktop": {
@@ -315,7 +315,7 @@ export const basicsText: TrackText = {
         "A website that installs to the home screen and can work offline. No app store needed.",
         "Electron or Tauri wraps web code as a desktop app. VS Code is built with Electron.",
       ],
-      use: ["Pick by budget, team skills and how native it must feel", "Try a responsive site or PWA first; build store apps when users need them"],
+      use: ["Pick by budget, team skills and how native it must feel", "Two native apps double the work: try a PWA or one shared app first"],
     },
 
     // Backend
@@ -334,14 +334,14 @@ export const basicsText: TrackText = {
     },
     openapi: {
       title: "OpenAPI (Swagger)",
-      line: "One file that describes every endpoint of an API: its address, inputs and answers. Tools read it.",
+      line: "One file that describes every endpoint (address plus method, like GET /orders): its inputs and answers. Tools read it.",
       analogy: "A restaurant menu: every dish, what goes in it, and what you get.",
       example: "FastAPI writes the OpenAPI file by itself. Its /docs page lets you try each endpoint, and a tool generates the frontend client.",
-      use: ["Any API others call: docs, client code and tests from one file", "Generate it from the code, so it never goes out of date"],
+      use: ["Any API others call: docs, client code and tests from one file", "A hand-written file drifts from the code: generate it instead"],
     },
     "timeouts-circuit-breaker": {
       title: "Timeouts & circuit breakers",
-      line: "Never wait forever on another service. Set a time limit, and after many failures stop calling it for a while.",
+      line: "Never wait forever on another service: set a time limit, and after many failures stop calling it for a while.",
       analogy: "A fuse box: when something goes wrong, the switch trips so the whole house stays safe.",
       example: "The payment service hangs. After 5 failures the breaker opens, checkout says \"try again soon\" at once, and a test call later closes it.",
       use: ["Every call to another service, database or outside API", "Retries help, but never retry while the breaker is open"],
@@ -351,8 +351,8 @@ export const basicsText: TrackText = {
       title: "Durable workflows",
       line: "Long, many-step jobs that save their progress, so after a crash or restart they continue from the last step.",
       analogy: "A save point in a video game: lose a life and you restart there, not at level one.",
-      example: "Sign-up: create the account, wait three days, send a tips email. Temporal remembers each step even if the servers restart.",
-      use: ["Orders, sign-up journeys and jobs that wait hours or days", "Each step must be safe to repeat; a plain queue is enough for short jobs"],
+      example: "Sign-up: create the account, wait three days, send a tips email. A workflow tool like Temporal remembers each step, even if the servers restart.",
+      use: ["Orders, sign-up journeys and jobs that wait hours or days", "Overkill for short jobs: a plain queue is simpler"],
       labels: ["Step 1 runs", "Progress saved", "Server restarts", "Goes on at step 2", "Done"],
     },
 
@@ -365,16 +365,16 @@ export const basicsText: TrackText = {
       compare: [
         "Google's service: a live NoSQL database and easy mobile sign-in. Hard to leave later (lock-in).",
         "Built on PostgreSQL, so your data is plain SQL you can take elsewhere. Open source.",
-        "FastAPI, Spring or Node with your own database. The most work, and full control.",
+        "FastAPI, Spring or Express with your own database. The most work, and full control.",
       ],
-      use: ["Prototypes, small teams and mobile apps", "Before you start, check how you would export your data and move off"],
+      use: ["Prototypes, small teams and mobile apps", "Lock-in: check how you would export your data before you start"],
     },
     "row-level-security": {
       title: "Row-level security (RLS)",
       line: "Rules in the database that decide which rows each user may see or change, even if the app forgets.",
       analogy: "A bank's safe-deposit room: your key opens only your own box.",
-      example: "With Supabase, the browser talks to the database directly. An RLS rule returns only the orders whose user_id is the signed-in user.",
-      use: ["Supabase, and apps where many customers share one database", "Turn it on for every table; test as another user and expect no rows"],
+      example: "The browser reads the database directly. An RLS rule returns only the orders whose user_id is the signed-in user.",
+      use: ["Apps where the browser reads the database, or many customers share one", "One table left without it leaks everything: turn it on for every table"],
     },
 
     // Databases
@@ -383,7 +383,7 @@ export const basicsText: TrackText = {
       line: "Put rows into groups and get one summary per group: count, sum, average, smallest, largest.",
       analogy: "Sorting receipts into one pile per customer, then adding up each pile.",
       example: "How many orders did each customer place, and how much did they spend? Show only those above Rs. 5,000.",
-      use: ["Reports and dashboards", "WHERE filters rows before grouping; HAVING filters groups after"],
+      use: ["Reports and dashboards", "Mixing them up: WHERE filters rows before grouping, HAVING filters groups after"],
       table: {
         head: ["user_id", "orders", "spent"],
         rows: [
@@ -398,7 +398,7 @@ export const basicsText: TrackText = {
       line: "Store money as exact decimals or whole cents, not floats, which round. Store times in UTC, the world clock.",
       analogy: "A till counts exact cents; airlines plan in one world clock and print local times.",
       example: "With floats, 0.1 + 0.2 is 0.30000000000000004. An order at 11 pm in Colombo is saved as 17:30 UTC and shown locally.",
-      use: ["Prices, payments, bookings and deadlines", "Round once, at the end, with one rule; keep the time zone's name, not only its offset"],
+      use: ["Prices, payments, bookings and deadlines", "Rounding at every step adds up errors: round once, at the end"],
       table: {
         head: ["Value", "Store as"],
         rows: [
@@ -413,8 +413,8 @@ export const basicsText: TrackText = {
       title: "ORMs in each language",
       line: "Every main language has its own ORM, a library that maps tables to classes. The ideas stay the same.",
       analogy: "The same car sold under different badges in different countries.",
-      example: "A Java team uses Hibernate, a C# team Entity Framework, a Node team Prisma. All three define a User class and query it.",
-      use: ["Learn one well; the others then feel familiar", "Still learn SQL, and look at the queries it sends"],
+      example: "A Java team uses Hibernate, a C# team Entity Framework, a TypeScript team Prisma. All three define a User class and query it.",
+      use: ["Joining a team in another language: the ideas carry over", "Still learn SQL, and look at the queries it sends"],
       table: {
         head: ["Language", "ORM"],
         rows: [
@@ -434,14 +434,14 @@ export const basicsText: TrackText = {
         "Lock the row first (SELECT … FOR UPDATE); others wait. Best when clashes are common.",
         "Add a version column; save only if it has not changed. No waiting; best when clashes are rare.",
       ],
-      use: ["Edit forms, stock, and anything two people may change at once", "PostgreSQL's default level, Read Committed, suits most apps"],
+      use: ["Edit forms, stock, and anything two people may change at once", "Without a lock or a version check, the last save quietly wins"],
     },
     "audit-logs": {
       title: "Audit logs",
       line: "A history of important actions, who did what and when, that is only ever added to, never edited.",
       analogy: "A bank passbook: every deposit and withdrawal is printed, and old lines are never rubbed out.",
       example: "A customer says \"I never changed my email.\" The audit log shows the change, the time, and the account and IP behind it.",
-      use: ["Logins, payments, role changes, deletes and exports", "No passwords or card numbers in it; the app may add rows, never change them"],
+      use: ["Logins, payments, permission changes, deletes and exports", "No passwords or card numbers in it; the app may add rows, never change them"],
     },
 
     // Architecture
@@ -450,7 +450,7 @@ export const basicsText: TrackText = {
       line: "Most products have the same eight parts. Knowing them tells you where each new piece of work belongs.",
       analogy: "A house: rooms, plumbing, wiring and foundations. Each trade knows which part is theirs.",
       example: "\"Add password reset\" touches the frontend form, a backend route, a database table, an email service, the tests and monitoring.",
-      use: ["Planning a feature or reading a new codebase", "Tests and monitoring are parts too, not extras"],
+      use: ["Planning a feature or reading a new codebase", "Forgetting tests and monitoring when planning: they are parts too"],
       table: {
         head: ["Part", "Example"],
         rows: [
@@ -471,7 +471,7 @@ export const basicsText: TrackText = {
       analogy: "A hospital: each ward has its own staff and words; the visitor board is separate from patient notes.",
       example: "A shop splits into Orders, Payments and Shipping, each with its own meaning of \"customer\". Product pages read from a fast read-only copy.",
       compare: [
-        "Domain-driven design: shape the code like the business, in areas (bounded contexts) that each keep their own words.",
+        "Shape the code like the business, in areas (bounded contexts) that each keep their own words.",
         "Command query responsibility segregation: writes go through one model, reads through another built for fast screens.",
       ],
       use: ["Large systems with many teams and complex rules", "Too much for a simple app; start with one model"],
@@ -489,13 +489,13 @@ export const basicsText: TrackText = {
       line: "A content management system with no website of its own: editors write content, and your site fetches it by API.",
       analogy: "A newsroom writes the stories; the paper, the app and the TV each show them their own way.",
       example: "The marketing team edits the home page text in Sanity. The Next.js site fetches it and rebuilds, with no developer needed.",
-      use: ["Marketing sites, blogs and apps whose text changes often", "Strapi and Payload you host yourself; Sanity and Contentful are paid services"],
+      use: ["Marketing sites, blogs and apps whose text changes often", "Very long text can break a page: set limits in the content model"],
     },
 
     // DevOps
     "backups-recovery": {
       title: "Backups & restore",
-      line: "Copies of your data kept somewhere else, and a tested way to bring them back after a mistake or a failure.",
+      line: "Copies of your data kept somewhere else, plus a tested way to bring them back after a mistake or failure.",
       analogy: "A spare house key with a neighbour; it only helps if it really opens the door.",
       example: "A wrong command deletes a table. The team restores last night's backup to a new database and copies the table back.",
       use: ["Every database and every folder of uploaded files", "Practise a restore; an untested backup may not work"],
@@ -560,7 +560,7 @@ export const basicsText: TrackText = {
       line: "Each Dockerfile step makes a cached layer. Put steps that rarely change first, so rebuilds can reuse them.",
       analogy: "Packing a suitcase: things that never change at the bottom, today's snacks on top.",
       example: "Copying requirements.txt before the code means a code change skips reinstalling packages. The build takes seconds, not minutes.",
-      use: ["Every Dockerfile: install packages first, copy your code last", "A slim base image and a .dockerignore keep images small"],
+      use: ["Every Dockerfile: install packages first, copy your code last", "No .dockerignore: secrets and junk files end up in the image"],
       labels: ["Your code: changes often", "Packages: cached", "Base image: rarely changes"],
     },
     "pipeline-stages": {
@@ -576,7 +576,7 @@ export const basicsText: TrackText = {
       line: "A region is a cloud location such as Mumbai. Each has several zones: separate data centres with their own power.",
       analogy: "One city with several fire stations: if one burns, the others still answer calls.",
       example: "A shop runs copies in two zones of the Mumbai region. One data centre loses power; customers notice nothing.",
-      use: ["Pick the region nearest your users that data laws allow", "Two zones survive one failing; surviving a whole region needs a second region"],
+      use: ["Pick the region nearest your users that data laws allow", "One zone only: a single data-centre outage takes you down"],
       compare: [
         "A geographic area with its own copy of the cloud's services. Prices and laws differ.",
         "One or more data centres inside a region, far enough apart to fail separately.",
@@ -586,7 +586,7 @@ export const basicsText: TrackText = {
       title: "Cloud IAM: users, roles & policies",
       line: "Identity and access management (IAM) decides who or what may do which action on which cloud resource.",
       analogy: "Hotel key cards: each card opens only the rooms and floors it was set for.",
-      example: "The web app's role may read one S3 bucket and nothing else, so a leaked key cannot delete the database.",
+      example: "The web app's role may read one S3 bucket (a storage folder) and nothing else, so a leaked key cannot delete the database.",
       use: ["Every cloud account: give apps roles, not personal keys", "Don't use the root account day to day; give the least rights that work"],
       table: {
         head: ["Part", "What it is"],
@@ -602,15 +602,15 @@ export const basicsText: TrackText = {
       line: "A secrets manager keeps passwords and keys in one locked service. Apps fetch them when they start.",
       analogy: "A bank's safe-deposit box: only listed people open it, and every visit is recorded.",
       example: "The app reads its database password from AWS Secrets Manager at start. The password changes monthly, and no file holds it.",
-      use: ["Production apps and shared team keys: Vault, Azure Key Vault, AWS Secrets Manager", "Rotate secrets and read the access log; .env files are for your own machine"],
+      use: ["Live apps and shared team keys", "Copying the secret into a .env file on the server undoes the point"],
       labels: ["App starts", "Proves its role", "Access is checked", "Gets the secret", "Secret rotated later"],
     },
     "vpc-dns-basics": {
       title: "Private networks & DNS records",
-      line: "A VPC is your private network in the cloud. Only the front door sits in a public subnet.",
+      line: "A VPC is your private network in the cloud. Only the front door sits in a public part (subnet).",
       analogy: "A gated housing estate: the gate faces the road, and the houses sit safely inside.",
       example: "The load balancer is public; app servers and the database are private. An A record points shop.example.com at the balancer.",
-      use: ["Keep databases in private subnets, never open to the internet", "Lower the TTL a day before moving a site, so the change spreads fast"],
+      use: ["Keep databases in private subnets, never open to the internet", "A long TTL keeps the old address cached for hours: lower it before a move"],
       table: {
         head: ["Name", "Means"],
         rows: [
@@ -658,7 +658,7 @@ export const basicsText: TrackText = {
       compare: [
         "Fails → the pod is restarted. For an app that froze.",
         "Fails → no traffic until it is ready. For start-up and busy moments.",
-        "More pods when CPU or requests rise, fewer when it is quiet. The HPA does it.",
+        "More pods when CPU or requests rise, fewer when it is quiet. Kubernetes' autoscaler (HPA) does it.",
       ],
     },
     "incident-postmortem": {
@@ -674,7 +674,7 @@ export const basicsText: TrackText = {
       line: "Remove single points of failure, and agree how much data you may lose and how fast you must recover.",
       analogy: "A plane with two engines: one can fail, and it still lands safely.",
       example: "RPO 15 minutes: back up every 15 minutes. RTO 1 hour: the shop must work again within an hour.",
-      use: ["Agree RPO and RTO with the business before choosing tools", "Two of everything that matters: servers, zones, a database replica"],
+      use: ["Agree RPO and RTO with the business before choosing tools", "A spare that was never tested taking over may fail when it is needed"],
       table: {
         head: ["Term", "Plain words"],
         rows: [

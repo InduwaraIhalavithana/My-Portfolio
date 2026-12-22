@@ -28,36 +28,36 @@ export const industryText: TrackText = {
         "A complete framework from Google: routing, forms and dependency injection included, in TypeScript.",
         "A framework that is easy to start with, and adds official tools as you grow.",
       ],
-      use: ["Choosing a frontend for a new team", "Understanding a job advert"],
+      use: ["Choosing a framework for a new team, or reading a job advert", "Switching frameworks mid-project costs months: pick what the team knows"],
     },
 
     // Backend
     odata: {
       title: "OData",
-      line: "A standard set of rules on top of REST, so every API filters, sorts and selects fields in the same way.",
+      line: "A standard set of rules on top of REST, so every API filters, sorts and picks fields the same way.",
       analogy: "Every shop uses the same order form, so you never have to learn a new one.",
       example: "A reporting tool asks any OData service for the ten most expensive orders, without special code for each one.",
-      use: ["Business systems and reporting tools", "Many screens that need flexible queries"],
+      use: ["Business systems and reporting tools, often Microsoft ones", "Letting clients ask anything can cause slow queries: set limits"],
     },
     "spring-boot": {
       title: "Spring Boot",
       line: "The most common Java framework for backends and APIs. It connects the parts of your app for you.",
       analogy: "A kitchen that arrives with the stove, sink and lights already connected.",
       example: "A controller receives the request, a service applies the rules, and a repository reads the database. Spring creates and joins all three.",
-      use: ["Java backends in banks and large companies", "When you know FastAPI and need the Java version of the idea"],
+      use: ["Java backends in banks and large companies", "Lots of hidden setup: learn what it does for you before you debug it"],
       labels: ["Request", "Controller", "Service", "Repository", "Database"],
     },
     dotnet: {
       title: ".NET & ASP.NET Core",
       line: "Microsoft's platform for running C# programs, and its framework for building websites and APIs.",
-      analogy: "C# is the language you speak, .NET is the country, and ASP.NET Core is the city where websites are built.",
-      example: "A company writes its API in C# with ASP.NET Core, and runs it in a Linux container on Azure.",
+      analogy: "C# is the language, .NET the country, and ASP.NET Core the city where websites are built.",
+      example: "A company writes its API in C# with ASP.NET Core and runs it on Linux servers.",
       compare: [
         "The modern platform. Runs on Windows, Linux and macOS.",
         "The part of .NET for websites and APIs, like FastAPI for Python.",
         "The older, Windows-only version. Still found in existing systems; not for new ones.",
       ],
-      use: ["Companies that work with Microsoft tools", "Choose modern .NET for new projects"],
+      use: ["Companies that work with Microsoft tools", "Old .NET Framework guides don't fit modern .NET: check the version"],
     },
     "kafka-rabbitmq": {
       title: "RabbitMQ vs Kafka",
@@ -68,7 +68,7 @@ export const industryText: TrackText = {
         "A job queue. A message is usually removed after a worker finishes it.",
         "An event log. Events stay for a chosen time, and many services can read them again.",
       ],
-      use: ["RabbitMQ: background jobs", "Kafka: large streams of events with many readers"],
+      use: ["RabbitMQ for background jobs; Kafka for big event streams with many readers", "Kafka for a few simple jobs is heavy to run: start with a plain queue"],
     },
 
     // Databases
@@ -81,16 +81,16 @@ export const industryText: TrackText = {
         "Free and open source, with many features. A strong default for new projects.",
         "Free and open source. Very common on websites, and easy to host.",
         "Commercial. Common in banks and large business systems, with its own language, PL/SQL.",
-        "Microsoft's commercial database. Fits well with .NET and Azure, and uses T-SQL.",
+        "Microsoft's commercial database. Fits well with .NET and Microsoft's cloud, and uses T-SQL.",
       ],
-      use: ["Choosing a database for a project", "Moving from one company's tools to another's"],
+      use: ["Choosing a database for a project", "Each has its own extras: code that uses them is hard to move"],
     },
     "stored-logic": {
       title: "Logic inside the database",
       line: "Code saved in the database and run next to the data, instead of in the backend.",
       analogy: "Keeping a cook in the storeroom: quick to reach the food, but hidden from the main kitchen.",
       example: "Whenever a price changes, a trigger writes the old price into a history table, whichever app made the change.",
-      use: ["Rules that every app must follow", "Work on many rows, close to the data"],
+      use: ["Rules every app must follow, or work on many rows at once", "Logic hidden in the database is easy to forget and hard to test"],
       table: {
         head: ["Part", "What it does"],
         rows: [
@@ -107,14 +107,14 @@ export const industryText: TrackText = {
       line: "PL/SQL is Oracle's language for logic inside the database: SQL plus variables, conditions and loops.",
       analogy: "SQL asks a question. PL/SQL writes the whole conversation.",
       example: "One call to approve_order updates the order, and raises an error when that order does not exist.",
-      use: ["Large systems built on Oracle", "PostgreSQL's closest match is PL/pgSQL"],
+      use: ["Large systems built on Oracle", "PL/SQL ties you to Oracle: moving away means rewriting it"],
     },
     "search-engines": {
       title: "Search engines",
       line: "Databases such as Elasticsearch or OpenSearch, built to find words quickly, even when they are misspelt.",
-      analogy: "The index at the back of a book: look up the word and it tells you the pages.",
+      analogy: "A librarian who knows every word in every book and forgives your spelling.",
       example: "A shopper types “ipone” and still finds iPhones, with the best matches first.",
-      use: ["Search in shops, documents and logs", "Start with your database's own text search"],
+      use: ["Search in shops, documents and logs", "A second system to keep in sync: try your database's own text search first"],
       labels: ["Text", "Split into words", "Build the index", "Rank the matches"],
     },
 
@@ -124,7 +124,7 @@ export const industryText: TrackText = {
       line: "A stack is the set of technologies a product is built with. Companies choose one option for each layer.",
       analogy: "A set menu: a starter, a main course and a drink that go well together.",
       example: "Two companies build the same booking site, one with Next.js and Node.js, the other with Angular and Spring Boot. The ideas are the same.",
-      use: ["Reading job adverts", "Learn one stack well before adding a second"],
+      use: ["Reading job adverts and picking what to learn", "Jumping between stacks: learn one well before adding a second"],
       table: {
         head: ["Stack", "Often used in"],
         rows: [
@@ -147,7 +147,7 @@ export const industryText: TrackText = {
         "Enterprise asset management: looking after machines, planes and buildings.",
         "Field service management: planning technicians' visits to customers.",
       ],
-      use: ["Working at a business software company", "Understanding why some systems live for decades"],
+      use: ["Working at or with a business software company", "Changing the product's own code makes every upgrade painful: configure instead"],
     },
 
     // DevOps
@@ -167,8 +167,8 @@ export const industryText: TrackText = {
       title: "AWS, Azure & Google Cloud",
       line: "The three biggest cloud companies. They offer the same kinds of service under different names.",
       analogy: "Three supermarkets: the same rice and sugar, with different labels and shelves.",
-      example: "You know Azure Blob Storage and join a team on AWS. You look for the same idea and find S3. Hosting platforms such as Vercel and Netlify run on top of these big clouds; Fly.io runs its own servers, and Railway mixes its own with the big clouds.",
-      use: ["Learn one, then translate the names", "Comparing prices and regions"],
+      example: "You know Azure Blob Storage and join a team on AWS. You look for the same idea and find S3.",
+      use: ["Learn one cloud, then translate the names", "Hidden fees, like data leaving the cloud: estimate the bill first"],
       compare: [
         "Servers: EC2. Files: S3. SQL: RDS. Functions: Lambda. Kubernetes: EKS.",
         "Servers: Virtual Machines. Files: Blob Storage. SQL: Azure SQL. Functions: Functions. Kubernetes: AKS.",
@@ -180,7 +180,7 @@ export const industryText: TrackText = {
       line: "You describe what should be running, and Kubernetes keeps making reality match it.",
       analogy: "A canteen manager told “always three cooks”. If one goes home, another is called in.",
       example: "One of three copies of the website crashes at night. Kubernetes starts a new one before anyone wakes up.",
-      use: ["Many containers on many machines", "A small app is fine with Docker Compose"],
+      use: ["Many containers on many machines", "Editing pods by hand: Kubernetes replaces them; change the files instead"],
       table: {
         head: ["Part", "What it is"],
         rows: [

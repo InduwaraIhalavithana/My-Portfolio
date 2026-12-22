@@ -10,7 +10,7 @@ export const qualityText: TrackText = {
       line: "The unusual inputs at the limits, where most bugs hide: empty, zero, too big, wrong type.",
       analogy: "Testing a bridge with no cars, one car and the heaviest truck allowed, not only an ordinary day.",
       example: "The cart works for 2 items. A test with 0 items finds a division by zero, and one with 10,000 finds a time-out.",
-      use: ["Every function that takes input", "Forms, prices, dates and names in other languages"],
+      use: ["Every function that takes input: forms, prices, dates, names", "Testing only the happy path: real users type the strange things"],
       table: {
         head: ["Kind", "Try"],
         rows: [
@@ -26,20 +26,20 @@ export const qualityText: TrackText = {
     "functional-nonfunctional-tests": {
       title: "Functional vs non-functional testing",
       line: "Functional tests check what the app does. Non-functional tests check how well it does it.",
-      analogy: "A car: do the brakes stop it? That is functional. How fast, how safe, how quiet? That is non-functional.",
+      analogy: "A car: do the brakes stop it? Functional. How fast, safe and quiet is it? Non-functional.",
       example: "Functional: a wrong password shows an error. Non-functional: the login page opens in under one second for 1,000 users.",
       compare: [
-        "Does each feature give the right result? Unit, integration, end-to-end, smoke and acceptance tests.",
-        "Speed, load, security, accessibility, usability. Load, stress, security and accessibility tests.",
+        "Does each feature give the right result? Most of the tests in this deck.",
+        "Speed, load, security, accessibility, usability.",
       ],
-      use: ["Planning what to test before a release", "Turning each requirement into a test"],
+      use: ["Planning what to test before a release", "Testing only features: a correct page that takes 10 s still fails"],
     },
     "integration-tests": {
       title: "Integration testing",
       line: "Test parts working together for real: your API with a real test database, not mocks.",
       analogy: "Each musician plays well alone. The rehearsal shows whether the band plays well together.",
       example: "Every unit test passed, but the API saved prices as text. An integration test that saved and read back an order found it.",
-      use: ["API endpoints, database queries, migrations", "A separate test database, emptied before each test"],
+      use: ["API endpoints, database queries, migrations", "Tests on the real database can wipe real data: use a test copy"],
       labels: ["Test sends a request", "Real API", "Test database", "Check the saved row"],
     },
     "ui-tests": {
@@ -52,19 +52,19 @@ export const qualityText: TrackText = {
         "The real app in a real browser, clicked like a user. Playwright, Cypress.",
         "Compares screenshots with approved ones to catch layout changes.",
       ],
-      use: ["The main user journeys: sign in, pay, submit", "Find elements by role and label, as users do"],
+      use: ["The main user journeys: sign in, pay, submit", "Finding buttons by CSS class: tests break at every restyle"],
     },
     "smoke-regression": {
       title: "Smoke, regression & acceptance tests",
       line: "Three questions: does it start at all, did old features break, and is it what the customer asked for?",
-      analogy: "A new oven: turn it on and look for smoke, check the old dishes still cook well, let the chef approve it.",
-      example: "After each deployment, a smoke test opens the home page, signs in and calls /health in one minute. If it fails, roll back.",
+      analogy: "A new oven: switch it on and watch for smoke, re-cook old dishes, then the chef approves.",
+      example: "After each release, a smoke test opens the home page, signs in and checks the server answers. If it fails, roll back.",
       compare: [
         "A few quick checks that the most important parts work. Run after every deployment.",
         "Old tests run again after every change, so fixed bugs stay fixed.",
         "Users or the customer check that the feature meets the requirement (UAT).",
       ],
-      use: ["Smoke: right after deploying", "Regression: on every pull request"],
+      use: ["Smoke after each release, regression on every change, acceptance before sign-off", "Skipping the smoke test: a broken release can stay live for hours"],
     },
     "load-stress-tests": {
       title: "Load & stress testing",
@@ -83,11 +83,11 @@ export const qualityText: TrackText = {
     // Security
     "security-testing": {
       title: "Security testing",
-      line: "Look for security holes on purpose, before attackers do, with tools and with people.",
+      line: "Plan how holes get found before attackers find them: tools on every change, people before big releases.",
       analogy: "Hiring a locksmith to try to break into your own house and tell you which lock failed.",
-      example: "A scan in CI flags an old library. Before launch, a penetration tester finds that changing an ID in the URL shows another user's order.",
+      example: "Before launch, a penetration tester changes an ID in the URL and sees another user's order. It is fixed before release.",
       compare: [
-        "Automatic tools check code, libraries and the running site. Every change.",
+        "Automatic checks of code, libraries and the running site, on every change.",
         "A skilled person attacks the app like a real attacker. Before big releases.",
         "Outside researchers are paid for each real hole they report.",
       ],
@@ -98,9 +98,9 @@ export const qualityText: TrackText = {
     nginx: {
       title: "Nginx",
       line: "A fast web server that often sits in front of your app: it handles HTTPS, serves files and forwards requests.",
-      analogy: "The front desk of an office: checks visitors, hands out leaflets itself, and sends the rest to the right room.",
+      analogy: "An office front desk: checks visitors, hands out leaflets itself, and sends the rest to the right room.",
       example: "Nginx serves the React files directly, sends every /api/ request to FastAPI, and holds the HTTPS certificate.",
-      use: ["A server or VM that you run yourself", "Platforms like Vercel do this job for you"],
+      use: ["A server or VM that you run yourself", "A typo in the config takes the site down: run nginx -t before reloading"],
       table: {
         head: ["Job", "What Nginx does"],
         rows: [

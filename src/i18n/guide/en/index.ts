@@ -44,6 +44,7 @@ export const guideEn: GuideText = {
     analogy: "Think of it like",
     example: "Real scenario",
     useWhen: "Use it when",
+    watchOut: "Watch out",
     backToPortfolio: "Back to portfolio",
     browseTopics: "See all decks",
     decksTitle: "The decks, in order",

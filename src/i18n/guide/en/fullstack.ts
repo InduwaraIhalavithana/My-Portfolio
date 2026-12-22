@@ -36,7 +36,7 @@ export const fullstackText: TrackText = {
     },
     "dom-events": {
       title: "The DOM & events",
-      line: "The DOM is the page as a tree of objects JavaScript can change. Events are things the user does, like clicks.",
+      line: "The DOM is the page as a tree JavaScript can change. Events are user actions, like clicks.",
       analogy: "The DOM is a puppet; events are the strings that make it move.",
     },
     accessibility: {
@@ -48,9 +48,9 @@ export const fullstackText: TrackText = {
     "browser-storage": {
       title: "Cookies vs localStorage vs sessionStorage",
       line: "Three places a browser can keep small bits of data for a website.",
-      analogy: "Cookie: a ticket you show at every visit. localStorage: a locker you keep. sessionStorage: a locker emptied when you leave.",
+      analogy: "Cookie: a ticket shown each visit. localStorage: your own locker. sessionStorage: a locker emptied when you leave.",
       compare: [
-        "Sent to the server with every request. Used for login sessions. Can be made HttpOnly so JavaScript can't read it.",
+        "Sent to the server with every request. Keeps you logged in. HttpOnly cookies can't be read by scripts.",
         "Stays until cleared. Only JavaScript can read it. Good for settings like dark mode.",
         "Cleared when the tab closes. Good for a half-filled form.",
       ],
@@ -69,26 +69,26 @@ export const fullstackText: TrackText = {
     // React
     "components-props": {
       title: "Components & props",
-      line: "A component is a reusable piece of UI. Props are the values you pass into it.",
+      line: "A component is a reusable piece of the screen. Props are the values you pass into it.",
       analogy: "A cookie cutter (component) with different icing (props) each time.",
     },
     "state-hooks": {
       title: "State & hooks",
-      line: "State is data that changes over time; when it changes, React redraws that part of the screen.",
+      line: "State is data that changes; when it changes, React redraws that part. Hooks like useState give a component state.",
       analogy: "A scoreboard: change the score and the display updates by itself.",
     },
     "use-effect": {
       title: "useEffect",
       line: "Runs code after the screen updates, for things outside React like fetching data or timers.",
-      analogy: "After you move into a house (render), you connect the electricity (effect).",
+      analogy: "After you move into a house (the screen is drawn), you connect the electricity (the effect).",
       example: "Fetch orders when the page opens. Often a data library like React Query does this better.",
     },
     "controlled-uncontrolled": {
       title: "Controlled vs uncontrolled inputs",
       line: "Whether React or the browser holds the current value of a form field.",
-      analogy: "Controlled: you write in a notebook the teacher reads every second. Uncontrolled: the teacher reads it only when you hand it in.",
+      analogy: "Controlled: the teacher reads your notebook as you write. Uncontrolled: only when you hand it in.",
       compare: [
-        "React state holds the value. Easy to validate as the user types.",
+        "React state holds the value. Easy to check as the user types.",
         "The browser holds the value; you read it on submit. Less code.",
       ],
     },
@@ -99,16 +99,16 @@ export const fullstackText: TrackText = {
       compare: [
         "Built into React. Fine for things that rarely change, like the theme or the logged-in user.",
         "A central store for complex app state that changes often.",
-        "Fetches, caches and refreshes server data for you. Most \"state\" is really server data.",
+        "Fetches server data, keeps a copy and refreshes it. Most \"state\" is really server data.",
       ],
     },
     "rendering-modes": {
       title: "CSR vs SSR vs SSG vs ISR",
       line: "Four choices for where and when a page's HTML is built.",
-      analogy: "A meal: cooked at your table (CSR), cooked in the kitchen per order (SSR), pre-packed in the morning (SSG), pre-packed but refreshed every hour (ISR).",
+      analogy: "A meal: cooked at your table (CSR), cooked per order (SSR), pre-packed (SSG), pre-packed and refreshed hourly (ISR).",
       compare: [
-        "Client-side rendering: the browser builds the page with JavaScript. Simple; slower first view; weaker for SEO.",
-        "Server-side rendering: the server builds HTML on every request. Fresh data, good SEO.",
+        "Client-side rendering: the browser builds the page with JavaScript. Simple; slower first view; harder for search engines.",
+        "Server-side rendering: the server builds HTML on every request. Fresh data, easy for search engines.",
         "Static site generation: HTML built once at build time. Fastest; best for content that rarely changes.",
         "Incremental static regeneration: static pages that rebuild in the background now and then.",
       ],
@@ -119,14 +119,14 @@ export const fullstackText: TrackText = {
       analogy: "SPA: one stage where the scenery changes. MPA: walking from room to room.",
       compare: [
         "Single-page app: smooth, app-like moves between screens. Bigger first download.",
-        "Multi-page app: each link loads a new page from the server. Simple and SEO-friendly.",
+        "Multi-page app: each link loads a new page from the server. Simple, and easy for search engines to read.",
       ],
     },
     nextjs: {
       title: "Next.js",
-      line: "A React framework that adds routing, server rendering, image optimisation and API routes.",
+      line: "A React framework that adds page routing (URL → page), server rendering and server code in the same project.",
       analogy: "React is the engine; Next.js is the whole car around it.",
-      example: "Widely used for company websites, online shops, blogs and dashboards.",
+      example: "An online shop: product pages built on the server for search, the cart in the browser, checkout code on the server.",
     },
     forms: {
       title: "Forms & validation",
@@ -144,22 +144,22 @@ export const fullstackText: TrackText = {
     // Backend
     "api-cli-mcp": {
       title: "API vs CLI vs MCP",
-      line: "Three ways to use a program, depending on who is using it.",
-      analogy: "API: the kitchen window where apps order. CLI: ordering by speaking at the counter. MCP: a universal adapter so AI assistants can order too.",
+      line: "Three ways to use a program: other programs call its API, people type CLI commands, AI assistants use MCP.",
+      analogy: "API: the kitchen window where apps order. CLI: ordering aloud at the counter. MCP: a window for AI.",
       compare: [
-        "Programs talk to programs. Your React app calls your backend API.",
+        "Application programming interface: programs talk to programs. Your web page asks your server for data.",
         "Humans type commands: git push, npm install.",
-        "Model Context Protocol: a standard way for AI assistants to use tools and data.",
+        "Model Context Protocol: a standard plug that lets AI assistants use tools and data. The AI track covers it.",
       ],
     },
     "rest-graphql-grpc": {
       title: "REST vs GraphQL vs gRPC",
       line: "Three styles of API.",
-      analogy: "REST: a fixed menu. GraphQL: a buffet where you take exactly what you want. gRPC: walkie-talkies between kitchen staff.",
+      analogy: "REST: a fixed menu. GraphQL: a buffet, take exactly what you want. gRPC: walkie-talkies between kitchen staff.",
       compare: [
-        "One URL per thing (GET /users/5). Simple, cache-friendly, the most common.",
+        "One URL per thing (GET /users/5). Simple, easy for browsers to keep copies of, the most common.",
         "One URL; the client asks for exactly the fields it needs. Good for complex screens.",
-        "Fast binary calls between services. Mostly used backend-to-backend.",
+        "Fast, compact calls between your own services, server to server.",
       ],
     },
     "http-methods-status": {
@@ -167,26 +167,26 @@ export const fullstackText: TrackText = {
       line: "The verb says what you want; the status code says how it went.",
       analogy: "Ordering at a counter: \"show me\", \"make me\", \"change it\", \"cancel it\", then a thumbs up or down.",
       compare: [
-        "Read data. Should never change anything. Safe to repeat (idempotent).",
+        "Read data. Should never change anything. Safe to repeat.",
         "Create something new. Not safe to repeat: sending it twice can create two.",
         "Update: PUT replaces it all, PATCH changes part of it. PUT is safe to repeat; PATCH depends on the change.",
-        "Remove it. Safe to repeat: it stays gone. Common answers: 200 OK, 201 Created, 400 Bad Request, 401/403 not allowed, 404 Not Found, 500 server error.",
+        "Remove it. Safe to repeat: it stays gone.",
       ],
     },
     "api-design": {
       title: "Good API design",
-      line: "Clear names, plural nouns, versions, pagination and the same error format everywhere.",
+      line: "Clear plural names, a version in the URL, long lists in pages, and one error format everywhere.",
       analogy: "A well-signposted building: anyone finds the right room without asking.",
     },
     validation: {
       title: "Input validation",
       line: "Check every piece of incoming data on the server before using it.",
       analogy: "A security scanner at the airport: everything is checked, every time.",
-      example: "Pydantic in FastAPI rejects a negative quantity before your code even runs.",
+      example: "Pydantic, a Python checking library, rejects a negative quantity before your code even runs.",
     },
     "sync-async": {
       title: "Sync vs async",
-      line: "Wait for each task to finish before the next, or start other work while waiting.",
+      line: "In server code: wait for each slow call to finish before the next, or start them all and wait together.",
       analogy: "Sync: standing at the kettle until it boils. Async: putting the kettle on and making toast meanwhile.",
       compare: [
         "Simple to follow. Fine when tasks are quick.",
@@ -196,7 +196,7 @@ export const fullstackText: TrackText = {
     realtime: {
       title: "Polling vs WebSockets vs SSE vs webhooks",
       line: "Four ways to get updates without the user pressing refresh.",
-      analogy: "Polling: asking \"are we there yet?\" every minute. WebSockets: an open phone call. SSE: a radio broadcast. Webhooks: \"call me when it's ready\".",
+      analogy: "Polling: asking \"there yet?\" each minute. WebSockets: an open phone call. SSE: a radio. Webhooks: \"call me back\".",
       compare: [
         "The client asks again and again. Simple but wasteful.",
         "A two-way open line. Chat and live games.",
@@ -206,15 +206,15 @@ export const fullstackText: TrackText = {
     },
     "message-queues": {
       title: "Message queues & background jobs",
-      line: "Put slow work on a queue so a worker does it later, and the user isn't kept waiting.",
-      analogy: "A restaurant gives you a token number; the kitchen cooks orders in turn.",
-      example: "Sending emails, making PDFs, resizing photos. Tools: Celery, RabbitMQ, Redis, Kafka. Most queues deliver each job at least once, so the same job can arrive twice: workers must handle duplicates.",
+      line: "Put slow work on a queue; a worker (a background program) does it later, so nobody waits.",
+      analogy: "A restaurant gives you a number; the kitchen cooks orders in turn.",
+      example: "Sign-up answers at once; a worker sends the welcome email a second later and resizes the profile photo.",
     },
     caching: {
       title: "Caching",
       line: "Keep a copy of an answer close by so you don't work it out again each time.",
       analogy: "Keeping your most-used books on your desk instead of walking to the library.",
-      example: "Redis for server data, a CDN for images, the browser cache for files. The hard part: knowing when the copy is out of date.",
+      example: "Redis (a fast in-memory store) for server data, the browser cache for files. The hard part: knowing when a copy is stale.",
     },
     "rate-limiting": {
       title: "Rate limiting",
@@ -226,34 +226,34 @@ export const fullstackText: TrackText = {
       title: "File uploads",
       line: "Accept files safely: check the type and size, rename them, and store them outside your code folder.",
       analogy: "A post office checks parcels before accepting them.",
-      example: "Store files on disk or in object storage (like S3), and keep only the path in the database.",
+      example: "Store files on disk or in a file storage service, and keep only the path in the database.",
     },
     "email-notifications": {
       title: "Email & notifications",
       line: "Telling users about events by email, in-app alerts or push messages, without slowing the request.",
       analogy: "A shop's SMS when your order is ready.",
-      example: "Send emails from a background job, not inside the request.",
+      example: "An order is placed: the page answers at once, a background job emails the receipt, and the phone gets a push alert.",
     },
 
     // Auth
     "sessions-jwt": {
       title: "Sessions vs JWT",
       line: "Two ways for a server to remember that you are logged in.",
-      analogy: "Session: a coat-check ticket; your coat stays at the counter. JWT: a signed ID card that carries your details.",
+      analogy: "Session: a coat-check ticket; the coat stays at the counter. JWT: a signed ID card carrying your details.",
       compare: [
         "The server stores who you are; you hold only an ID in a cookie. Easy to log someone out instantly.",
-        "A signed token holds your details; the server stores nothing. Scales easily, but is hard to cancel before it expires.",
+        "JSON Web Token: a signed token holds your details; the server stores nothing. Scales easily, but is hard to cancel before it expires.",
       ],
     },
     "refresh-tokens": {
       title: "Access & refresh tokens",
       line: "A short-lived access token for requests, plus a longer-lived refresh token to get new ones.",
       analogy: "A day pass to the gym, plus a membership card that prints a new day pass.",
-      example: "If an access token leaks, it stops working within minutes.",
+      example: "An access token lasts 15 minutes; the refresh token quietly gets a new one, so a leaked access token soon stops working.",
     },
     "password-storage": {
       title: "Storing passwords",
-      line: "Never store passwords; store a slow, salted hash made with bcrypt or Argon2.",
+      line: "Never store passwords; store a slow hash with a random salt (extra random text), made with bcrypt or Argon2.",
       analogy: "Keep a fingerprint, not the finger.",
     },
     "oauth-sso": {
@@ -290,7 +290,7 @@ export const fullstackText: TrackText = {
     // Databases
     "sql-nosql": {
       title: "SQL vs NoSQL",
-      line: "Two families of databases: strict linked tables, or flexible documents and key-values.",
+      line: "Two families of databases: strict linked tables, or flexible documents and key-value pairs.",
       analogy: "SQL: spreadsheets with fixed columns that link to each other. NoSQL: folders of flexible notes.",
       compare: [
         "Clear structure and relationships, strong correctness. PostgreSQL, MySQL. Orders, money, users.",
@@ -303,14 +303,14 @@ export const fullstackText: TrackText = {
       analogy: "Different storage for different things: files, lockers, warehouses, a map of friends.",
       compare: [
         "JSON-like documents. MongoDB.",
-        "Super-fast lookup by key. Redis for caches and sessions.",
+        "Super-fast lookup by key. Redis for caches and counters.",
         "Huge tables spread over many machines. Cassandra.",
-        "Nodes and relationships. Neo4j for networks and recommendations.",
+        "Things and the links between them. Neo4j for networks and recommendations.",
       ],
     },
     "sql-joins": {
       title: "SQL basics & joins",
-      line: "SELECT, WHERE, GROUP BY and JOIN let you ask questions across linked tables.",
+      line: "SELECT picks columns, WHERE filters rows, and JOIN links rows from two tables by a shared id.",
       analogy: "Matching two class lists by student number to see each student's marks and address together.",
     },
     normalization: {
@@ -330,7 +330,7 @@ export const fullstackText: TrackText = {
     },
     "acid-base": {
       title: "Transactions: ACID vs BASE",
-      line: "Strict all-or-nothing correctness, or high availability that becomes correct a moment later.",
+      line: "A transaction groups changes so all happen or none. ACID keeps that strict; BASE stays fast and catches up later.",
       analogy: "ACID: a bank transfer, never half done. BASE: a social media like-count that catches up in a second.",
       compare: [
         "Atomic, Consistent, Isolated, Durable. Typical of SQL databases.",
@@ -340,7 +340,7 @@ export const fullstackText: TrackText = {
     cap: {
       title: "CAP theorem",
       line: "When the network between database servers breaks, you must choose consistency or availability.",
-      analogy: "Two shop branches lose their phone line: stop selling (consistent), or keep selling and fix the stock later (available).",
+      analogy: "Two shop branches lose their phone line: stop selling (consistent), or sell on and fix stock later (available).",
       compare: [
         "Every reader sees the latest data.",
         "Every request gets an answer.",
@@ -363,9 +363,9 @@ export const fullstackText: TrackText = {
     },
     "n-plus-one": {
       title: "The N+1 query problem",
-      line: "Loading a list with one query, then running one more query for every item in it.",
+      line: "Loading a list with one query, then one more query per item. Fix: load related data together.",
       analogy: "Going to the shop once per item on your list instead of one trip with the whole list.",
-      example: "Fix by loading related data together with a join or eager loading.",
+      example: "A blog page shows 50 posts and each author's name: 1 query for the posts, then 50 more, one per author.",
     },
     "replication-sharding": {
       title: "Replication vs sharding",
@@ -423,7 +423,7 @@ export const fullstackText: TrackText = {
     },
     "api-gateway": {
       title: "API gateway",
-      line: "One front door for many backend services that handles routing, auth and rate limits.",
+      line: "One front door for many backend services that handles routing, sign-in checks and rate limits.",
       analogy: "A shopping mall's main entrance and information desk.",
     },
     "twelve-factor": {
@@ -438,15 +438,15 @@ export const fullstackText: TrackText = {
       line: "Two ways to run apps in isolation on one physical machine.",
       analogy: "VM: a separate house with its own foundations. Container: an apartment sharing the building's foundations.",
       compare: [
-        "Shares the host's OS kernel. Starts in seconds, small. Docker.",
+        "Shares the host's operating system core. Small, starts in seconds. Docker is the usual tool.",
         "A full computer with its own OS. Stronger isolation, heavier.",
       ],
     },
     dockerfile: {
       title: "Docker & Dockerfiles",
-      line: "A Dockerfile is a recipe that packs your app and everything it needs into one image that runs the same everywhere.",
+      line: "A Dockerfile is a recipe that packs your app and all it needs into one image that runs anywhere.",
       analogy: "A shipping container: the same box fits any ship, train or truck.",
-      example: "Ends \"it works on my machine\".",
+      example: "A new teammate runs two commands and gets the same app, versions and settings as everyone: no more \"works on my machine\".",
     },
     "compose-kubernetes": {
       title: "Docker Compose vs Kubernetes",
@@ -504,7 +504,7 @@ export const fullstackText: TrackText = {
     "deploy-strategies": {
       title: "Blue-green vs canary vs rolling deploys",
       line: "Ways to release a new version without downtime or big risk.",
-      analogy: "Blue-green: build a new bridge, then switch traffic. Canary: let a few cars try it first. Rolling: replace one lane at a time.",
+      analogy: "Blue-green: build a new bridge, then switch. Canary: a few cars first. Rolling: one lane at a time.",
       compare: [
         "Two full copies; switch all traffic at once and switch back if needed.",
         "Send a small share of users to the new version first and watch.",
@@ -542,7 +542,7 @@ export const fullstackText: TrackText = {
       title: "How to approach a design question",
       line: "Clarify requirements, estimate scale, sketch the big boxes, design the data, then deep-dive and discuss trade-offs.",
       analogy: "An architect asks how many people will live in the house before drawing it.",
-      example: "Say your assumptions out loud. There is no single right answer.",
+      example: "Asked to design a photo app, you first ask: how many users, how many uploads a day, must it work offline?",
     },
     estimation: {
       title: "Back-of-the-envelope estimates",
