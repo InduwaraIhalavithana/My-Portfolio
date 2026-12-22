@@ -63,7 +63,6 @@ if (existsSync(contacts)) {
     const own = pathToFileURL(copy).href;
     await render(`${own}?plain`, join(root, "cv", "private", "Induwara-Ihalavithana-CV.pdf"));
     await render(own, join(root, "cv", "private", "Induwara-Ihalavithana-CV-designed.pdf"));
-    await render(`${own}?onepage`, join(root, "cv", "private", "Induwara-Ihalavithana-CV-1page.pdf"));
   } finally {
     rmSync(copy, { force: true });
   }
