@@ -1,7 +1,7 @@
 # My Portfolio
 
 Personal portfolio of **Induwara Ihalavithana**: full-stack projects, labs, research, case studies and a free study guide.
-The site is in English, Sinhala and Tamil (the study guide is in English only), with light and dark themes and the
+The site is in English, with light and dark themes and the
 "Aurora" look (blue lead colour, drifting colour blobs; all motion is off under reduced motion).
 
 **Live:** https://induwara-ihalavithana.vercel.app (deployed on Vercel; every push to `main` redeploys)
@@ -11,12 +11,12 @@ The site is in English, Sinhala and Tamil (the study guide is in English only), 
 ## Study guide
 
 A free study guide for students who want to become full-stack, AI, ML or deep learning engineers:
-https://induwara-ihalavithana.vercel.app/en/guide (English only; old `/si/guide` and `/ta/guide` links redirect there).
+https://induwara-ihalavithana.vercel.app/guide
 
 - **26 slide decks, 384 topics** in three tracks: Foundations, Full-stack, and AI / ML / DL
 - Each deck: a guide character, one slide per topic (meaning, analogy, real scenario, when to use it, plus a diagram, chart, table, code or comparison), a toolbox of today's tools with how to choose, a recap and an optional short quiz
 - Role paths (full-stack, AI, ML, DL engineer), practice projects by level and free resources
-- Deep links to a slide (`/en/guide/backend#12`), arrow keys and swipe
+- Deep links to a slide (`/guide/backend#12`), arrow keys and swipe
 
 **Stack:** Next.js 16 (App Router, Cache Components) · React 19 · TypeScript · Tailwind CSS v4 · shadcn/ui · Motion · MDX · Vitest · deployed on Vercel
 
@@ -29,7 +29,8 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. It redirects to `/en`, `/si` or `/ta` (the visitor's last choice, else their browser language).
+Open http://localhost:3000. Old addresses that start with `/en`, `/si` or `/ta` redirect to the same page without that part
+(`next.config.ts`).
 
 ## Scripts
 
@@ -50,7 +51,7 @@ CI (`.github/workflows/ci.yml`) runs lint, typecheck, tests and build on every p
   `Cross-Origin-Opener-Policy`, and hides `X-Powered-By`. There is no Content-Security-Policy on purpose: a nonce-based
   one forces dynamic rendering and the pages would stop being static.
 - No inline `style=` attributes and no `ad-` class names (an ad blocker hides them); external links use `rel="noreferrer"`.
-- `npm audit` is clean. Lighthouse (mobile, production build) scores about 94 on `/en`; the home page's JavaScript is
+- `npm audit` is clean. Lighthouse (mobile, production build) scores about 94 on the home page; its JavaScript is
   almost all framework code, and `motion` is loaded only on the guide pages.
 - When running Lighthouse on a PC with Kaspersky, block its injected script (`blockedUrlPatterns: ["*kaspersky*"]`),
   or the scores read much lower than the site's real ones.
@@ -62,31 +63,28 @@ Wording and facts are kept apart:
 
 | File | Holds |
 |---|---|
-| `src/i18n/dictionaries/en.ts` | All English text; defines the shape the other languages must match |
-| `src/i18n/dictionaries/si.ts`, `ta.ts` | Sinhala and Tamil text |
+| `src/i18n/dictionaries/en.ts` | All text on the site, except the case studies and the study guide |
+| `src/i18n/case-studies/en.ts` | Case-study text |
 | `src/data/site.ts` | Name, links, photo |
 | `src/data/projects.ts` | Project facts: links, covers, stack, stat values |
 | `src/data/case-studies.ts` | Case-study pages for each project |
 | `src/data/labs.ts` | Lab facts: repo link, cover and slides (in `public/labs`), demo post link, stack |
 | `src/data/research.ts` | Research facts: official title, authors, poster files |
 | `src/data/guide/` | Study guide structure: decks, topics, visuals, quiz answers, tool lists |
-| `src/i18n/guide/en/` | Study guide wording, English only (tests check every deck and slide has its text) |
+| `src/i18n/guide/en/` | Study guide wording (tests check every deck and slide has its text) |
 | `src/data/skills.ts` | Skill groups |
 | `cv/cv.html` | CV source (rebuild the PDF with `npm run cv`) |
 
-Change a site sentence in all three dictionaries (the study guide has only English). Tests fail if a language misses a string, has an empty one,
-or has English left in a Sinhala or Tamil sentence.
+Tests fail if a text is empty or missing, or if a list of labels does not match its data.
 
 ## Layout
 
 ```
 src/
-  app/[lang]/     root layout and home page, rendered once per language
+  app/            root layout, home page, global styles (theme tokens), fonts, 404, sitemap
     guide/        study guide: deck list and the slide player (/guide/[deck])
     projects/     case-study pages        labs/   lab pages
-  app/            global styles (theme tokens), fonts, 404, sitemap
-  i18n/           locales, dictionaries, getDictionary
-  proxy.ts        redirects "/" to the right language
+  i18n/           all wording: site, case studies, study guide
   components/     header, footer, project card, hero effects (aurora background, pointer effects, role line, counters)
     sections/     hero, projects, labs, guide teaser, skills, research, about, contact
     case-study/   case-study page pieces

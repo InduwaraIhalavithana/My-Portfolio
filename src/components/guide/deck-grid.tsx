@@ -6,13 +6,12 @@ import { SectionHeading } from "@/components/section-heading";
 import { fill } from "./guide-style";
 
 type DeckGridProps = {
-  lang: string;
   ui: GuideText["ui"];
   sections: GuideText["sections"];
 };
 
 // Every deck as a card, grouped by track and numbered in learning order.
-export function DeckGrid({ lang, ui, sections }: DeckGridProps) {
+export function DeckGrid({ ui, sections }: DeckGridProps) {
   return (
     <section id="decks" className="container-page scroll-mt-20 py-20 lg:py-28">
       <SectionHeading title={ui.decksTitle}>{ui.decksIntro}</SectionHeading>
@@ -34,7 +33,7 @@ export function DeckGrid({ lang, ui, sections }: DeckGridProps) {
                   return (
                     <Link
                       key={deck.id}
-                      href={`/${lang}/guide/${deck.id}`}
+                      href={`/guide/${deck.id}`}
                       className="group flex min-w-0 basis-full flex-col rounded-3xl border bg-card/70 p-6 break-words backdrop-blur-md transition-[transform,box-shadow] duration-500 motion-reduce:transition-none sm:basis-[calc((100%-1rem)/2)] xl:basis-[calc((100%-2rem)/3)] 2xl:basis-[calc((100%-3rem)/4)] [@media(hover:hover)]:hover:-translate-y-1.5 [@media(hover:hover)]:hover:shadow-xl [@media(hover:hover)]:hover:shadow-primary/20"
                     >
                       <div className="flex items-start justify-between gap-3">

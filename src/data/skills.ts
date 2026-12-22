@@ -5,7 +5,7 @@ export type SkillGroup = {
   items: string[];
 };
 
-// Drawn from the stacks of the featured projects and labs. Tool names are the same in every language.
+// Drawn from the stacks of the featured projects and labs.
 export const skillGroups: SkillGroup[] = [
   {
     key: "frontend",

@@ -1,6 +1,5 @@
-import { notFound } from "next/navigation";
-import { hasLocale } from "@/i18n/config";
-import { getDictionary } from "@/i18n/dictionaries";
+import type { Metadata } from "next";
+import { en as dict } from "@/i18n/dictionaries/en";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { About } from "@/components/sections/about";
@@ -12,18 +11,17 @@ import { Projects } from "@/components/sections/projects";
 import { Research } from "@/components/sections/research";
 import { Skills } from "@/components/sections/skills";
 
-export default async function Home({ params }: PageProps<"/[lang]">) {
-  const { lang } = await params;
-  if (!hasLocale(lang)) notFound();
-  const dict = await getDictionary(lang);
+// Set here, not in the layout, so the 404 page does not inherit it.
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
+export default function Home() {
   return (
     <>
-      <SiteHeader lang={lang} nav={dict.nav} />
+      <SiteHeader nav={dict.nav} />
       <main className="flex-1">
-        <Hero dict={dict} lang={lang} />
-        <Projects dict={dict} lang={lang} />
-        <Labs dict={dict} lang={lang} />
+        <Hero dict={dict} />
+        <Projects dict={dict} />
+        <Labs dict={dict} />
         <Skills dict={dict} />
         <Research dict={dict} />
         <GuideTeaser dict={dict} />

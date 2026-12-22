@@ -4,11 +4,17 @@ import createMDX from "@next/mdx";
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
-  // Our root layout lives under [lang], so unmatched addresses need their own 404 page (src/app/global-not-found.tsx).
-  experimental: { globalNotFound: true },
   // Lets .mdx files act as pages (project case studies, research write-ups).
   pageExtensions: ["ts", "tsx", "md", "mdx"],
   poweredByHeader: false,
+  // The site used to have /en, /si and /ta pages. Shared links and printed CVs with those addresses open the same page.
+  async redirects() {
+    return [
+      // Two rules: one rule with an optional path would send "/en" to an empty address.
+      { source: "/:lang(en|si|ta)", destination: "/", permanent: true },
+      { source: "/:lang(en|si|ta)/:path+", destination: "/:path+", permanent: true },
+    ];
+  },
   // Safe response headers that keep every page static. A nonce-based CSP would force dynamic rendering, so it is left out.
   async headers() {
     return [

@@ -1,5 +1,5 @@
 // Shape of the study guide. Structure (order, priority, visuals, quiz answers) lives here in
-// src/data/guide; every word a reader sees lives in src/i18n/guide/<lang>, keyed by the same ids.
+// src/data/guide; every word a reader sees lives in src/i18n/guide/en, keyed by the same ids.
 
 export const trackIds = ["foundations", "fullstack", "ai"] as const;
 export type TrackId = (typeof trackIds)[number];
@@ -37,7 +37,7 @@ export type GuideTopic = {
   /** A big friendly picture for the slide. */
   emoji: string;
   visual?: Visual;
-  /** Code or a command, shown as-is in every language. */
+  /** Code or a command, shown as-is. */
   code?: string;
   /** Names of the things compared in an "X vs Y" topic; their descriptions come from the dictionary. */
   compare?: readonly string[];

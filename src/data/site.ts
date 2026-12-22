@@ -1,4 +1,4 @@
-// Facts shared by every language. Wording lives in src/i18n/dictionaries.
+// Facts about the site and its owner. Wording lives in src/i18n/dictionaries.
 export const site = {
   name: "Induwara Ihalavithana",
   shortName: "Induwara",

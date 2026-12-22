@@ -2,7 +2,6 @@ import Image from "next/image";
 import { ArrowRight, FileDown } from "lucide-react";
 import { site } from "@/data/site";
 import { projects } from "@/data/projects";
-import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import { LinkedInIcon } from "@/components/brand-icons";
 import { CountUp } from "@/components/count-up";
@@ -14,7 +13,7 @@ import { Button } from "@/components/ui/button";
 // Numbers and suffixes only; labels come from the dictionary in the same order.
 const statValues: [number, string][] = [[projects.length, ""], [3, ""], [550, "+"], [10, ""]];
 
-export function Hero({ dict, lang }: { dict: Dictionary; lang: Locale }) {
+export function Hero({ dict }: { dict: Dictionary }) {
   const { hero, common } = dict;
   const words = site.name.split(" ");
 
@@ -47,7 +46,7 @@ export function Hero({ dict, lang }: { dict: Dictionary; lang: Locale }) {
           <FadeIn delay={0.2}>
             <p className="mt-6 font-heading text-2xl font-semibold text-primary sm:text-3xl">{hero.role}</p>
             <div className="mt-3 max-w-xl text-lg leading-relaxed text-muted-foreground">
-              <RoleLine phrases={hero.phrases} typing={lang === "en"} label={hero.phrases.join(". ")} />
+              <RoleLine phrases={hero.phrases} label={hero.phrases.join(". ")} />
             </div>
 
             <div className="mt-9 flex flex-wrap items-center gap-3">

@@ -19,10 +19,10 @@ export function Research({ dict }: { dict: Dictionary }) {
           const text = t.items[r.slug];
           return (
             <div key={r.slug}>
-              {/* min-w-0 lets long Sinhala or Tamil words wrap instead of widening the grid. */}
+              {/* min-w-0 lets long words wrap instead of widening the grid. */}
               <article className="grid grid-cols-1 gap-8 break-words lg:grid-cols-12 lg:gap-12 [&>*]:min-w-0">
                 <div className="lg:col-span-7">
-                  {/* Sticky, so the slides stay in view beside the longer Sinhala and Tamil text. */}
+                  {/* Sticky, so the slides stay in view beside the longer text. */}
                   <div className="flex flex-col gap-4 lg:sticky lg:top-20">
                     {/* Proposal presentation slides, as in the Labs section. */}
                     <ProjectSlideshow
@@ -110,20 +110,14 @@ export function Research({ dict }: { dict: Dictionary }) {
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-muted px-3 py-1 text-foreground">
                       <FlaskConical className="size-3.5" /> {text.venue}
                     </span>
-                    <span
-                      lang="en"
-                      className="inline-flex items-center rounded-full bg-muted px-3 py-1 text-foreground"
-                    >
+                    <span className="inline-flex items-center rounded-full bg-muted px-3 py-1 text-foreground">
                       {r.lab}
                     </span>
                   </div>
 
-                  <h3 lang="en" className="mt-4 text-xl leading-snug font-bold sm:text-2xl">
+                  <h3 className="mt-4 text-xl leading-snug font-bold sm:text-2xl">
                     {r.title}
                   </h3>
-                  {text.translatedTitle && (
-                    <p className="mt-1 font-medium text-foreground/80">{text.translatedTitle}</p>
-                  )}
                   <p className="mt-2 text-sm text-muted-foreground">
                     {r.authors.map((a, i) => (
                       <span key={a}>
@@ -139,7 +133,7 @@ export function Research({ dict }: { dict: Dictionary }) {
                       </span>
                     ))}
                     <span className="block">
-                      {t.supervisor}: <span lang="en">{r.supervisor}</span>
+                      {t.supervisor}: {r.supervisor}
                     </span>
                     <span className="block">{text.affiliation}</span>
                   </p>
