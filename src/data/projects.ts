@@ -42,7 +42,7 @@ export const projects: Project[] = [
     slug: "sharing-excess",
     name: "Sharing Excess",
     cover: "/projects/sharing-excess-v3-cover.png",
-    // v3 (2026-11): no demo video yet; the v2 video showed the old app.
+    demo: "https://lnkd.in/p/gKSmPbYW",
     stack: ["Django", "HTMX", "PostgreSQL", "PostGIS", "Celery", "WebSockets", "Playwright", "GitHub Actions"],
     stats: ["652", "189", "3"],
     repo: "https://github.com/InduwaraIhalavithana/Sharing-Excess",
