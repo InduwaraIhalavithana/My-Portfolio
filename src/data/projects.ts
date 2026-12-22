@@ -53,7 +53,7 @@ export const projects: Project[] = [
     cover: "/projects/conferencehub-v3-cover.png",
     demo: "https://lnkd.in/p/gj-ebwA3",
     stack: ["Next.js", "TypeScript", "GraphQL", "FastAPI", "MongoDB", "Redis", "GitHub Actions"],
-    stats: ["3", "215", "3"],
+    stats: ["3", "232", "3"],
     repo: "https://github.com/InduwaraIhalavithana/Conference-Manager",
   },
 ];
