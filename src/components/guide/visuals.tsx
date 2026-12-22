@@ -118,7 +118,7 @@ export function TableVisual({ head, rows, color }: { head: Labels; rows: readonl
   return (
     <Pop i={0}>
       <div className="overflow-x-auto rounded-md border">
-        <table className="w-full text-left text-sm">
+        <table className="w-full text-left font-multilingual text-sm">
           <thead className={cn(s.soft)}>
             <tr>
               {head.map((h, i) => (

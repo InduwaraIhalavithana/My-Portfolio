@@ -9,7 +9,7 @@ const display = Bricolage_Grotesque({
   axes: ["opsz", "wdth"],
 });
 // Only for the study guide slide on translation (React deck), whose example shows Sinhala and Tamil words.
-// Browsers download them only when those letters are on screen.
+// Used only through the font-multilingual class: in a site-wide font list, joined emoji would download them too.
 const sinhala = Noto_Sans_Sinhala({ variable: "--font-sinhala", subsets: ["sinhala"], preload: false });
 const tamil = Noto_Sans_Tamil({ variable: "--font-tamil", subsets: ["tamil"], preload: false });
 
