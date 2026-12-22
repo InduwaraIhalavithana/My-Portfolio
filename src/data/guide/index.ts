@@ -24,7 +24,7 @@ export type RoleId = (typeof roleIds)[number];
 export const rolePaths: Record<RoleId, readonly string[]> = {
   fullstack: ["programming", "tools", "dsa", "frontend", "react", "backend", "databases", "security", "auth", "testing", "devops", "architecture", "system-design"],
   ai: ["programming", "tools", "backend", "data", "classic-ml", "evaluation", "llm", "mlops", "responsible-ai"],
-  ml: ["programming", "math", "data", "classic-ml", "evaluation", "deep-learning", "mlops", "responsible-ai"],
+  ml: ["programming", "databases", "math", "data", "classic-ml", "evaluation", "deep-learning", "mlops", "responsible-ai"],
   dl: ["programming", "math", "data", "evaluation", "deep-learning", "llm", "mlops"],
 };
 

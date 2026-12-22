@@ -102,7 +102,7 @@ export const guideEn: GuideText = {
         name: "ML engineer",
         does: "Trains, tests and runs machine-learning models on real data, and keeps them working in production.",
         builds: "Recommendation, fraud detection, demand forecasting, crop prediction.",
-        key: "scikit-learn, feature engineering, metrics, PyTorch, MLOps.",
+        key: "SQL, scikit-learn, feature engineering, metrics, PyTorch, MLOps.",
       },
       dl: {
         name: "Deep learning engineer",
