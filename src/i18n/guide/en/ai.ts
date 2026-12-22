@@ -23,13 +23,13 @@ export const aiText: TrackText = {
       title: "Derivatives & gradients",
       line: "A derivative says how fast something changes. A gradient points in the direction of steepest change.",
       analogy: "Standing on a hill in fog: feel which way the ground slopes down most, and step that way.",
-      example: "Training a model means following the gradient downhill to a smaller error.",
+      example: "If the error rises by 2 when one model number rises by 0.1, the slope is 20, so lower that number.",
     },
     probability: {
       title: "Probability",
       line: "How likely something is, from 0 (never) to 1 (certain).",
       analogy: "A weather forecast: \"70% chance of rain\".",
-      example: "A classifier outputs probabilities: 0.92 spam, 0.08 not spam.",
+      example: "A spam model says 0.92 spam and 0.08 not spam: the two always add up to 1.",
     },
     statistics: {
       title: "Basic statistics",
@@ -50,7 +50,7 @@ export const aiText: TrackText = {
       title: "Bayes' theorem",
       line: "Update how much you believe something when new evidence arrives.",
       analogy: "You hear thunder, so your guess of \"rain today\" goes up.",
-      example: "The idea behind Naive Bayes spam filters.",
+      example: "A test for a rare disease says yes, but because the disease is rare, the chance you have it stays low.",
     },
 
     // Data
@@ -63,7 +63,7 @@ export const aiText: TrackText = {
       title: "Exploratory data analysis (EDA)",
       line: "Looking at data with summaries and charts before modelling, to understand it and spot problems.",
       analogy: "Walking around a house before buying it.",
-      example: "Check value ranges, missing values, odd outliers and how features relate to the target.",
+      example: "One row says rainfall was 9,999 mm: a typo to fix before any model sees it.",
     },
     "data-cleaning": {
       title: "Data cleaning",
@@ -74,11 +74,7 @@ export const aiText: TrackText = {
       title: "Encoding & scaling",
       line: "Turning text categories into numbers, and putting numbers on similar scales.",
       analogy: "Converting prices from different currencies into one currency before comparing.",
-      compare: [
-        "One 0/1 column per category (district_Kandy, district_Galle…). Safe for most models.",
-        "Each category becomes one number. Only safe for tree models or ordered categories.",
-        "Standardise (mean 0, std 1) or normalise (0 to 1) so big numbers don't dominate.",
-      ],
+      compare: ["One 0/1 column per category (district_Kandy, district_Galle…). Safe for most models.", "Each category becomes one number. Only safe when the categories have a real order (small, medium, large).", "Standardise (mean 0, std 1) or normalise (0 to 1) so big numbers don't dominate."],
     },
     "feature-engineering": {
       title: "Feature engineering",
@@ -106,19 +102,15 @@ export const aiText: TrackText = {
       title: "Class imbalance",
       line: "When one class is rare, like 1 fraud in 1,000 payments, so a model can score well by ignoring it.",
       analogy: "A guard who says \"no thief\" every day is 99.9% accurate and completely useless.",
-      example: "Fixes: class weights, resampling, and judging with precision and recall instead of accuracy.",
+      example: "Fixes: give rare cases more weight, collect or copy more of them, and count the frauds caught, not accuracy.",
     },
 
     // Classic ML
     "ml-types": {
       title: "Supervised vs unsupervised vs reinforcement learning",
       line: "Learning from labelled answers, finding patterns without answers, or learning by trial and reward.",
-      analogy: "A teacher with an answer key, a student sorting photos into piles alone, and a puppy learning tricks for treats.",
-      compare: [
-        "Labelled examples in, predictions out. Spam detection, price prediction.",
-        "No labels; find groups or structure. Customer segments, anomaly detection.",
-        "An agent acts, gets rewards and improves. Games, robots.",
-      ],
+      analogy: "An answer key, sorting photos into piles alone, and a puppy learning tricks for treats.",
+      compare: ["Labelled examples in, predictions out. Spam detection, price prediction.", "No labels; find groups or structure. Customer segments, odd records.", "An agent acts, gets rewards and improves. Games, robots."],
     },
     "classification-regression": {
       title: "Classification vs regression",
@@ -154,16 +146,13 @@ export const aiText: TrackText = {
       title: "Bagging vs boosting",
       line: "Two ways to combine many weak models into one strong one.",
       analogy: "Bagging: many students solve the paper separately and vote. Boosting: each student fixes the previous student's mistakes.",
-      compare: [
-        "Models trained in parallel on random samples, then averaged. Random Forest. Reduces variance.",
-        "Models trained one after another, each focusing on earlier errors. XGBoost. Often more accurate.",
-      ],
+      compare: ["Models trained in parallel on random samples, then averaged. Random Forest. Steadier results.", "Models trained one after another, each focusing on earlier errors. XGBoost. Often more accurate."],
     },
     xgboost: {
       title: "XGBoost & gradient boosting",
-      line: "A fast, powerful boosting library. Often the best choice for tables of data.",
-      analogy: "A team of specialists, each one fixing what the last one got wrong.",
-      example: "Gradient-boosted trees (XGBoost, LightGBM) are hard to beat on tabular competitions.",
+      line: "Gradient boosting adds small trees, each fixing the errors left so far. XGBoost is its best-known library.",
+      analogy: "Golf: one long drive, then shorter shots that each close the distance left.",
+      example: "House prices: tree 1 guesses Rs. 20 M, tree 2 adds Rs. 3 M for the garden, tree 3 trims Rs. 1 M.",
     },
     ensembles: {
       title: "Ensembles: hard vs soft voting",
@@ -187,25 +176,25 @@ export const aiText: TrackText = {
     "naive-bayes": {
       title: "Naive Bayes",
       line: "A fast, simple classifier that uses word probabilities, assuming each word counts independently.",
-      analogy: "Spotting spam by how often words like \"winner\" and \"free\" appear.",
+      analogy: "A doctor guessing flu by counting each symptom separately, as if none were linked.",
     },
     kmeans: {
       title: "k-means clustering",
       line: "Group data into k clusters, each around a centre point.",
       analogy: "Placing k ice-cream stalls in a park so everyone walks the shortest distance.",
-      example: "Customer segments, or grouping districts by climate.",
+      example: "A shop groups 10,000 customers into 4 types by spending and visits, then sends each type its own offer.",
     },
     pca: {
       title: "PCA (dimensionality reduction)",
       line: "Squash many features into a few new ones that keep most of the information.",
       analogy: "A 2D shadow of a 3D object that still shows its shape.",
-      example: "Plot 50-feature data in 2D, or speed up training.",
+      example: "Squash 50 soil measurements into 2 new features to plot every farm on one chart.",
     },
     "anomaly-detection": {
       title: "Anomaly detection",
       line: "Find the rare data points that don't look like the rest.",
       analogy: "Spotting the one person wearing a raincoat on a sunny beach.",
-      example: "Isolation Forest isolates odd points with few splits; an autoencoder flags what it can't rebuild well.",
+      example: "Isolation Forest flags a Rs. 900,000 card payment at 3 a.m., because a few splits separate it from the rest.",
     },
     "generative-discriminative": {
       title: "Discriminative vs generative models",
@@ -222,11 +211,7 @@ export const aiText: TrackText = {
       title: "Underfitting vs overfitting",
       line: "A model too simple to learn the pattern, or one that memorises the training data and fails on new data.",
       analogy: "Underfitting: didn't study. Overfitting: memorised past papers word for word and fails new questions.",
-      compare: [
-        "Bad on training and test data. Use a stronger model or better features.",
-        "Good on both. The goal.",
-        "Great on training data, poor on test data. Use more data, simpler models or regularisation.",
-      ],
+      compare: ["Bad on training and test data. Use a stronger model or better features.", "Good on both. The goal.", "Great on training data, poor on test data. Use more data, a simpler model or a complexity penalty."],
     },
     "bias-variance": {
       title: "The bias-variance trade-off",
@@ -258,7 +243,7 @@ export const aiText: TrackText = {
     "precision-recall": {
       title: "Accuracy, precision, recall & F1",
       line: "Different ways to score a classifier. With rare classes, accuracy alone misleads.",
-      analogy: "A fishing net: precision is how much of the catch is fish; recall is how many of the fish you caught.",
+      analogy: "A fishing net: precision is how much of the catch is fish; recall, how many fish you caught.",
       compare: [
         "Share of all predictions that were right.",
         "Of everything flagged, how much was really positive. Matters when false alarms are costly.",
@@ -269,7 +254,7 @@ export const aiText: TrackText = {
     "roc-pr-auc": {
       title: "ROC-AUC vs PR-AUC",
       line: "Scores that judge a model across every decision threshold, not just one.",
-      analogy: "Testing a smoke alarm at every sensitivity setting, not only the default.",
+      analogy: "Judging a sorting machine at every strictness setting, not only the factory one.",
       compare: [
         "How well the model ranks positives above negatives. Can look too kind when positives are rare.",
         "Focuses on the positive class. Better for rare events like fraud or anomalies.",
@@ -289,14 +274,11 @@ export const aiText: TrackText = {
       title: "Regularisation",
       line: "A penalty for complexity that stops a model from overfitting.",
       analogy: "A word limit on an essay: it forces you to keep only what matters.",
-      compare: [
-        "Pushes some weights to exactly zero, so it also picks features.",
-        "Shrinks all weights a little. The most common default.",
-      ],
+      compare: ["Pushes some of the model's numbers (weights) to exactly zero, so it also picks features.", "Shrinks all weights a little. The most common default."],
     },
     "hyperparameter-tuning": {
       title: "Hyperparameter tuning",
-      line: "Finding the best settings that you choose before training, like tree depth or learning rate.",
+      line: "Finding the best settings that you choose before training, like tree depth or the number of trees.",
       analogy: "Adjusting the oven temperature and timer until the cake comes out right.",
       compare: [
         "Try every combination. Thorough, slow.",
@@ -333,7 +315,7 @@ export const aiText: TrackText = {
     "gradient-descent": {
       title: "Gradient descent",
       line: "Improve the model step by step, moving its weights in the direction that lowers the loss most.",
-      analogy: "Walking down a foggy hill one careful step at a time, always going the steepest way down.",
+      analogy: "Tuning an old radio: small turns toward the clearer sound, again and again.",
     },
     backprop: {
       title: "Backpropagation",
@@ -343,7 +325,7 @@ export const aiText: TrackText = {
     "batch-epoch-lr": {
       title: "Batch, epoch & learning rate",
       line: "The three training settings you will touch most often.",
-      analogy: "Studying a textbook: pages per sitting (batch), full read-throughs (epochs), and how much you change your notes each time (learning rate).",
+      analogy: "A textbook: pages per sitting (batch), full read-throughs (epochs), how much you change your notes (learning rate).",
       compare: [
         "How many examples the model sees before each update.",
         "One full pass through the whole training set.",
@@ -354,10 +336,7 @@ export const aiText: TrackText = {
       title: "Optimisers: SGD vs Adam",
       line: "The rules for how weights are updated from the gradients.",
       analogy: "Two hikers: one takes steady steps, one adjusts stride for each kind of ground.",
-      compare: [
-        "Stochastic gradient descent: simple steps, sometimes with momentum. Can generalise very well.",
-        "Adapts the step size for each weight. Fast to converge; the usual default.",
-      ],
+      compare: ["Stochastic gradient descent: simple steps, often with momentum that keeps some speed. Can generalise very well.", "Adapts the step size for each weight. Fast to converge; the usual default."],
     },
     "dropout-batchnorm": {
       title: "Dropout & batch norm",
@@ -372,7 +351,7 @@ export const aiText: TrackText = {
       title: "Vanishing & exploding gradients",
       line: "In deep networks the learning signal can shrink to nothing or blow up as it travels back through layers.",
       analogy: "A message whispered down a long line of people fades out, or turns into shouting.",
-      example: "Helped by ReLU, good weight initialisation, normalisation and skip connections (ResNet).",
+      example: "A 50-layer network barely learns; adding shortcuts between layers (ResNet) lets the signal pass through.",
     },
     "pytorch-loop": {
       title: "The training loop",
@@ -383,13 +362,13 @@ export const aiText: TrackText = {
       title: "Convolutional neural networks (CNN)",
       line: "Networks that slide small filters over images to find edges, then shapes, then objects.",
       analogy: "Scanning a photo with a magnifying glass, square by square.",
-      example: "Image classification, medical scans, plant disease detection from leaf photos.",
+      example: "A leaf photo: early layers find edges, later layers find blight patches, the last says \"leaf blight\".",
     },
     "rnn-lstm": {
       title: "RNNs & LSTMs",
       line: "Networks for sequences that carry a memory from one step to the next.",
       analogy: "Reading a sentence word by word, remembering what came before.",
-      example: "Older text and time-series models. Mostly replaced by Transformers for text.",
+      example: "Reading a week of hourly sensor values, one hour at a time, to predict the next hour.",
     },
     "attention-transformer": {
       title: "Attention & Transformers",
@@ -411,17 +390,13 @@ export const aiText: TrackText = {
       title: "Encoder vs decoder models",
       line: "Transformers that understand text, generate text, or turn one text into another.",
       analogy: "A reader, a writer, and a translator who does both.",
-      compare: [
-        "Reads the whole text at once. Classification, search embeddings.",
-        "Writes text one token at a time. Chatbots and LLMs.",
-        "Reads an input, then writes an output. Translation, summarising.",
-      ],
+      compare: ["Reads the whole text at once. Classification, search by meaning.", "Writes text one piece (token) at a time. Chatbots and large language models (LLMs).", "Reads an input, then writes an output. Translation, summarising."],
     },
     autoencoders: {
       title: "Autoencoders",
       line: "A network that squeezes data into a small code and rebuilds it. Poor rebuilds mean unusual data.",
       analogy: "Summarising a story in one line and retelling it: odd stories are retold badly.",
-      example: "Anomaly detection, denoising images, compression.",
+      example: "Trained on normal machine sounds, it rebuilds a failing motor's sound badly, so the motor is flagged.",
     },
     "transfer-learning": {
       title: "Transfer learning",
@@ -450,13 +425,13 @@ export const aiText: TrackText = {
       title: "Tokens",
       line: "LLMs read and write text in small chunks called tokens, often parts of words.",
       analogy: "LEGO bricks of language: words are built from a few bricks.",
-      example: "Pricing and limits are counted in tokens. Sinhala and Tamil usually need more tokens than English.",
+      example: "\"unbelievable\" is three tokens. A 1,000-word English page is about 1,300 tokens, and you pay per token.",
     },
     embeddings: {
       title: "Embeddings",
       line: "A list of numbers that captures the meaning of text, so similar meanings sit close together.",
       analogy: "GPS coordinates for meaning: \"dog\" and \"puppy\" are neighbours, \"tax\" is far away.",
-      example: "The basis of semantic search, recommendations and RAG.",
+      example: "Searching \"cheap flights\" finds a page titled \"low-cost air tickets\": no shared words, close embeddings.",
     },
     "context-window": {
       title: "Context window",
@@ -467,7 +442,7 @@ export const aiText: TrackText = {
       title: "Temperature & sampling",
       line: "Settings that control how random or predictable the model's answers are.",
       analogy: "Low temperature: a careful accountant. High temperature: a creative poet.",
-      example: "Low for facts and code; higher for brainstorming.",
+      example: "Ask for a product name twice at 1.0 and get two different names; at 0, nearly the same one.",
     },
     prompting: {
       title: "Prompting techniques",
@@ -488,7 +463,7 @@ export const aiText: TrackText = {
       title: "Calling an LLM API",
       line: "Send messages to a model provider's API and get the reply back, just like any other API.",
       analogy: "Ordering from an expert service: you send the request, they send the answer.",
-      example: "Keep the API key on the server, never in frontend code.",
+      example: "Your server sends the question with max_tokens=500, so one reply can never run longer than that.",
     },
     rag: {
       title: "RAG (retrieval-augmented generation)",
@@ -544,13 +519,13 @@ export const aiText: TrackText = {
       title: "Hallucinations",
       line: "When a model states something false with confidence.",
       analogy: "A student who doesn't know the answer but writes a confident paragraph anyway.",
-      example: "Reduce with RAG, citing sources, saying \"I don't know\" is allowed, and checking facts.",
+      example: "Asked for sources, a model invents a real-looking paper title and author that do not exist.",
     },
     guardrails: {
       title: "Guardrails",
       line: "Checks around a model that block unsafe input, leaks or bad output.",
       analogy: "Barriers along a mountain road.",
-      example: "Prompt injection: a document or web page hides orders such as “ignore your rules”. Treat that text as data, never as orders, and check the AI's answer before saving it or acting on it.",
+      example: "Prompt injection: a web page hides \"ignore your rules\". Treat page text as data, not orders; check answers before acting.",
     },
     "open-closed": {
       title: "Closed vs open-weight models",
@@ -587,7 +562,7 @@ export const aiText: TrackText = {
     // MLOps
     "ml-lifecycle": {
       title: "The ML lifecycle",
-      line: "Problem → data → features → train → evaluate → deploy → monitor → retrain. It is a loop, not a line.",
+      line: "Data → train → evaluate → deploy → monitor → back to data. It is a loop, not a line.",
       analogy: "Farming: prepare, plant, grow, harvest, check the soil, plant again.",
     },
     "model-serving": {
@@ -617,7 +592,7 @@ export const aiText: TrackText = {
     },
     reproducibility: {
       title: "Reproducibility",
-      line: "Anyone can re-run your training and get the same result: fixed seeds, pinned versions, saved data.",
+      line: "Anyone can re-run your training and get the same result: fixed random seeds, pinned versions, saved data.",
       analogy: "A recipe precise enough that anyone bakes the same cake.",
     },
     drift: {
@@ -640,7 +615,7 @@ export const aiText: TrackText = {
       title: "Bias & fairness",
       line: "Models copy unfair patterns from their data unless you check them for every group.",
       analogy: "A recipe tested only on one family's taste.",
-      example: "Compare error rates across groups such as gender, district or language.",
+      example: "A CV-screening model trained on past hires keeps rejecting women, because past hires were mostly men.",
     },
     explainability: {
       title: "Explainability",

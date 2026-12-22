@@ -3,7 +3,7 @@ import type { TrackText } from "../types";
 export const foundationsText: TrackText = {
   sections: {
     programming: { title: "Programming basics", intro: "The languages and ideas you will write every day." },
-    dsa: { title: "Data structures & algorithms", intro: "How to store data and solve problems fast. Every interview asks about these." },
+    dsa: { title: "Data structures & algorithms", intro: "How to store data and solve problems fast." },
     "clean-code": { title: "Clean code principles", intro: "Rules that keep code easy to read, change and trust." },
     "patterns-creational": { title: "Design patterns: creational", intro: "Proven recipes for making objects." },
     "patterns-structural": { title: "Design patterns: structural", intro: "Proven recipes for fitting objects together." },

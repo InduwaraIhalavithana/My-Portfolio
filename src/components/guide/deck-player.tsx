@@ -106,8 +106,6 @@ export function DeckPlayer({ lang, deck, number, text, topics, ui, next }: DeckP
         index={index - 1}
         total={deck.topics.length}
         ui={ui}
-        // AI slides get their pitfall items in phase 8 step 3; drop this check then.
-        pitfall={deck.track !== "ai"}
       />
     );
   } else if (index === total - 4) {

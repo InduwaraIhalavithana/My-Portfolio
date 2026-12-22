@@ -16,7 +16,7 @@ export const toolboxEn: Record<string, Toolbox> = {
   },
   dsa: {
     rows: [
-      { best: "Interview practice by topic", pick: "Preparing for coding interviews" },
+      { best: "Practice problems by topic", pick: "Sharpening your problem solving" },
       { best: "A structured problem roadmap", pick: "You don't know which problems to do next" },
       { best: "Animated algorithms", pick: "An idea won't click from text alone" },
       { best: "deque, Counter, defaultdict", pick: "You need fast queues or counting in Python" },
@@ -206,12 +206,12 @@ export const toolboxEn: Record<string, Toolbox> = {
   },
   "system-design": {
     rows: [
-      { best: "Quick hand-drawn diagrams", pick: "Interviews and whiteboarding" },
+      { best: "Quick hand-drawn diagrams", pick: "Sketching and whiteboarding" },
       { best: "Detailed free diagrams", pick: "Documented architecture" },
       { best: "CDN, DNS and protection", pick: "Speed and security for any site" },
       { best: "Caching and queues", pick: "Read-heavy or real-time systems" },
       { best: "Visual system design lessons", pick: "Learning design patterns at scale" },
-      { best: "Free design guide", pick: "Interview preparation" },
+      { best: "Free design guide", pick: "Learning how big systems work" },
     ],
     choose: ["Always draw before you build.", "Explain trade-offs, not just choices."],
   },
@@ -242,10 +242,10 @@ export const toolboxEn: Record<string, Toolbox> = {
       { best: "Strong gradient boosting", pick: "Top accuracy on tables" },
       { best: "Very fast boosting", pick: "Large tabular datasets" },
       { best: "Boosting with categories built in", pick: "Many text categories" },
-      { best: "Statistical models + reports", pick: "Explaining effects, p-values" },
-      { best: "Smart hyperparameter search", pick: "Tuning any model" },
+      { best: "Statistical models + reports", pick: "Explaining how each input affects the result" },
+      { best: "Smart search for the best settings", pick: "Tuning any model" },
     ],
-    choose: ["Baseline in scikit-learn, then try boosting.", "Compare on the same validation split."],
+    choose: ["Start simple in scikit-learn, then try boosting.", "Compare on the same validation split."],
   },
   evaluation: {
     rows: [
@@ -253,7 +253,7 @@ export const toolboxEn: Record<string, Toolbox> = {
       { best: "Automatic tuning", pick: "Searching settings efficiently" },
       { best: "Experiment dashboards", pick: "Comparing many runs" },
       { best: "Open-source tracking", pick: "Self-hosted experiment logs" },
-      { best: "Data and model reports", pick: "Checking drift and quality" },
+      { best: "Data and model reports", pick: "Checking data and model quality over time" },
     ],
     choose: ["Pick the metric before training.", "Log every run, even bad ones."],
   },
@@ -285,11 +285,11 @@ export const toolboxEn: Record<string, Toolbox> = {
       { best: "Tracking + model registry", pick: "Managing model versions" },
       { best: "Version data like Git", pick: "Datasets that change" },
       { best: "Package and serve models", pick: "Production model APIs" },
-      { best: "Schedule pipelines", pick: "Regular retraining and ETL" },
+      { best: "Schedule pipelines", pick: "Regular retraining and data jobs" },
       { best: "Monitor drift", pick: "Models running in production" },
       { best: "Same environment everywhere", pick: "Every deployed model" },
     ],
-    choose: ["Start with FastAPI + Docker + MLflow.", "Add orchestration when jobs multiply."],
+    choose: ["Start with FastAPI + Docker + MLflow.", "Add a scheduler like Prefect when jobs multiply."],
   },
   "responsible-ai": {
     rows: [

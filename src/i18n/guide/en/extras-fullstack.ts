@@ -173,7 +173,7 @@ export const fullstackExtras: TrackExtras = {
         "There's no single right answer, only explained choices.",
       ],
       quiz: [
-        { q: "The first step in a system design interview is to…", options: ["Draw microservices", "Clarify the requirements", "Pick a database", "Write code"], why: "You can't design well without knowing what is needed and at what scale." },
+        { q: "The first step in designing a system is to…", options: ["Draw microservices", "Clarify the requirements", "Pick a database", "Write code"], why: "You can't design well without knowing what is needed and at what scale." },
         { q: "1 million users × 10 requests a day is about how many per second?", options: ["≈120", "≈10", "≈10,000", "≈1 million"], why: "10 million ÷ 86,400 seconds ≈ 116." },
         { q: "A URL shortener gets far more reads than writes. The key trick is…", options: ["More writes", "WebSockets", "Bigger IDs", "Caching popular links"], why: "Popular links are served from memory, fast." },
       ],

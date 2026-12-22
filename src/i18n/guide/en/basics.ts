@@ -705,7 +705,7 @@ export const basicsText: TrackText = {
         "How many times each word appears. Word order is lost.",
         "Word count × how rare the word is everywhere else, so common words count less.",
       ],
-      use: ["Fast text baselines before deep learning", "Search and small classifiers"],
+      use: ["You need a fast text model before trying bigger ones", "Word order is lost: \"not good\" looks a lot like \"good\""],
     },
     "recommender-systems": {
       title: "Recommender systems",
@@ -716,25 +716,22 @@ export const basicsText: TrackText = {
         "Recommend items similar to ones you liked, using their features.",
         "Recommend what people with similar taste liked; it needs many users.",
       ],
-      use: ["Shops, music, videos and news", "Start simple: most popular items, then improve"],
+      use: ["Shops, music, videos and news", "New users and items have no history yet; fall back to popular items"],
     },
     "lightgbm-xgboost": {
       title: "XGBoost vs LightGBM",
       line: "Both build boosted trees. They differ in how they grow each tree and in speed on very big data.",
       analogy: "Two good bakeries: one careful and steady, one built for huge orders.",
       example: "With 50,000 rows both give a similar score. With 20 million rows, LightGBM often trains several times faster.",
-      compare: [
-        "Grows each tree level by level by default. Mature, steady and widely used: a safe first pick.",
-        "Grows the most useful leaf first, so it is often faster and lighter on huge tables. Can overfit small data.",
-      ],
-      use: ["Small or medium tables: either; very big tables: try LightGBM", "Compare them with cross-validation, not by reputation"],
+      compare: ["Grows each tree level by level by default. Mature, steady and widely used: a safe first pick.", "Grows the most useful leaf first, so it is often faster and lighter on huge tables. Can memorise small data."],
+      use: ["Picking a library: either for small tables, LightGBM for huge ones", "Choose by testing on your own data, not by reputation"],
     },
     "time-series-forecasting": {
       title: "Time series forecasting",
       line: "Predict future values from past ones. Lags are past values, seasons are repeating patterns, the horizon is how far ahead.",
       analogy: "Guessing this Friday's bus crowd from last Friday's and the time of year.",
       example: "To forecast next week's rice sales, use last week's sales (a lag) and the month (a season), and beat \"same as last week\".",
-      use: ["Sales, demand, energy and traffic planning", "First beat the simple \"same as last time\" forecast"],
+      use: ["Planning sales, demand, energy or traffic", "Holidays and sudden events break past patterns; add them as features"],
       labels: ["Past values", "Add lags + seasons", "Pick the horizon", "Train a model", "Beat the simple guess"],
     },
 
@@ -744,7 +741,7 @@ export const basicsText: TrackText = {
       line: "For time data, train on the past and test on the period just after, then move forward and repeat.",
       analogy: "Judging a weather forecaster only on days that had not happened yet.",
       example: "Train on January–June, test on July. Then train on January–July, test on August. Random folds would show the model the future.",
-      use: ["Every forecast: sales, prices, demand", "Never shuffle time data; normal k-fold leaks the future"],
+      use: ["Testing any forecast: sales, prices, demand", "One test month can be lucky; average several windows"],
       labels: ["Train: Jan–Jun", "Test: Jul", "Train: Jan–Jul", "Test: Aug", "Average the scores"],
     },
     uncertainty: {
@@ -759,13 +756,13 @@ export const basicsText: TrackText = {
       line: "Two things rising together does not mean one causes the other. A hidden third thing often drives both.",
       analogy: "Ice-cream sales and drownings both rise in summer; the heat drives both.",
       example: "Users who open the help page cancel more. The page isn't the cause: unhappy users open it. An A/B test finds causes.",
-      use: ["Before acting on any pattern in a chart or a model", "To prove a cause, change one thing at random and measure"],
+      use: ["Before acting on any pattern in a chart or a model", "Acting on a link alone can spend money fixing the wrong thing"],
     },
 
     // Deep learning
     "cv-tasks": {
       title: "Classification vs detection vs segmentation",
-      line: "Three questions you can ask about an image: what is it, where is each thing, and which exact pixels are it.",
+      line: "Three questions about an image: what is it, where is each thing, and which exact pixels are it.",
       analogy: "Naming the fruit in a bowl, pointing to each fruit, then colouring each fruit's outline.",
       example: "A farm app says \"leaf disease\", draws a box round each spot, then colours the sick area to measure it.",
       compare: [
@@ -773,18 +770,18 @@ export const basicsText: TrackText = {
         "A box and a label for every object. YOLO.",
         "A label for every pixel, giving exact shapes.",
       ],
-      use: ["Pick the simplest task that answers the question", "Start from a pretrained model"],
+      use: ["Choosing what to ask of an image: the simplest task that works", "Pixel labels for segmentation take far longer to make"],
     },
     "gans-diffusion": {
       title: "GANs & diffusion models",
       line: "Networks that create new images. GANs use two networks that compete; diffusion models remove noise step by step.",
-      analogy: "GAN: a forger and a detective improving each other. Diffusion: a sculptor slowly revealing a statue from rough stone.",
+      analogy: "GAN: a forger and a detective improving each other. Diffusion: a sculptor revealing a statue from rough stone.",
       example: "Today's text-to-image tools are mostly diffusion models: they start from random noise and clean it into a picture.",
       compare: [
         "A generator makes fakes and a discriminator spots them. Fast, but hard to train.",
         "Learns to remove noise. Slower, but steadier and higher quality.",
       ],
-      use: ["Images, audio and video generation", "Creating extra training data"],
+      use: ["Generating images, audio or video", "Outputs can copy training images or be used to deceive"],
     },
     "early-stopping-lr": {
       title: "Early stopping & learning-rate schedules",
@@ -840,7 +837,7 @@ export const basicsText: TrackText = {
         "Remove weights or whole parts that barely matter, then train a little more.",
         "Open Neural Network Exchange: one file that ONNX Runtime runs from many languages and devices.",
       ],
-      use: ["Phones, browsers and cheap servers; add quantisation for more", "Measure accuracy and speed after each step"],
+      use: ["Running on phones, browsers and cheap servers", "Each step can cost accuracy; measure after every one"],
     },
 
     // LLMs
@@ -849,7 +846,7 @@ export const basicsText: TrackText = {
       line: "Split documents into small pieces, find the likely ones fast, then let a better model reorder them.",
       analogy: "Tearing a book into index cards, pulling twenty likely cards, then reading them to keep the best five.",
       example: "A handbook is split into 500-word pieces. Search returns 20; a reranker keeps the 5 that answer the question.",
-      use: ["Any RAG system with long documents", "Measure answers with evals when you change chunk size"],
+      use: ["Any RAG system with long documents", "Chunks too small lose context; chunks too big add noise"],
       labels: ["Split into chunks", "Embed + store", "Find the top 20", "Rerank to top 5", "Send to the model"],
     },
     tokenizers: {
@@ -857,7 +854,7 @@ export const basicsText: TrackText = {
       line: "Byte-pair encoding (BPE) builds the token list by repeatedly merging the most common pair of pieces into one.",
       analogy: "Text-message shorthand: the phrases you type most get their own short codes.",
       example: "Start with letters. \"t\" + \"h\" is common, so \"th\" becomes a token, later \"the\". Rare words stay split into small pieces.",
-      use: ["Understanding token counts and odd spelling mistakes", "Each model has its own tokeniser; count with that model's tool"],
+      use: ["Token counts or spelling mistakes look odd", "Each model has its own tokeniser; count with that model's tool"],
       labels: ["Letters", "Merge t + h → th", "Merge th + e → the", "Repeat until the list is full"],
     },
     "mcp-parts": {
@@ -865,7 +862,7 @@ export const basicsText: TrackText = {
       line: "An MCP server offers tools, resources and prompts. The AI app's client connects to it locally or over HTTP.",
       analogy: "A restaurant: dishes you can order (tools), a pantry (resources) and set meals (prompts).",
       example: "A GitHub MCP server offers a create_issue tool, the repo's files as resources, and a \"review this pull request\" prompt.",
-      use: ["Building one connector that many AI apps can use", "stdio for tools on your own computer; HTTP for shared servers"],
+      use: ["Building one connector that many AI apps can use", "stdio works only on your own computer; shared servers need HTTP and sign-in"],
       table: {
         head: ["Part", "What it is"],
         rows: [
@@ -882,7 +879,7 @@ export const basicsText: TrackText = {
       line: "An MCP server can act for you, so install only trusted ones and give each the smallest rights it needs.",
       analogy: "Giving a cleaner a key: choose a trusted one, and give only the front-door key.",
       example: "Give the GitHub server a read-only token for one repo. If a poisoned issue tells the agent to delete code, it simply can't.",
-      use: ["Before adding any MCP server to an assistant", "Tool results are data, not orders; ask a person before sending, paying or deleting"],
+      use: ["Before adding any MCP server to an assistant", "A poisoned tool result can steer the agent; a person approves sending, paying or deleting"],
     },
     "llm-observability": {
       title: "LLM observability",

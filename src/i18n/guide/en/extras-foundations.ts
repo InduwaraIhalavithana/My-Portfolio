@@ -258,7 +258,7 @@ export const foundationsExtras: TrackExtras = {
     },
     sorting: {
       example: "Showing products from cheapest to most expensive.",
-      use: ["Use the language's built-in sort; it is fast and well tested", "Don't write your own sort for real work; know the speeds for interviews"],
+      use: ["Use the language's built-in sort; it is fast and well tested", "Don't write your own sort for real work; know the speeds to pick the right tool"],
       table: { head: ["Algorithm", "Speed", "Good for"], rows: [["Bubble", "O(n²)", "Learning only"], ["Merge", "O(n log n)", "Steady, predictable"], ["Quick", "O(n log n)", "Fastest in practice"]] },
     },
     "two-pointers": {
