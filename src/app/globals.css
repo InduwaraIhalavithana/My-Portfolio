@@ -7,7 +7,7 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  /* Sinhala and Tamil fonts come after the Latin ones, so each script uses its own font. */
+  /* Sinhala and Tamil fonts come last: one study guide slide shows words in both. */
   --font-sans: var(--font-geist-sans), var(--font-sinhala), var(--font-tamil), ui-sans-serif, sans-serif;
   --font-mono: var(--font-geist-mono), var(--font-sinhala), var(--font-tamil), ui-monospace, monospace;
   --font-heading: var(--font-display), var(--font-sinhala), var(--font-tamil), ui-sans-serif, sans-serif;
@@ -89,7 +89,7 @@
   --blob-opacity: 0.55;
 }
 
-/* Display type for section titles; Sinhala and Tamil glyphs are wider, so they get a smaller ceiling. */
+/* Display type for section titles. */
 @utility display-title {
   font-size: clamp(2.25rem, 5.4vw, 5rem);
   line-height: 1;
@@ -114,25 +114,9 @@
   h1, h2, h3 {
     @apply font-heading tracking-tight;
   }
-  /* Sinhala and Tamil need taller lines than Latin text, or vowel signs get clipped. */
-  html:lang(si) h1, html:lang(si) h2, html:lang(si) h3,
-  html:lang(ta) h1, html:lang(ta) h2, html:lang(ta) h3 {
-    line-height: 1.4;
-  }
-  /* Letter-spacing breaks up Sinhala and Tamil letter clusters, so those pages drop it. */
-  html:lang(si) *, html:lang(ta) * {
-    letter-spacing: normal !important;
-  }
   ::selection {
     @apply bg-primary/25;
   }
-}
-
-/* Unlayered, so it beats the display-title utility. */
-html:lang(si) .display-title,
-html:lang(ta) .display-title {
-  font-size: clamp(1.5rem, 3.9vw, 3.5rem);
-  overflow-wrap: break-word;
 }
 
 /* ---- Motion layer (design A "Aurora"). Everything here is switched off under prefers-reduced-motion. ---- */
@@ -255,16 +239,7 @@ html:lang(ta) .display-title {
   transition: transform 0.25s ease-out;
 }
 
-/* Role line that changes phrase (used in Sinhala and Tamil; English types instead). */
-.phrase-in {
-  animation: phrase-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-@keyframes phrase-in {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-}
+/* Blinking cursor of the typed role line. */
 .caret {
   animation: caret 0.9s steps(1) infinite;
 }
@@ -278,7 +253,6 @@ html:lang(ta) .display-title {
   .aurora i,
   .morph,
   .bob,
-  .phrase-in,
   .caret {
     animation: none;
   }

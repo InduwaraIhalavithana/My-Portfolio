@@ -1,11 +1,10 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { guideSections, roleIds, topicCount } from "@/data/guide";
-import { guideLocale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import { Button } from "@/components/ui/button";
 
-// A sample of topic names; they are technical terms, so they stay the same in every language.
+// A sample of topic names.
 const sampleTopics = [
   "Big-O",
   "SOLID",
@@ -46,7 +45,7 @@ export function GuideTeaser({ dict }: { dict: Dictionary }) {
               variant="secondary"
               className="mt-10 h-auto min-h-12 max-w-full py-2 whitespace-normal"
             >
-              <Link href={`/${guideLocale}/guide`} hrefLang={guideLocale}>
+              <Link href="/guide">
                 {t.cta}
                 <ArrowRight />
               </Link>

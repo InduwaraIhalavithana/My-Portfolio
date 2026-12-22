@@ -11,7 +11,6 @@ import { deckStyle, fill } from "./guide-style";
 import { CoverSlide, FinishSlide, QuizSlide, RecapSlide, ToolboxSlide, TopicSlide } from "./slides";
 
 type DeckPlayerProps = {
-  lang: string;
   deck: GuideSection;
   number: number;
   text: SectionText;
@@ -21,7 +20,7 @@ type DeckPlayerProps = {
 };
 
 // Slide order: cover, one slide per topic, toolbox, recap, knowledge check, finish.
-export function DeckPlayer({ lang, deck, number, text, topics, ui, next }: DeckPlayerProps) {
+export function DeckPlayer({ deck, number, text, topics, ui, next }: DeckPlayerProps) {
   const total = deck.topics.length + 5;
   const [[index, dir], setState] = useState<[number, number]>([0, 0]);
   const [outline, setOutline] = useState(false);
@@ -115,7 +114,7 @@ export function DeckPlayer({ lang, deck, number, text, topics, ui, next }: DeckP
   } else if (index === total - 2) {
     slide = <QuizSlide deck={deck} text={text} ui={ui} onSkip={() => go(total - 1)} />;
   } else {
-    slide = <FinishSlide deck={deck} ui={ui} lang={lang} next={next} />;
+    slide = <FinishSlide deck={deck} ui={ui} next={next} />;
   }
 
   return (
@@ -132,7 +131,7 @@ export function DeckPlayer({ lang, deck, number, text, topics, ui, next }: DeckP
         </div>
         <div className="container-page flex h-12 items-center justify-between gap-2">
           <Link
-            href={`/${lang}/guide#decks`}
+            href="/guide#decks"
             aria-label={ui.allDecks}
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-muted-foreground hover:text-foreground"
           >

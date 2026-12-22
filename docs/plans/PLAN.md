@@ -2,7 +2,7 @@
 
 Personal portfolio site for **Induwara Ihalavithana**. Repo: https://github.com/InduwaraIhalavithana/My-Portfolio
 
-**Status (2026-12-17):** Live at https://induwara-ihalavithana.vercel.app since 2026-10-24; every push to `main` redeploys on Vercel. The site is in English, Sinhala and Tamil (/en, /si, /ta) with hero, projects (cover thumbnails, demo links and a case-study page each), labs, skills, research (poster), about, contact and CV download; dark/light; phone layout. It also has a free study guide (31 slide decks) at /guide. The CV PDF is built from cv/cv.html. CI runs lint, typecheck, tests and build on every push. Not built: the Journey timeline, a contact form, Playwright and Lighthouse checks. The sections below are the original plan (October 2026) and are kept for reference only; they are out of date where they mention screenshot slideshows. Current facts: README.md.
+**Status (2026-12-22):** Live at https://induwara-ihalavithana.vercel.app since 2026-10-24; every push to `main` redeploys on Vercel. The site is in English (old /en, /si and /ta links redirect) with hero, projects (cover thumbnails, demo links and a case-study page each), labs, skills, research (poster), about, contact and CV download; dark/light; phone layout. It also has a free study guide (26 slide decks) at /guide. The CV PDF is built from cv/cv.html. CI runs lint, typecheck, tests and build on every push. Not built: the Journey timeline, a contact form, Playwright and Lighthouse checks. The sections below are the original plan (October 2026) and are kept for reference only; they are out of date where they mention screenshot slideshows. Current facts: README.md.
 
 ## 1. Goal
 

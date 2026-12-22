@@ -1,14 +1,13 @@
 import Link from "next/link";
 import { ArrowRight, Check, Play } from "lucide-react";
 import { labs } from "@/data/labs";
-import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import { GitHubIcon } from "@/components/brand-icons";
 import { ProjectSlideshow } from "@/components/project-slideshow";
 import { SectionHeading } from "@/components/section-heading";
 import { Button } from "@/components/ui/button";
 
-export function Labs({ dict, lang }: { dict: Dictionary; lang: Locale }) {
+export function Labs({ dict }: { dict: Dictionary }) {
   const t = dict.labs;
 
   return (
@@ -20,7 +19,7 @@ export function Labs({ dict, lang }: { dict: Dictionary; lang: Locale }) {
           {labs.map((lab) => {
             const text = t.items[lab.slug];
             return (
-              // min-w-0 lets long Sinhala or Tamil words wrap instead of widening the grid.
+              // min-w-0 lets long words wrap instead of widening the grid.
               <article
                 key={lab.slug}
                 className="grid grid-cols-1 gap-8 break-words lg:grid-cols-12 lg:gap-12 [&>*]:min-w-0"
@@ -60,7 +59,7 @@ export function Labs({ dict, lang }: { dict: Dictionary; lang: Locale }) {
 
                   <div className="mt-auto flex flex-wrap gap-2 pt-6">
                     <Button asChild>
-                      <Link href={`/${lang}/labs/${lab.slug}`} aria-label={`${t.fullStory}: ${lab.name}`}>
+                      <Link href={`/labs/${lab.slug}`} aria-label={`${t.fullStory}: ${lab.name}`}>
                         {t.fullStory} <ArrowRight />
                       </Link>
                     </Button>

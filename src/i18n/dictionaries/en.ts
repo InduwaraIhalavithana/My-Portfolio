@@ -1,4 +1,4 @@
-// English strings. This file defines the shape every other language must match.
+// Every word on the site, except the case studies and the study guide, which have their own files.
 export const en = {
   meta: {
     description:
@@ -16,7 +16,6 @@ export const en = {
     toggleTheme: "Toggle dark mode",
     openMenu: "Open menu",
     closeMenu: "Close menu",
-    language: "Language",
     sections: "Sections",
     guide: "Study",
   },
@@ -161,8 +160,6 @@ export const en = {
     showSlide: "Show slide",
     items: {
       "pharma-supply-chain": {
-        // The paper's title stays in English everywhere; other languages add a translation under it.
-        translatedTitle: "",
         status: "Ongoing",
         venue: "Final-year research project",
         affiliation: "Department of Computer Science and Informatics, Uva Wellassa University",
@@ -239,11 +236,4 @@ export const en = {
   },
 };
 
-// Widened so other languages can use any string, not just the English literal.
-type Widen<T> = T extends string
-  ? string
-  : T extends readonly (infer U)[]
-    ? Widen<U>[]
-    : { [K in keyof T]: Widen<T[K]> };
-
-export type Dictionary = Widen<typeof en>;
+export type Dictionary = typeof en;

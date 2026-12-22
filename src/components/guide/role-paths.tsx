@@ -6,13 +6,12 @@ import { SectionHeading } from "@/components/section-heading";
 const roleIcon: Record<RoleId, LucideIcon> = { fullstack: Layers, ai: Bot, ml: LineChart, dl: Brain };
 
 type RolePathsProps = {
-  lang: string;
   paths: GuideText["paths"];
   sections: GuideText["sections"];
 };
 
 // The four roles, what each one does, and the order to learn the guide's sections in.
-export function RolePaths({ lang, paths, sections }: RolePathsProps) {
+export function RolePaths({ paths, sections }: RolePathsProps) {
   return (
     <section id="paths" className="scroll-mt-20 py-20 lg:py-28">
       <div className="container-page">
@@ -46,7 +45,7 @@ export function RolePaths({ lang, paths, sections }: RolePathsProps) {
                   {rolePaths[id].map((sectionId, n) => (
                     <li key={sectionId} className="flex min-w-0 max-w-full items-center">
                       <a
-                        href={`/${lang}/guide/${sectionId}`}
+                        href={`/guide/${sectionId}`}
                         className="inline-flex max-w-full items-center gap-1.5 rounded-full border bg-background/60 px-3 py-1.5 text-xs font-medium transition-colors hover:border-primary"
                       >
                         <span className="grid size-4 shrink-0 place-items-center rounded-sm bg-primary font-mono text-[0.6rem] font-bold text-primary-foreground">

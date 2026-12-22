@@ -5,31 +5,24 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import { sectionIds, site } from "@/data/site";
-import { guideLocale, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import { GitHubIcon } from "@/components/brand-icons";
-import { LanguageSwitcher } from "@/components/language-switcher";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 
 type SiteHeaderProps = {
-  lang: Locale;
   nav: Dictionary["nav"];
   /** Which page the header sits on; section links point back to the home page from the others. */
   page?: "home" | "guide" | "case-study";
-  /** Path after the language segment, kept when switching language. The English-only guide switches to the home page. */
-  path?: string;
 };
 
-export function SiteHeader({ lang, nav, page = "home", path }: SiteHeaderProps) {
-  const sectionHref = (id: string) => (page === "home" ? `#${id}` : `/${lang}#${id}`);
-  // The study guide is English only, so every language links to the English guide.
-  const guideHref = `/${guideLocale}/guide`;
+export function SiteHeader({ nav, page = "home" }: SiteHeaderProps) {
+  const sectionHref = (id: string) => (page === "home" ? `#${id}` : `/#${id}`);
   // Section links, with the study guide page right after Research.
   const links = sectionIds.flatMap((id) => {
     const section = { key: id, href: sectionHref(id), label: nav[id], current: false };
     if (id !== "research") return [section];
-    return [section, { key: "guide", href: guideHref, label: nav.guide, current: page === "guide" }];
+    return [section, { key: "guide", href: "/guide", label: nav.guide, current: page === "guide" }];
   });
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("");
@@ -62,7 +55,7 @@ export function SiteHeader({ lang, nav, page = "home", path }: SiteHeaderProps) 
       <div className="pointer-events-none absolute inset-x-0 top-3 flex justify-center px-3 sm:top-4">
         <div className="pointer-events-auto relative flex w-full max-w-xl items-center justify-between gap-1 rounded-full border bg-card/85 py-1.5 pr-1.5 pl-5 shadow-lg backdrop-blur-xl xl:w-auto xl:max-w-none">
           <a
-            href={page === "home" ? "#top" : `/${lang}`}
+            href={page === "home" ? "#top" : "/"}
             className="mr-2 font-heading text-lg font-bold tracking-tight whitespace-nowrap"
           >
             {site.shortName}
@@ -88,7 +81,6 @@ export function SiteHeader({ lang, nav, page = "home", path }: SiteHeaderProps) 
           </nav>
 
           <div className="flex items-center gap-0.5">
-            <LanguageSwitcher lang={lang} label={nav.language} path={page === "guide" ? "" : (path ?? "")} />
             <Button variant="ghost" size="icon" asChild className="hidden rounded-full sm:inline-flex">
               <a href={site.links.github} target="_blank" rel="noreferrer" aria-label={nav.githubProfile}>
                 <GitHubIcon className="size-5" />

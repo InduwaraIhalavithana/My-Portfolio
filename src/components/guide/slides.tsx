@@ -521,12 +521,10 @@ export function QuizSlide({
 export function FinishSlide({
   deck,
   ui,
-  lang,
   next,
 }: {
   deck: GuideSection;
   ui: UI;
-  lang: string;
   next?: { id: string; title: string; emoji: string };
 }) {
   const s = deckStyle[deck.color];
@@ -562,7 +560,7 @@ export function FinishSlide({
       <Rise i={4} className="mt-6 flex flex-wrap justify-center gap-3">
         {next && (
           <Link
-            href={`/${lang}/guide/${next.id}`}
+            href={`/guide/${next.id}`}
             className={cn(
               "inline-flex items-center gap-2 rounded-md px-5 py-2.5 font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5",
               s.bg,
@@ -573,7 +571,7 @@ export function FinishSlide({
           </Link>
         )}
         <Link
-          href={`/${lang}/guide#decks`}
+          href="/guide#decks"
           className="inline-flex items-center gap-2 rounded-md border px-5 py-2.5 font-semibold hover:bg-accent"
         >
           {ui.allDecks}

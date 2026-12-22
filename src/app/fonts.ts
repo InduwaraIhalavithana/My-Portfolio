@@ -8,9 +8,10 @@ const display = Bricolage_Grotesque({
   subsets: ["latin", "latin-ext"],
   axes: ["opsz", "wdth"],
 });
-// Latin fonts have no Sinhala or Tamil glyphs; these fill in, and are only downloaded when used.
+// Only for the study guide slide on translation (React deck), whose example shows Sinhala and Tamil words.
+// Browsers download them only when those letters are on screen.
 const sinhala = Noto_Sans_Sinhala({ variable: "--font-sinhala", subsets: ["sinhala"], preload: false });
 const tamil = Noto_Sans_Tamil({ variable: "--font-tamil", subsets: ["tamil"], preload: false });
 
-// Class names that put every font variable on <html>; shared by the layout and the global 404 page.
+// Class names that put every font variable on <html>.
 export const fontClasses = [geistSans, geistMono, display, sinhala, tamil].map((f) => f.variable).join(" ");

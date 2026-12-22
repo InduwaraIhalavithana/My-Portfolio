@@ -1,46 +1,43 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { deckNumber, findDeck, guideSections, nextDeckOf } from "@/data/guide";
-import { guideLocale } from "@/i18n/config";
-import { getDictionary } from "@/i18n/dictionaries";
+import { en as dict } from "@/i18n/dictionaries/en";
 import { getGuideText } from "@/i18n/guide";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { DeckPlayer } from "@/components/guide/deck-player";
 
 export function generateStaticParams() {
-  return guideSections.map((s) => ({ lang: guideLocale, deck: s.id }));
+  return guideSections.map((s) => ({ deck: s.id }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/[lang]/guide/[deck]">): Promise<Metadata> {
-  const { lang, deck } = await params;
-  if (lang !== guideLocale || !findDeck(deck)) return {};
+export async function generateMetadata({ params }: PageProps<"/guide/[deck]">): Promise<Metadata> {
+  const { deck } = await params;
+  if (!findDeck(deck)) return {};
   const g = await getGuideText();
   const s = g.sections[deck];
   return {
     title: `${s.title} · ${g.meta.title}`,
     description: s.intro,
-    alternates: { canonical: `/${lang}/guide/${deck}` },
-    openGraph: { type: "website", title: s.title, description: s.intro, url: `/${lang}/guide/${deck}` },
+    alternates: { canonical: `/guide/${deck}` },
+    openGraph: { type: "website", title: s.title, description: s.intro, url: `/guide/${deck}` },
   };
 }
 
-export default async function DeckPage({ params }: PageProps<"/[lang]/guide/[deck]">) {
-  const { lang, deck: deckId } = await params;
+export default async function DeckPage({ params }: PageProps<"/guide/[deck]">) {
+  const { deck: deckId } = await params;
   const deck = findDeck(deckId);
-  // English only; the proxy sends /si/guide/… and /ta/guide/… here.
-  if (lang !== guideLocale || !deck) notFound();
-  const [dict, g] = await Promise.all([getDictionary(lang), getGuideText()]);
+  if (!deck) notFound();
+  const g = await getGuideText();
   // Only this deck's words go to the browser.
   const topics = Object.fromEntries(deck.topics.map((t) => [t.id, g.topics[t.id]]));
   const next = nextDeckOf(deck.id);
 
   return (
     <>
-      <SiteHeader lang={lang} nav={dict.nav} page="guide" />
+      <SiteHeader nav={dict.nav} page="guide" />
       <main className="flex-1 pt-20">
         <DeckPlayer
-          lang={lang}
           deck={deck}
           number={deckNumber[deck.id]}
           text={g.sections[deck.id]}

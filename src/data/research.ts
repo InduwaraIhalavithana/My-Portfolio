@@ -4,7 +4,7 @@ export type ResearchSlug = keyof Dictionary["research"]["items"];
 
 export type ResearchItem = {
   slug: ResearchSlug;
-  // Official English title, shown in every language.
+  // Official title.
   title: string;
   authors: string[];
   supervisor: string;

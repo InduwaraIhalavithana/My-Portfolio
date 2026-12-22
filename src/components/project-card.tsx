@@ -2,19 +2,17 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check, Play } from "lucide-react";
 import type { Project } from "@/data/projects";
-import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import { GitHubIcon } from "@/components/brand-icons";
 import { Button } from "@/components/ui/button";
 
 type ProjectCardProps = {
   project: Project;
-  lang: Locale;
   labels: Dictionary["projects"];
 };
 
 // One card in the projects rail: the cover on top (it carries the colour), the facts below.
-export function ProjectCard({ project, lang, labels }: ProjectCardProps) {
+export function ProjectCard({ project, labels }: ProjectCardProps) {
   const text = labels.items[project.slug];
 
   return (
@@ -64,7 +62,7 @@ export function ProjectCard({ project, lang, labels }: ProjectCardProps) {
 
         <div className="mt-auto flex flex-wrap gap-2 pt-7">
           <Button size="lg" asChild className="rounded-full font-bold">
-            <Link href={`/${lang}/projects/${project.slug}`} aria-label={`${labels.fullStory}: ${project.name}`}>
+            <Link href={`/projects/${project.slug}`} aria-label={`${labels.fullStory}: ${project.name}`}>
               {labels.fullStory} <ArrowRight />
             </Link>
           </Button>

@@ -17,10 +17,8 @@ import type { ReactNode } from "react";
 import { caseStudies, shotsOf, type CaseStudy } from "@/data/case-studies";
 import { labs } from "@/data/labs";
 import { projects } from "@/data/projects";
-import { locales, type Locale } from "@/i18n/config";
-import { getCaseStudyText } from "@/i18n/case-studies";
-import { getDictionary } from "@/i18n/dictionaries";
-import type { Dictionary } from "@/i18n/dictionaries/en";
+import { caseEn as t } from "@/i18n/case-studies/en";
+import { en as dict } from "@/i18n/dictionaries/en";
 import { GitHubIcon } from "@/components/brand-icons";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -28,24 +26,21 @@ import { Button } from "@/components/ui/button";
 
 const pathOf = (c: CaseStudy) => `/${c.kind}/${c.slug}`;
 
-function introOf(dict: Dictionary, c: CaseStudy): { tagline: string; summary: string } {
+function introOf(c: CaseStudy): { tagline: string; summary: string } {
   const project = projects.find((p) => p.slug === c.slug);
   if (project) return dict.projects.items[project.slug];
   const lab = labs.find((l) => l.slug === c.slug)!;
   return dict.labs.items[lab.slug];
 }
 
-export async function caseStudyMetadata(lang: Locale, study: CaseStudy): Promise<Metadata> {
-  const { tagline, summary } = introOf(await getDictionary(lang), study);
+export function caseStudyMetadata(study: CaseStudy): Metadata {
+  const { tagline, summary } = introOf(study);
   const title = `${study.name}: ${tagline}`;
-  const url = `/${lang}${pathOf(study)}`;
+  const url = pathOf(study);
   return {
     title,
     description: summary,
-    alternates: {
-      canonical: url,
-      languages: Object.fromEntries(locales.map((l) => [l, `/${l}${pathOf(study)}`])),
-    },
+    alternates: { canonical: url },
     openGraph: { type: "website", title, description: summary, url, images: [study.cover] },
   };
 }
@@ -61,21 +56,20 @@ function Block({ id, icon, title, children }: { id: string; icon: ReactNode; tit
   );
 }
 
-export async function CaseStudyPage({ lang, study }: { lang: Locale; study: CaseStudy }) {
-  const [dict, t] = await Promise.all([getDictionary(lang), getCaseStudyText(lang)]);
-  const intro = introOf(dict, study);
+export function CaseStudyPage({ study }: { study: CaseStudy }) {
+  const intro = introOf(study);
   const text = t.items[study.slug];
   const next = caseStudies[(caseStudies.indexOf(study) + 1) % caseStudies.length];
 
   return (
     <>
-      <SiteHeader lang={lang} nav={dict.nav} page="case-study" path={pathOf(study)} />
-      {/* min-w-0 and break-words let long Sinhala or Tamil words wrap on phones. */}
+      <SiteHeader nav={dict.nav} page="case-study" />
+      {/* min-w-0 and break-words let long words wrap on phones. */}
       <main className="w-full flex-1 break-words [&_*]:min-w-0">
         <div>
           <div className="container-page pt-24 pb-6 lg:pb-10">
             <Link
-              href={`/${lang}#${study.kind}`}
+              href={`/#${study.kind}`}
               className="inline-flex items-center gap-1.5 rounded-full border bg-card/70 px-4 py-2.5 text-sm font-medium backdrop-blur-md hover:bg-card"
             >
               <ArrowLeft className="size-4 shrink-0" /> {t.back}
@@ -223,7 +217,7 @@ export async function CaseStudyPage({ lang, study }: { lang: Locale; study: Case
           </div>
 
           <Link
-            href={`/${lang}${pathOf(next)}`}
+            href={pathOf(next)}
             className="group reveal mt-20 flex items-center justify-between gap-4 rounded-[2rem] bg-primary p-6 text-primary-foreground transition-shadow duration-500 hover:shadow-2xl hover:shadow-primary/30 motion-reduce:transition-none sm:p-10"
           >
             <span>
