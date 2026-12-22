@@ -21,7 +21,7 @@ export const projects: Project[] = [
     slug: "smartagri",
     name: "SmartAgri",
     cover: "/projects/smartagri-cover.jpg",
-    demo: "https://lnkd.in/p/g42mwwTA",
+    demo: "https://lnkd.in/p/gjkBFh8F",
     stack: [
       "React",
       "TypeScript",
