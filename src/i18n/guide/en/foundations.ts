@@ -540,7 +540,7 @@ export const foundationsText: TrackText = {
       line: "Authentication checks who you are. Authorization checks what you are allowed to do.",
       analogy: "At an office: the guard checks your ID (who), your key card opens only some doors (what).",
       compare: [
-        "Who are you? Login, password, OTP.",
+        "Who are you? Login, password, one-time code.",
         "What may you do? Admin-only pages, editing only your own posts.",
       ],
     },
@@ -557,7 +557,7 @@ export const foundationsText: TrackText = {
       title: "OWASP Top 10",
       line: "A well-known list of the ten most common security risks in web apps.",
       analogy: "A list of the ten most common ways thieves break into houses.",
-      example: "Broken access control, injection, weak authentication, bad configuration.",
+      example: "Before launch, a team walks through the list and finds debug mode still on in production.",
     },
     "sql-injection": {
       title: "SQL injection",
@@ -568,19 +568,19 @@ export const foundationsText: TrackText = {
       title: "Cross-site scripting (XSS)",
       line: "An attacker gets their JavaScript to run on your page, in other users' browsers.",
       analogy: "Someone slips a fake notice onto the official notice board.",
-      example: "Fix: escape user text before showing it. React does this for you by default.",
+      example: "A review contains a <script> that steals logins; every visitor's browser runs it. Fix: escape text before showing it.",
     },
     csrf: {
       title: "CSRF",
       line: "A bad site tricks your browser into sending a request to a site where you are logged in.",
       analogy: "Someone gets you to sign a paper without reading it.",
-      example: "You are logged in to your bank; a hidden form on another site sends a transfer. A CSRF token makes the bank refuse it.",
+      example: "Logged in to your bank, you visit a bad site; its hidden form sends a transfer. A secret per-form value (CSRF token) stops it.",
     },
     secrets: {
       title: "Secrets management",
       line: "Keep passwords and API keys out of code and Git, and give each place only the keys it needs.",
       analogy: "Never write your ATM PIN on the card.",
-      example: "Use .env files (git-ignored) locally and the host's secret store in production.",
+      example: "A payment key leaks in a screenshot. The team replaces (rotates) it within minutes, and the old key stops working.",
     },
     "https-tls": {
       title: "HTTPS & TLS certificates",

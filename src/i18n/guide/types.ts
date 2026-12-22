@@ -57,6 +57,7 @@ export type GuideText = {
     analogy: string;
     example: string;
     useWhen: string;
+    watchOut: string;
     /** "{done} of {total} learned" */
     backToPortfolio: string;
     browseTopics: string;
