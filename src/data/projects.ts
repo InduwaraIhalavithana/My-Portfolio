@@ -51,7 +51,7 @@ export const projects: Project[] = [
     slug: "conferencehub",
     name: "ConferenceHub",
     cover: "/projects/conferencehub-v3-cover.png",
-    // v3 (2026-11): no demo video yet; the v2 video showed the old app.
+    demo: "https://lnkd.in/p/gj-ebwA3",
     stack: ["Next.js", "TypeScript", "GraphQL", "FastAPI", "MongoDB", "Redis", "GitHub Actions"],
     stats: ["3", "215", "3"],
     repo: "https://github.com/InduwaraIhalavithana/Conference-Manager",
