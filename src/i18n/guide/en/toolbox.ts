@@ -233,6 +233,8 @@ export const toolboxEn: Record<string, Toolbox> = {
       { best: "Notebooks for exploring", pick: "EDA and experiments" },
       { best: "Static charts", pick: "Reports and papers" },
       { best: "Interactive charts", pick: "Dashboards and exploring" },
+      { best: "Data warehouses in the cloud", pick: "SQL over millions of rows, shared by a team" },
+      { best: "Automatic data checks", pick: "New data arrives every day" },
     ],
     choose: ["pandas first; Polars or DuckDB when it gets slow.", "Move notebook code into scripts once it works."],
   },

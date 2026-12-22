@@ -695,6 +695,134 @@ export const basicsText: TrackText = {
       labels: ["Split users at random", "A sees old, B sees new", "Measure one number", "Check it isn't luck", "Keep the winner"],
     },
 
+    // Data
+    "oltp-olap": {
+      title: "App vs analysis databases",
+      line: "App databases (OLTP) handle many small reads and writes. Analysis databases (OLAP) add up millions of rows per question.",
+      analogy: "A shop's till rings up one sale at a time; the yearly accounts add up all of them.",
+      example: "Paying for one order changes one row in the app database. \"Sales per district over five years\" reads 50 million in the analysis one.",
+      compare: [
+        "Online transaction processing: a few rows at a time, thousands of times a second. PostgreSQL, MySQL.",
+        "Online analytical processing: few questions, each over huge numbers of rows. BigQuery, DuckDB.",
+      ],
+      use: ["Reports or training data need millions of rows", "A heavy report on the live app's database slows every customer; run it on a copy"],
+    },
+    "data-warehouses": {
+      title: "Warehouse, lake & lakehouse",
+      line: "Three places to keep a company's data for analysis: tidy tables, raw files, or both together.",
+      analogy: "Warehouse: a supermarket with labelled shelves. Lake: a storeroom of unopened boxes. Lakehouse: that storeroom with a catalogue.",
+      example: "Sales tables go to the warehouse for reports; a million crop photos go to the lake to train a model.",
+      compare: [
+        "Clean tables you question with SQL, the language of databases.",
+        "Any file, kept raw and cheap: photos, logs, CSVs. Often on Amazon S3.",
+        "Lake files that behave like tables: safe updates and SQL. Databricks is a well-known one.",
+      ],
+      use: ["Data from many apps must be analysed together", "A lake with no labels becomes a swamp: nobody can find or trust anything"],
+      table: {
+        head: ["Tool", "Job"],
+        rows: [
+          ["BigQuery, Snowflake", "Warehouses in the cloud"],
+          ["Spark", "Splits big jobs over many machines"],
+          ["dbt", "Builds clean tables with SQL"],
+        ],
+      },
+    },
+    "star-schema": {
+      title: "Star schema",
+      line: "A table layout: one big fact table of events, with small tables around it for who, what, where and when.",
+      analogy: "A receipt lists codes and amounts; the product list and shop list say what each code means.",
+      example: "The sales table holds 50 million rows of ids and amounts. JOIN matches each shop_id to its shop, giving sales per district.",
+      compare: [
+        "One row per event: ids, plus numbers to add up. Long, and grows every day.",
+        "One row per shop, product or day, with its details. Short, and changes slowly.",
+      ],
+      use: ["Adding up sales, visits or sensor readings by place, product or date", "Decide what one fact row means; mixing orders and daily totals counts money twice"],
+    },
+    "file-formats-partitioning": {
+      title: "CSV vs Parquet & partitions",
+      line: "Parquet files store data column by column, so queries read less. Partitions split files into folders, often by date.",
+      analogy: "A newspaper archive sorted by date: take out one day, then read only the sports page.",
+      example: "Average price in June: with CSV you read all 10 GB. With partitioned Parquet you read one folder and one column.",
+      compare: [
+        "Plain text, row by row. Opens anywhere, but big, slow, and forgets which columns are numbers or dates.",
+        "Compressed, column by column, and remembers types. Small and fast, but you need a tool to open it.",
+      ],
+      use: ["Tables too big or slow as CSV, usually filtered by date", "Splitting too finely makes thousands of tiny files, which is slower again"],
+    },
+    "etl-elt": {
+      title: "ETL vs ELT",
+      line: "A data pipeline moves data into a warehouse in steps: clean it on the way (ETL), or after loading (ELT).",
+      analogy: "Moving house: sort your things before the van comes (ETL), or move it all and sort there (ELT).",
+      example: "Shop orders contain phone numbers. ETL removes them before loading; ELT loads every order as it is, then builds a clean table.",
+      compare: [
+        "Extract, transform, load. Only clean data is stored, so private details can stay out.",
+        "Extract, load, transform. The raw data stays, so you can clean it again another way. Common in cloud warehouses.",
+      ],
+      use: ["Bringing data from several apps into one place", "ELT stores private details raw too: remove them first, or limit who can look"],
+      table: {
+        head: ["Step", "ETL", "ELT"],
+        rows: [
+          ["1", "Extract", "Extract"],
+          ["2", "Transform", "Load"],
+          ["3", "Load", "Transform"],
+        ],
+      },
+    },
+    "batch-streaming": {
+      title: "Batch vs streaming data",
+      line: "Process data in groups at set times, or handle each event (a click, a reading) as it arrives.",
+      analogy: "Batch: the postman brings everything once a day. Streaming: chat messages arrive the moment they are sent.",
+      example: "A water sensor: daily use is added up every night (batch), but a burst-pipe alarm must fire within seconds (streaming).",
+      compare: [
+        "Simple, cheap and easy to run again. Results are hours old. SQL or Spark.",
+        "Fresh in seconds, but always on and harder to fix. Kafka carries the events; Flink works on them.",
+      ],
+      use: ["Batch by default; streaming when a late answer is useless", "Streaming for a report people read once a day: more cost, no gain"],
+    },
+    "orchestration-dags": {
+      title: "Orchestration & DAGs",
+      line: "A DAG (directed acyclic graph) maps a pipeline's steps, with no loops. Airflow or Dagster runs them in order.",
+      analogy: "A building site manager: walls wait for the foundation, and painters wait for the walls.",
+      example: "\"Clean orders\" fails at 2 am. Airflow tries that step again, not the whole pipeline, and \"Build sales table\" waits until it works.",
+      use: ["Many steps that wait for each other, run every day", "One small nightly script needs only a timer, not Airflow"],
+      labels: ["Load orders", "Clean orders", "Build sales table", "Retrain model"],
+    },
+    "pipeline-idempotency": {
+      title: "Safe pipeline re-runs",
+      line: "Running the same day's pipeline twice leaves the same data as running it once. That is idempotency.",
+      analogy: "Rewriting today's page in a diary, instead of adding the same page again.",
+      example: "Monday's load stops halfway and runs again. Replacing Monday's rows gives the right total; adding them counts some sales twice.",
+      compare: [
+        "New rows are added on every run, so a second run doubles the day.",
+        "Delete that day's rows and insert them again, as one all-or-nothing step. Any number of runs ends the same.",
+      ],
+      use: ["Any pipeline that retries, or runs old days again", "Code that asks for \"today\" breaks old days; pass the date in"],
+    },
+    "data-validation": {
+      title: "Data validation",
+      line: "Automatic checks that stop a pipeline when new data looks wrong, before any model learns from it.",
+      analogy: "Airport security: every bag is scanned before boarding, and a bad one stops there.",
+      example: "A sensor update starts sending °F instead of °C. 86 is outside the 10–45 range, so the run stops before training.",
+      use: ["New data arrives often, with nobody looking at it", "Rules that are too strict stop good data; only warn about small problems"],
+      table: {
+        head: ["Check", "Example rule"],
+        rows: [
+          ["Not null", "Every row has a date"],
+          ["Unique", "No order id twice"],
+          ["In range", "Temperature is 10 to 45 °C"],
+          ["Fresh", "The newest row is from today"],
+        ],
+      },
+    },
+    "data-versioning": {
+      title: "Data versioning (DVC)",
+      line: "Save each dataset version, so you know which data trained which model. DVC does it beside Git (code history).",
+      analogy: "A library catalogue: Git keeps the small card, and the big book sits on a shelf elsewhere.",
+      example: "The model got worse in June. Go back to May's photos, compare, and find 3,000 blurry ones added since.",
+      use: ["The dataset changes while you keep retraining on it", "Old versions still hold deleted personal data; remove it there too"],
+      labels: ["Big dataset", "DVC stores the files", "Git saves a small pointer", "Go back to any version"],
+    },
+
     // Classic ML
     "bag-of-words-tfidf": {
       title: "Bag of words & TF-IDF",
