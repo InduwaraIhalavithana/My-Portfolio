@@ -32,7 +32,7 @@ export const fullstack: readonly GuideSection[] = [
     emoji: "⚛️",
     color: "conf",
     quiz: [3, 1, 0, 3, 0, 2, 2],
-    tools: ["Next.js", "React Router", "TanStack Query", "Zustand", "React Hook Form + Zod", "Vue / Svelte / Angular", "HTMX + Alpine.js"],
+    tools: ["Next.js", "React Router", "TanStack Query", "Zustand", "React Hook Form + Zod", "Vue / Svelte / Angular", "HTMX + Alpine.js", "Astro"],
     topics: [
       { id: "components-props", priority: "must", emoji: "🍪", visual: "tree", code: "function Price({ amount }) {\n  return <p>Rs. {amount}</p>;\n}\n\n<Price amount={250} />" },
       { id: "state-hooks", priority: "must", emoji: "🏏", visual: "cycle", code: "const [count, setCount] = useState(0);\n<button onClick={() =>\n  setCount(count + 1)}>\n  {count}\n</button>" },
@@ -57,7 +57,7 @@ export const fullstack: readonly GuideSection[] = [
     emoji: "🍳",
     color: "agri",
     quiz: [1, 2, 2, 0, 3, 1, 0, 3],
-    tools: ["FastAPI", "Django", "NestJS", "Express / Hono", "Spring Boot", "Go + Gin", "Strawberry GraphQL", "Celery / ARQ"],
+    tools: ["FastAPI", "Django", "NestJS", "Express / Fastify / Hono", "Spring Boot", "Go + Gin", "Strawberry GraphQL", "Celery / ARQ"],
     topics: [
       { id: "api-cli-mcp", priority: "must", emoji: "🪟", compare: ["API", "CLI", "MCP"] },
       { id: "http-methods-status", priority: "must", emoji: "🚦", visual: "table", compare: ["GET", "POST", "PUT / PATCH", "DELETE"] },
@@ -93,7 +93,7 @@ export const fullstack: readonly GuideSection[] = [
     emoji: "📚",
     color: "primary",
     quiz: [2, 2, 0, 1, 3, 1, 3, 0],
-    tools: ["PostgreSQL", "MySQL", "SQLite", "MongoDB", "Redis", "Prisma / Drizzle / SQLAlchemy", "PostGIS", "Beanie"],
+    tools: ["PostgreSQL", "MySQL / MariaDB", "SQLite", "MongoDB", "Redis", "Prisma / Drizzle / SQLAlchemy", "PostGIS", "Beanie"],
     topics: [
       { id: "sql-nosql", priority: "must", emoji: "🗃️", compare: ["SQL", "NoSQL"] },
       { id: "db-engines", priority: "should", emoji: "🚗", compare: ["PostgreSQL", "MySQL", "Oracle", "SQL Server"] },
@@ -159,7 +159,7 @@ export const fullstack: readonly GuideSection[] = [
     emoji: "🔑",
     color: "spark",
     quiz: [2, 0, 1, 1, 3],
-    tools: ["Auth.js", "Clerk", "Auth0", "Supabase Auth", "Keycloak", "Firebase Auth", "django-allauth"],
+    tools: ["Auth.js", "Better Auth", "Clerk", "Auth0", "Supabase Auth", "Keycloak", "Firebase Auth", "django-allauth"],
     topics: [
       { id: "password-storage", priority: "must", emoji: "👆", visual: "flow", code: "hashed = bcrypt.hashpw(\n    password.encode(),\n    bcrypt.gensalt())\nbcrypt.checkpw(\n    attempt.encode(), hashed)\n# True or False" },
       { id: "sessions-jwt", priority: "must", emoji: "🎫", compare: ["Session", "JWT"] },
@@ -209,7 +209,7 @@ export const fullstack: readonly GuideSection[] = [
     emoji: "🚢",
     color: "conf",
     quiz: [3, 1, 2, 2, 1, 1, 3, 3, 0, 0],
-    tools: ["GitHub Actions", "Vercel / Render", "AWS / Azure / GCP", "Kubernetes", "Terraform", "Grafana + Sentry", "Testcontainers"],
+    tools: ["GitHub Actions", "Vercel / Render", "AWS / Azure / GCP", "Kubernetes", "Terraform / OpenTofu", "Prometheus", "Grafana + Sentry", "Testcontainers"],
     topics: [
       { id: "containers-vms", priority: "must", emoji: "🏘️", visual: "layers", compare: ["Container", "Virtual machine"] },
       { id: "dockerfile", priority: "must", emoji: "🐳", visual: "flow", code: 'FROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install -r requirements.txt\nCOPY . .\nCMD ["uvicorn", "main:app",\n     "--host", "0.0.0.0"]' },
@@ -252,7 +252,7 @@ export const fullstack: readonly GuideSection[] = [
     emoji: "🏗️",
     color: "share",
     quiz: [3, 1, 0, 2, 2, 3, 1, 2, 1],
-    tools: ["Docker Compose", "Turborepo / Nx", "RabbitMQ", "Kafka", "Kong", "OpenTelemetry", "import-linter"],
+    tools: ["Docker Compose", "Turborepo / Nx", "RabbitMQ", "Amazon SQS", "Kafka", "Kong", "OpenTelemetry", "import-linter"],
     topics: [
       { id: "eight-layers", priority: "must", emoji: "🧩", visual: "table" },
       { id: "popular-stacks", priority: "should", emoji: "🍔", visual: "table" },

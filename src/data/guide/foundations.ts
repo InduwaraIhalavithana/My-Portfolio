@@ -10,7 +10,7 @@ export const foundations: readonly GuideSection[] = [
     emoji: "🧑‍💻",
     color: "primary",
     quiz: [1, 0, 3, 2, 2, 1, 3],
-    tools: ["Python", "TypeScript", "Go", "Java / Kotlin", "Rust", "C#", "Maven / Gradle"],
+    tools: ["Python", "TypeScript", "Go", "Java / Kotlin", "Rust", "C#", "Maven / Gradle", "Bun / Deno"],
     topics: [
       { id: "python", priority: "must", emoji: "🐍", code: 'prices = [120, 80, 200]\ncheap = [p for p in prices if p < 150]\nprint(cheap)  # [120, 80]' },
       { id: "js-ts", priority: "must", emoji: "🟨", code: "function total(\n  items: { price: number }[],\n): number {\n  return items.reduce(\n    (sum, i) => sum + i.price, 0);\n}" },

@@ -28,7 +28,7 @@ export const ai: readonly GuideSection[] = [
     emoji: "🧪",
     color: "share",
     quiz: [3, 0, 2, 1, 2, 1, 3, 0, 2],
-    tools: ["pandas", "Polars", "DuckDB", "Jupyter", "Matplotlib / Seaborn", "Plotly", "BigQuery / Snowflake", "Pandera / Great Expectations"],
+    tools: ["pandas", "Polars", "DuckDB", "Jupyter", "Matplotlib / Seaborn", "Plotly", "BigQuery / Snowflake / Databricks", "Pandera / Great Expectations"],
     topics: [
       { id: "data-stack", priority: "must", emoji: "🐼", visual: "table", code: 'import pandas as pd\ndf = pd.read_csv("crops.csv")\ndf.describe()\ndf["yield"].mean()' },
       { id: "eda", priority: "should", emoji: "🔎", visual: "flow" },
@@ -148,7 +148,7 @@ export const ai: readonly GuideSection[] = [
     emoji: "🤖",
     color: "conf",
     quiz: [3, 3, 0, 1, 2, 1, 2, 1],
-    tools: ["Claude / GPT / Gemini APIs", "Ollama", "LangChain", "LlamaIndex", "pgvector / Qdrant", "vLLM", "Promptfoo / Ragas"],
+    tools: ["Claude / GPT / Gemini APIs", "Ollama", "LangChain / LangGraph", "Vercel AI SDK", "LlamaIndex", "pgvector / Qdrant", "vLLM", "Promptfoo / Ragas"],
     topics: [
       { id: "tokens", priority: "must", emoji: "🧩", visual: "flow" },
       { id: "tokenizers", priority: "should", emoji: "🔤", visual: "flow" },
