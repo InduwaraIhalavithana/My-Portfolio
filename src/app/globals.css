@@ -7,10 +7,12 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  /* Sinhala and Tamil fonts come last: one study guide slide shows words in both. */
-  --font-sans: var(--font-geist-sans), var(--font-sinhala), var(--font-tamil), ui-sans-serif, sans-serif;
-  --font-mono: var(--font-geist-mono), var(--font-sinhala), var(--font-tamil), ui-monospace, monospace;
-  --font-heading: var(--font-display), var(--font-sinhala), var(--font-tamil), ui-sans-serif, sans-serif;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-heading: var(--font-display), ui-sans-serif, sans-serif;
+  /* Only for text that may hold Sinhala or Tamil words (font-multilingual). Kept out of the lists above: joined emoji
+     such as 🧑‍💻 contain U+200D, which these fonts cover, so one emoji would download all their files. */
+  --font-multilingual: var(--font-geist-sans), var(--font-sinhala), var(--font-tamil), ui-sans-serif, sans-serif;
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
