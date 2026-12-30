@@ -11,7 +11,7 @@ import { RoleLine } from "@/components/role-line";
 import { Button } from "@/components/ui/button";
 
 // Numbers and suffixes only; labels come from the dictionary in the same order.
-const statValues: [number, string][] = [[projects.length, ""], [3, ""], [550, "+"], [10, ""]];
+const statValues: [number, string][] = [[projects.length, ""], [3, ""], [1250, "+"], [12, ""]];
 
 export function Hero({ dict }: { dict: Dictionary }) {
   const { hero, common } = dict;

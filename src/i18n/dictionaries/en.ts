@@ -39,7 +39,7 @@ export const en = {
     fullStory: "Read the full story",
     title: "Platforms I've built end to end",
     intro:
-      "Each one has a database, an API, a web frontend, role-based dashboards, tests and CI, and works in English, Sinhala and Tamil.",
+      "Each one has a database, an API, a web frontend, access by role, tests and CI, and works in English, Sinhala and Tamil.",
     sourceCode: "Source code",
     liveDemo: "Live demo",
     techStack: "Tech stack",
@@ -88,6 +88,21 @@ export const en = {
           "232 API tests, 269 browser test runs with accessibility checks, and Lighthouse 90+ on every pull request",
         ],
         stats: ["Roles", "Backend tests", "Languages"],
+      },
+      landalert: {
+        tagline: "Disaster warnings from the community",
+        context: "Personal project",
+        summary:
+          "A website where people in Sri Lanka warn each other about floods, landslides, blocked roads, accidents, fallen trees, damaged buildings and power cuts. A person with an account chooses the type and sets a pin on the street map. Others confirm it, dispute it or say it is over, and three confirmations mark it as confirmed. Everyone can read the warnings, on a map and as a list, without an account. They are community warnings, not official ones, and every page says so.",
+        highlights: [
+          "Private by design: nobody sees who posted, comments show a number instead of a name, and the site never asks where you are",
+          "Posting and voting rules in an Oracle PL/SQL package with row locks, called by an account that can only read the warnings itself",
+          "Reading goes on from memory when the database stops, and the page says how old the list is",
+          "With about 4,000 active warnings on one computer, 50 people posting and voting while 50 read: 95 of 100 requests under 145 ms",
+          "A backup restored in about 3.5 minutes and a broken release rolled back in 25 seconds, both tried on test data",
+          "1,256 tests: 196 for the API on a real Oracle, 828 for the website and 232 in the browser with accessibility checks",
+        ],
+        stats: ["Tests", "Areas", "Languages"],
       },
     },
   },
