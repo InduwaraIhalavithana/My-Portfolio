@@ -60,6 +60,7 @@ export const projects: Project[] = [
     slug: "landalert",
     name: "LandAlert",
     cover: "/projects/landalert-cover.png",
+    demo: "https://lnkd.in/p/gw75mq8S",
     stack: ["Java", "Spring Boot", "Angular", "TypeScript", "Oracle", "PL/SQL", "Flyway", "Playwright", "Docker", "GitHub Actions"],
     stats: ["1,256", "340", "3"],
     repo: "https://github.com/InduwaraIhalavithana/LandAlert",
