@@ -27,7 +27,7 @@ export const en = {
   hero: {
     role: "Full-stack & AI/ML engineer",
     phrases: [
-      "Full-stack platforms for farmers, donors and organisers",
+      "Full-stack platforms for farmers, donors, organisers and communities",
       "AI research for safer medicine",
       "Software in English, Sinhala and Tamil",
     ],
