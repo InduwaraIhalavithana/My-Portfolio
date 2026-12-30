@@ -135,7 +135,7 @@ export const caseEn: CaseStudyText = {
         },
       ],
       limits: [
-        "A personal project. The screenshots show demo data, not real people.",
+        "Group project, later rebuilt individually. The screenshots show demo data, not real people.",
         "It runs on your own computer with Docker and is not hosted online yet.",
         "The site does not check food quality or supervise handovers.",
       ],
@@ -284,7 +284,7 @@ export const caseEn: CaseStudyText = {
         },
       ],
       limits: [
-        "Built for the university course CST 436-2 System Administration and Maintenance.",
+        "A group project, built for the university course CST 436-2 System Administration and Maintenance.",
         "The playbook adds an address before anything is removed, so Ansible never cuts its own connection.",
       ],
       shots: [

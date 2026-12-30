@@ -118,12 +118,12 @@ export const en = {
     nextSlide: "Next slide",
     showSlide: "Show slide",
     stepsTitle: "What the demo shows",
-    solvedTitle: "Problems I solved along the way",
+    solvedTitle: "Problems solved along the way",
     items: {
       "network-automation": {
         tagline: "Manual vs automated network setup",
         summary:
-          "A two-VM lab on Ubuntu Server and VirtualBox. I set a server's static IP by hand with Netplan, then had a control node do the same job with one Ansible playbook, without logging in to the server.",
+          "A two-VM lab on Ubuntu Server and VirtualBox, done as a group project. A server's static IP is set by hand with Netplan, then a control node does the same job with one Ansible playbook, without logging in to the server.",
         steps: [
           "Manual: write a Netplan YAML file on the server and apply it",
           "Automated: one Ansible playbook pushes and applies the settings over SSH",
@@ -202,8 +202,8 @@ export const en = {
         progress: [
           "Research poster presented",
           "Research proposal submitted and presented (November 2026)",
-          "Proposal approved (December 2026); data access agreed with NMRA, SPC, MSD, a hospital and a pharmacy",
-          "Now: collecting data and building the first prototype",
+          "Proposal approved (December 2026)",
+          "Now: building the first prototype",
         ],
         slides: [
           "The problem: medicines that cannot be traced",
@@ -228,7 +228,7 @@ export const en = {
     p1Start:
       "I became a software engineer to help people. I see what is happening in the world and in my own country, people struggling with problems that should not exist, and I keep asking the same question: ",
     p1Strong: "what would actually fix this?",
-    p1End: " Then I build it and put it live.",
+    p1End: " Then I build it and test it.",
     p2: "That is how my work started: farmers guessing what to plant, good food thrown away while families go without, counterfeit medicine reaching state hospitals. My platforms go the whole way, from data model and AI to interface, tests and deployment, in Sinhala and Tamil as well as English so they reach everyone. The medicine work is ongoing research. I also share what I have learned: a free study guide of {count} slide decks for students who want to become full-stack or AI/ML engineers.",
     motto: "Whatever I can help with, I want to.",
     educationLabel: "Education",
@@ -243,7 +243,7 @@ export const en = {
   },
   contact: {
     title: "Let's build something useful",
-    text: "Open to full-stack and AI/ML engineering roles, research and collaborations. The quickest way to reach me is below.",
+    text: "Open to software engineering internships (full-stack and AI/ML), research and collaborations. The quickest way to reach me is below.",
     emailMe: "Email me",
   },
   footer: {
