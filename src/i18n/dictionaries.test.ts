@@ -32,3 +32,24 @@ describe("dictionary", () => {
     }
   });
 });
+
+// Claims the owner decided on (2026-12-30): they must match the CV and keep private details out.
+describe("facts", () => {
+  it("calls the group projects group projects", () => {
+    expect(caseEn.items["sharing-excess"].limits.join(" ")).toContain("Group project, later rebuilt individually");
+    expect(caseEn.items["network-automation"].limits.join(" ")).toContain("A group project");
+    expect(en.labs.items["network-automation"].summary).toContain("group project");
+    expect(en.labs.items["network-automation"].summary).not.toMatch(/\bI\b/);
+    expect(en.labs.solvedTitle).not.toMatch(/\bI\b/);
+  });
+
+  it("does not promise a live deployment and asks for an internship, like the CV", () => {
+    expect(en.about.p1End).toContain("Then I build it and test it.");
+    expect(en.contact.text).toContain("software engineering internships");
+  });
+
+  it("does not describe the research data or name who shares it", () => {
+    const progress = en.research.items["pharma-supply-chain"].progress.join(" ");
+    expect(progress).not.toMatch(/collect|data|NMRA|SPC|MSD|hospital|pharmacy/i);
+  });
+});
