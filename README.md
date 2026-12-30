@@ -13,7 +13,7 @@ The site is in English, with light and dark themes and the
 A free study guide for students who want to become full-stack, AI, ML or deep learning engineers:
 https://induwara-ihalavithana.vercel.app/guide
 
-- **26 slide decks, 384 topics** in three tracks: Foundations, Full-stack, and AI / ML / DL
+- **26 slide decks, 398 topics** in three tracks: Foundations, Full-stack, and AI / ML / DL
 - Each deck: a guide character, one slide per topic (meaning, analogy, real scenario, when to use it, plus a diagram, chart, table, code or comparison), a toolbox of today's tools with how to choose, a recap and an optional short quiz
 - Role paths (full-stack, AI, ML, DL engineer), practice projects by level and free resources
 - Deep links to a slide (`/guide/backend#12`), arrow keys and swipe
