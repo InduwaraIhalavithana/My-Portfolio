@@ -5,7 +5,7 @@
   re-ordered by the script at the end; cv/...-designed.pdf is the two-column design.
   Layout: TWO fixed A4 sheets, each a navy sidebar + white main column, split by hand (Chrome
   leaves print margins unpainted, so a flowing layout cannot keep the sidebar full-height).
-  Sheet 1: profile, education, SmartAgri, Sharing Excess. Sheet 2: ConferenceHub, research, other work,
+  Sheet 1: profile, education, SmartAgri, Sharing Excess. Sheet 2: LandAlert, ConferenceHub, research, other work,
   references.
   Fonts are fixed-weight files: variable fonts become Type 3 in the PDF, which CV scanners read badly.
   Type: Space Grotesk for the name and headings, Geist for body text (the site's fonts), from cv/fonts.
@@ -176,12 +176,16 @@
   body:not(.plain-cv) .first main :is(li, .ps, .course, .lead) { font-size: 9.7pt; line-height: 1.5; }
   body:not(.plain-cv) .first main section { margin-bottom: 5.4mm; }
   body:not(.plain-cv) .first .entry + .entry { margin-top: 5mm; }
-  body:not(.plain-cv) .sheet:not(.first) main :is(li, .ps, .authors) { font-size: 9.5pt; line-height: 1.5; }
-  body:not(.plain-cv) .sheet:not(.first) main section { margin-bottom: 3.6mm; }
+  body:not(.plain-cv) .sheet:not(.first) main :is(li, .ps, .authors) { font-size: 9.1pt; line-height: 1.4; }
+  body:not(.plain-cv) .sheet:not(.first) main li { margin-bottom: 0.5mm; }
+  body:not(.plain-cv) .sheet:not(.first) .entry + .entry { margin-top: 2.6mm; }
+  body:not(.plain-cv) .referee p { font-size: 8.4pt; line-height: 1.36; }
+  body:not(.plain-cv) .sheet:not(.first) main section { margin-bottom: 2.9mm; }
   body:not(.plain-cv) .first main li { margin-bottom: 1mm; }
   .sheet aside .skill { margin-bottom: 2.6mm; }
   .sheet aside :is(.skill p, .plain) { font-size: 9.2pt; line-height: 1.46; }
   .sheet aside h2 { margin-top: 5.5mm; }
+  .sheet.first aside h2 { margin-top: 3.6mm; }
   .plain-cv .sheet { break-after: auto; }
   .plain-cv .referee, .plain-cv main li, .plain-cv .stack { break-inside: avoid; }
   .plain-cv .stack { break-before: avoid; }
@@ -210,9 +214,9 @@
 
     <h2>TECHNICAL SKILLS</h2>
     <div class="skill"><h3>Languages</h3><p>Python, TypeScript, JavaScript, SQL, Java</p></div>
-    <div class="skill"><h3>Frontend</h3><p>React, Next.js, Tailwind CSS</p></div>
-    <div class="skill"><h3>Backend &amp; APIs</h3><p>FastAPI, Django, GraphQL, REST</p></div>
-    <div class="skill"><h3>Databases</h3><p>PostgreSQL, MongoDB, Redis</p></div>
+    <div class="skill"><h3>Frontend</h3><p>React, Next.js, Angular, Tailwind CSS</p></div>
+    <div class="skill"><h3>Backend &amp; APIs</h3><p>FastAPI, Django, Spring Boot, GraphQL, REST</p></div>
+    <div class="skill"><h3>Databases</h3><p>PostgreSQL, Oracle, MongoDB, Redis</p></div>
     <div class="skill"><h3>DevOps &amp; tools</h3><p>Docker, GitHub Actions CI/CD, Azure, Linux, Git</p></div>
     <div class="skill"><h3>Process</h3><p>Agile/Scrum, SDLC</p></div>
 
@@ -284,7 +288,7 @@
     <div class="skill"><h3>Research</h3><p>Isolation Forest, Autoencoders, Hyperledger Fabric</p></div>
 
     <h2>ENGINEERING PRACTICE</h2>
-    <div class="skill"><h3>Testing</h3><p>pytest, Playwright, Vitest, k6</p></div>
+    <div class="skill"><h3>Testing</h3><p>pytest, JUnit, Playwright, Vitest, k6</p></div>
     <div class="skill"><h3>Security</h3><p>JWT, CSRF protection, OWASP ZAP</p></div>
     <div class="skill"><h3>Design</h3><p>Layered architecture, concurrency control, caching</p></div>
 
@@ -304,16 +308,26 @@
     <section class="more">
       <h2>More Projects</h2>
       <div class="entry">
+        <div class="head"><h3>LandAlert <a href="https://github.com/InduwaraIhalavithana/LandAlert">GitHub</a></h3><span class="when">Individual project · Dec 2026</span></div>
+        <p class="ps">Community disaster warnings: people post on a map, others confirm.</p>
+        <ul>
+          <li>Built a <b>Java</b> and <b>Spring Boot</b> REST API with an <b>Angular</b> site on <b>Oracle</b>; posting and voting rules run in a <b>PL/SQL</b> package with row locks.</li>
+          <li>Load-tested 50 people posting and voting while 50 read about 4,000 active warnings: <b>p95 under 145 ms</b> in normal use.</li>
+          <li>Tested a backup restore (about 3.5 min) and rolling back a broken release (25 s).</li>
+          <li><b>1,256 automated tests</b> (196 JUnit on a real Oracle, 828 Vitest, 232 Playwright with accessibility checks) in CI.</li>
+        </ul>
+        <div class="stack"><b>Stack</b>Java 17 · Spring Boot · Angular · TypeScript · Oracle · Flyway · Docker · nginx</div>
+      </div>
+      <div class="entry">
         <div class="head"><h3>ConferenceHub <a href="https://github.com/InduwaraIhalavithana/Conference-Manager">GitHub</a></h3><span class="when">Individual project · Jul – Nov 2026</span></div>
         <p class="ps">One platform that runs a conference from registration to check-in and ratings.</p>
         <ul>
           <li>Rewrote a React and PostgreSQL app in <b>Next.js 16</b> with a typed <b>GraphQL API</b> on <b>FastAPI</b> and <b>MongoDB</b>, with the architecture layers enforced in CI.</li>
-          <li>Prevented overbooking with atomic updates inside <b>MongoDB transactions</b> and an automatic waitlist.</li>
-          <li>Built email-code registration, QR tickets and a check-in desk that <b>works offline</b> and syncs later.</li>
-          <li>Built live Q&amp;A with <b>Server-Sent Events</b> and <b>Redis</b>, and background jobs with ARQ.</li>
+          <li>Prevented overbooking with atomic <b>MongoDB transactions</b> and an automatic waitlist.</li>
+          <li>Built QR tickets, a check-in desk that <b>works offline</b>, and live Q&amp;A with <b>Server-Sent Events</b> and <b>Redis</b>.</li>
           <li><b>556 automated tests</b> (232 pytest, 55 Vitest, 269 Playwright browser runs), strict type checks and Lighthouse 90+ required in CI.</li>
         </ul>
-        <div class="stack"><b>Stack</b>Next.js 16 · TypeScript · GraphQL · FastAPI · MongoDB · Redis · ARQ · Tailwind · Docker · GitHub Actions</div>
+        <div class="stack"><b>Stack</b>Next.js 16 · TypeScript · GraphQL · FastAPI · MongoDB · Redis · ARQ · Tailwind · Docker</div>
       </div>
     </section>
 
@@ -334,19 +348,12 @@
       <h2>Other Work</h2>
       <div class="entry">
         <div class="head"><h3>Portfolio and Free Study Guide <a href="https://induwara-ihalavithana.vercel.app/guide">Open</a></h3><span class="when">Individual project · Oct – Dec 2026</span></div>
-        <p class="ps">My website, with a free study guide of what I have been studying.</p>
-        <ul>
-          <li><b>26 slide decks and 398 topics</b> with quizzes, on full-stack, AI, machine learning and deep learning.</li>
-          <li>Website with automated tests and CI.</li>
-        </ul>
+        <p class="ps">My website, with a free study guide: <b>26 slide decks, 398 topics</b> on full-stack, AI and ML.</p>
         <div class="stack"><b>Stack</b>Next.js 16 · TypeScript · Tailwind · MDX · Vercel</div>
       </div>
       <div class="entry">
         <div class="head"><h3>Network Automation Lab <a href="https://github.com/InduwaraIhalavithana/Network-Automation-Lab">GitHub</a></h3><span class="when">Group project · Nov 2026</span></div>
-        <p class="ps">Configuring servers one by one is slow and error-prone.</p>
-        <ul>
-          <li>Wrote an idempotent <b>Ansible</b> playbook that sets IPs and DNS over SSH, and compared it with manual setup in Netplan.</li>
-        </ul>
+        <p class="ps">An idempotent <b>Ansible</b> playbook that sets IPs and DNS over SSH, compared with Netplan.</p>
         <div class="stack"><b>Stack</b>Ansible · Ubuntu Server · Netplan · VirtualBox · SSH</div>
       </div>
     </section>

@@ -94,6 +94,25 @@ const extras: Record<CaseSlug, Pick<CaseStudy, "tools" | "shots" | "links">> = {
       },
     ],
   },
+  landalert: {
+    tools: [
+      "Java + Spring Boot",
+      "Angular + TypeScript",
+      "Oracle + PL/SQL",
+      "Flyway",
+      "Leaflet + OpenStreetMap",
+      "nginx",
+      "JUnit + Testcontainers",
+      "Playwright + axe",
+      "Docker + GitHub Actions",
+    ],
+    shots: { dir: "/case-studies/landalert-2026-12", count: 6, width: 1440, height: 900 },
+    links: [
+      { kind: "gallery", href: "https://github.com/InduwaraIhalavithana/LandAlert/tree/main/docs/screenshots" },
+      { kind: "docs", href: "https://github.com/InduwaraIhalavithana/LandAlert#how-it-fits-together" },
+      { kind: "quality", href: "https://github.com/InduwaraIhalavithana/LandAlert#measured-and-not-checked" },
+    ],
+  },
   "network-automation": {
     tools: ["Ansible", "Netplan", "YAML", "SSH", "Ubuntu Server", "VirtualBox"],
     shots: { dir: "/labs/network-automation", count: 6, width: 1601, height: 900 },

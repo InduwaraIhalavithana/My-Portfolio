@@ -198,6 +198,59 @@ export const caseEn: CaseStudyText = {
         "Analytics: sign-ups and arrivals",
       ],
     },
+    landalert: {
+      problem: [
+        "When a road floods or a tree falls on a power line, the people who see it have no simple place to tell everyone else.",
+        "A message in a chat group reaches only that group, and nobody can tell if it is still true an hour later.",
+        "A public warning can be wrong or fake, so readers need to see how sure it is.",
+      ],
+      solution: [
+        "A person with an account chooses one of seven types and sets a pin on the street map. There is no text and no photo to misuse.",
+        "Others vote: I see it too, Not true, or It's cleared. Three confirmations mark a warning as confirmed.",
+        "Each warning ends by itself after some hours, so old ones do not stay on the map.",
+        "The admin can hide bad warnings, delete comments and block people. Every one of these steps is logged.",
+      ],
+      tools: [
+        "A strict, typed base for the API, with ready parts for sign-in, sessions, emails and timed jobs.",
+        "Builds the pages from small parts with typed texts: a sentence missing in Sinhala or Tamil stops the build.",
+        "The rules for posting and voting run inside the database, where two people acting at the same moment meet. The API can read the warnings but not change them directly.",
+        "Changes the tables in numbered steps, so every copy of the database ends up the same.",
+        "The street map for the pin. It loads only when it is chosen, because the map's server then sees the visitor's address.",
+        "Sends the pages with strict security rules, and tells the browser never to share the location.",
+        "The API is tested on a real Oracle that starts just for the tests, not on a stand-in that behaves differently.",
+        "Clicks through the real site in three languages and checks accessibility on the way.",
+        "One double-click starts everything, and the same checks run on every pull request.",
+      ],
+      challenges: [
+        {
+          problem: "The list got slow when many people posted at once, because every post read the whole list again.",
+          fix: "Everyone who waits now shares one reading that starts after their change was saved, and one finished list. In normal use the list went from 408-875 ms to 65-132 ms.",
+        },
+        {
+          problem: "Two people mark the same fallen tree in the same second.",
+          fix: "The database lets one through at a time for each type, and asks the second person: is it this one?",
+        },
+        {
+          problem: "Comments without names, but readers still need to know who is answering whom.",
+          fix: "Each person gets a number that counts only on that warning. The account behind it never leaves the server, except for the admin when a comment is reported.",
+        },
+      ],
+      limits: [
+        "The warnings are not official, and the ones in the pictures are made up.",
+        "It runs on one computer and is not hosted online.",
+        "When 50 people post without any pause, a post takes 2 to 2.5 seconds. That misses the target of 0.3 seconds.",
+        "Not tested with a screen reader or on a real phone.",
+        "The street map in the pictures is © OpenStreetMap contributors.",
+      ],
+      shots: [
+        "All warnings on the map and as a list",
+        "One warning: how sure it is and what to do",
+        "Votes, Notify me and comments without names",
+        "Post a warning: type and pin",
+        "The warnings page in Sinhala",
+        "Help: emergency numbers and questions",
+      ],
+    },
     "network-automation": {
       problem: [
         "Setting up one server by hand is easy. A hundred servers mean a hundred logins and a hundred edits.",

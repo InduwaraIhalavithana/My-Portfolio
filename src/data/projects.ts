@@ -56,4 +56,12 @@ export const projects: Project[] = [
     stats: ["3", "232", "3"],
     repo: "https://github.com/InduwaraIhalavithana/Conference-Manager",
   },
+  {
+    slug: "landalert",
+    name: "LandAlert",
+    cover: "/projects/landalert-cover.png",
+    stack: ["Java", "Spring Boot", "Angular", "TypeScript", "Oracle", "PL/SQL", "Flyway", "Playwright", "Docker", "GitHub Actions"],
+    stats: ["1,256", "340", "3"],
+    repo: "https://github.com/InduwaraIhalavithana/LandAlert",
+  },
 ];
