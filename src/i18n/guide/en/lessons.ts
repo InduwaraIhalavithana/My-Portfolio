@@ -45,7 +45,7 @@ export const lessonsText: TrackText = {
       line: "When something outside fails, try again later, waiting longer each time, and stop after a limit.",
       analogy: "A busy phone line: you call again after one minute, then five, then twenty.",
       example: "The mail server is down for ten minutes. The job retries after 30 s, 60 s, 2 min, and the email still arrives.",
-      use: ["Emails, payments and other outside services","Retrying with no limit hammers a service that is already down"],
+      use: ["Emails, payments and other outside services","Set a limit, and add a random extra wait (jitter), or everyone retries at the same second"],
       table: {head: ["Try","Wait before it"], rows: [["1","0 s"],["2","30 s"],["3","60 s"],["4","2 min"]]},
     },
     "scheduled-jobs": {

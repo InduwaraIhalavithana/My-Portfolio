@@ -36,6 +36,7 @@ export const aiExtras: TrackExtras = {
         "Pipelines clean before loading (ETL) or after (ELT); batch by default, streaming when seconds matter.",
         "A DAG runs steps in order; a safe re-run replaces the day.",
         "Check new data before training, and version it.",
+        "Give every table an owner and a description, and know where each number came from.",
       ],
       quiz: [
         { q: "Turning \"district\" into district_Kandy, district_Galle columns is…", options: ["Scaling", "Label encoding", "Data cleaning", "One-hot encoding"], why: "One 0/1 column per category." },
@@ -47,6 +48,7 @@ export const aiExtras: TrackExtras = {
         { q: "Loading raw data first and cleaning it inside the warehouse is…", options: ["ETL", "Data leakage", "A star schema", "ELT"], why: "Extract, load, then transform." },
         { q: "Monday's pipeline has to run a second time. To keep the totals right, it should…", options: ["Replace Monday's rows", "Add Monday's rows again", "Skip Monday", "Delete the whole table"], why: "Replacing gives the same result however often it runs." },
         { q: "What stops tonight's broken sensor data from reaching training?", options: ["Partitions", "A data lake", "Data validation", "Feature engineering"], why: "Checks such as \"in range\" and \"not null\" stop the pipeline first." },
+        { q: "Which table did this sales figure come from? Look at the…", options: ["Test set", "Data lineage", "File size", "Learning rate"], why: "Lineage records each step from the source to the final number." },
       ],
     },
     "classic-ml": {
@@ -126,7 +128,9 @@ export const aiExtras: TrackExtras = {
         "Clear prompts and structured output come first.",
         "RAG finds the right chunks of your documents, reranks them, and gives them to the model.",
         "Try prompting → RAG → fine-tuning, in that order.",
-        "Agents loop: think, use a tool, check. MCP connects tools; give each server the fewest rights.",
+        "Chat models are made in stages: huge text, good examples, then human preferences.",
+        "Use a fixed workflow when you know the steps; an agent loops: think, use a tool, check.",
+        "MCP connects tools; the harness runs the loop and asks permission. Give the fewest rights.",
         "Evals, guardrails, cost control and traces turn demos into products.",
         "Quantisation and the KV cache make models cheaper and faster.",
       ],
@@ -139,6 +143,7 @@ export const aiExtras: TrackExtras = {
         { q: "How many rights should an MCP server get?", options: ["Admin rights, to be safe", "The fewest it needs", "Access to every account", "Whatever it asks for"], why: "Least privilege limits the damage if a server or a tool result is malicious." },
         { q: "You change the chunk size. How do you know the answers improved?", options: ["Guess", "Ask the model if it feels better", "Run your evals again", "Use a bigger GPU"], why: "Evals measure answers on fixed questions, so you can compare before and after." },
         { q: "Hidden text in a document telling the model to leak data is…", options: ["Hallucination", "Prompt injection", "Quantisation", "Overfitting"], why: "Guardrails and careful tool permissions defend against it." },
+        { q: "The steps are always the same: summarise, check, translate. Best choice…", options: ["Ten agents", "A bigger context window", "A higher temperature", "A fixed workflow"], why: "When you know the steps, a workflow is cheaper and easier to test than an agent." },
       ],
     },
     mlops: {
