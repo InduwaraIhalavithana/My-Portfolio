@@ -267,7 +267,7 @@ export const toolboxEn: Record<string, Toolbox> = {
   "deep-learning": {
     rows: [
       { best: "Research and most DL jobs", pick: "Default for deep learning" },
-      { best: "Production and mobile tools", pick: "Existing TF systems, TF Lite" },
+      { best: "Production and mobile tools", pick: "Existing TF systems, LiteRT" },
       { best: "Fast research on accelerators", pick: "Advanced research, TPUs" },
       { best: "Thousands of pretrained models", pick: "Text, vision and audio tasks" },
       { best: "Less boilerplate for PyTorch", pick: "Cleaner training code" },

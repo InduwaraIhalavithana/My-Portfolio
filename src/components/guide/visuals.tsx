@@ -508,7 +508,7 @@ function ActivationChart() {
         <svg viewBox="0 0 200 120" className="w-full rounded-md bg-muted/40">
           <line x1={0} y1={100} x2={200} y2={100} className="stroke-muted-foreground/40" />
           <line x1={100} y1={0} x2={100} y2={120} className="stroke-muted-foreground/40" />
-          <Curve d="M5 98 C80 98 85 60 100 58 S120 18 195 16" className="stroke-primary" delay={0.2} />
+          <Curve d="M5 98 C75 98 85 82 100 57 S125 16 195 16" className="stroke-primary" delay={0.2} />
         </svg>
       </Frame>
     </div>

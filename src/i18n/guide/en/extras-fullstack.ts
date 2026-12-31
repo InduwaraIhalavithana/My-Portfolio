@@ -331,7 +331,7 @@ export const fullstackExtras: TrackExtras = {
       labels: ["Page on site A", "Calls API on site B", "API says: A is allowed", "Browser lets it through"],
     },
     "rbac-abac": {
-      example: "A farming app with Farmer, Trader and Admin roles (RBAC). \"Only the seller may edit this listing\" (ABAC).",
+      example: "A library app with Member, Librarian and Admin roles (RBAC). \"Only the borrower may renew this loan\" (ABAC).",
       use: ["RBAC for most apps; ABAC for rules about owners, time or place", "Too many fine-grained roles become impossible to manage"],
     },
     mfa: {

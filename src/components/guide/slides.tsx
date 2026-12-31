@@ -105,7 +105,7 @@ export function CoverSlide({
                   <span aria-hidden className="text-base">
                     {t.emoji}
                   </span>
-                  <span className="min-w-0 flex-1 truncate">{topics[t.id].title}</span>
+                  <span className="min-w-0 flex-1 break-words">{topics[t.id].title}</span>
                   <span className={cn("font-mono text-[0.65rem]", s.text)}>{i + 1}</span>
                 </button>
               </li>

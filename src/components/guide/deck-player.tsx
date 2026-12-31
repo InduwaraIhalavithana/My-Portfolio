@@ -64,6 +64,8 @@ export function DeckPlayer({ deck, number, text, topics, ui, next }: DeckPlayerP
     const onKey = (e: KeyboardEvent) => {
       const el = e.target as HTMLElement;
       if (el.closest("input, textarea, select")) return;
+      // Alt+Left is the browser's Back; leave shortcuts alone.
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
       if (e.key === "ArrowRight" || e.key === "PageDown") go(index + 1);
       if (e.key === "ArrowLeft" || e.key === "PageUp") go(index - 1);
       if (e.key === "Escape") setOutline(false);
@@ -166,7 +168,7 @@ export function DeckPlayer({ deck, number, text, topics, ui, next }: DeckPlayerP
                     onClick={() => go(i)}
                     aria-current={i === index ? "step" : undefined}
                     className={cn(
-                      "w-full truncate rounded-md px-2.5 py-1.5 text-left text-sm hover:bg-accent",
+                      "w-full rounded-md px-2.5 py-1.5 text-left text-sm hover:bg-accent",
                       i === index && cn(s.soft, "font-semibold"),
                     )}
                   >

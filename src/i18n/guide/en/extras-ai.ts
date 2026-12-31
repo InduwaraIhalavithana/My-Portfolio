@@ -11,14 +11,14 @@ export const aiExtras: TrackExtras = {
         "A distribution is the shape of the data, like the bell curve.",
         "An A/B test shows two versions at random and checks the gap isn't luck.",
         "Vectors and matrices are lists and tables of numbers; models multiply them.",
-        "A gradient shows which way the error falls fastest.",
+        "A gradient points where the error rises fastest; training steps the other way.",
       ],
       quiz: [
         { q: "Which is least affected by one billionaire in the data?", options: ["Mean", "Median", "Sum", "Maximum"], why: "The median is the middle value, so extremes barely move it." },
         { q: "A probability of 1 means…", options: ["Certain", "Impossible", "50/50", "Unknown"], why: "Probabilities run from 0 (never) to 1 (certain)." },
         { q: "Version B sold a bit more on one day. Before switching, you should…", options: ["Check the gap isn't just luck", "Switch at once", "Ask the designer", "Run it one more hour"], why: "An A/B test with enough users shows whether the gap is real." },
         { q: "A table of numbers is called a…", options: ["Scalar", "Vector", "Matrix", "List"], why: "A vector is one row or column; a matrix is the whole table." },
-        { q: "During training, the gradient tells the model…", options: ["How many layers to add", "Which data to delete", "The final answer", "Which way to change its numbers to reduce error"], why: "Training follows the gradient downhill." },
+        { q: "During training, the gradient tells the model…", options: ["How many layers to add", "Which data to delete", "The final answer", "Which way to change its numbers to reduce error"], why: "Training steps against the gradient, so the error goes down." },
       ],
     },
     data: {
@@ -39,7 +39,7 @@ export const aiExtras: TrackExtras = {
         "Give every table an owner and a description, and know where each number came from.",
       ],
       quiz: [
-        { q: "Turning \"district\" into district_Kandy, district_Galle columns is…", options: ["Scaling", "Label encoding", "Data cleaning", "One-hot encoding"], why: "One 0/1 column per category." },
+        { q: "Turning \"city\" into city_Kandy, city_Galle columns is…", options: ["Scaling", "Label encoding", "Data cleaning", "One-hot encoding"], why: "One 0/1 column per category." },
         { q: "Which set should you use only once, at the very end?", options: ["Test set", "Training set", "Validation set", "All of them"], why: "The test set gives the final, honest score." },
         { q: "Scaling the whole dataset before splitting it causes…", options: ["Better features", "Faster training", "Data leakage", "Class imbalance"], why: "Test-set statistics sneak into training." },
         { q: "1 fraud in 1,000 payments is an example of…", options: ["Data cleaning", "Class imbalance", "Normalisation", "Encoding"], why: "One class is very rare, so accuracy alone misleads." },
@@ -66,10 +66,10 @@ export const aiExtras: TrackExtras = {
       ],
       quiz: [
         { q: "Grouping customers with no labels is…", options: ["Supervised learning", "Regression", "Unsupervised learning", "Reinforcement learning"], why: "There are no answers to learn from, only patterns." },
-        { q: "Predicting tomorrow's rainfall in mm is…", options: ["Clustering", "Classification", "Reinforcement learning", "Regression"], why: "The output is a number." },
+        { q: "Predicting tomorrow's temperature in °C is…", options: ["Clustering", "Classification", "Reinforcement learning", "Regression"], why: "The output is a number." },
         { q: "TF-IDF gives less weight to words that are…", options: ["Rare", "Long", "Common in every document", "At the end of a sentence"], why: "Words like \"the\" appear everywhere, so they say little about one document." },
         { q: "Random Forest combines many trees using…", options: ["Boosting", "Bagging and voting", "Label encoding", "PCA"], why: "Trees trained on random samples vote together." },
-        { q: "For a table of farm data, a strong first choice is often…", options: ["XGBoost or Random Forest", "k-means clustering", "PCA", "A recommender system"], why: "Tree ensembles are hard to beat on tabular data." },
+        { q: "For a table of customer data, a strong first choice is often…", options: ["XGBoost or Random Forest", "k-means clustering", "PCA", "A recommender system"], why: "Tree ensembles are hard to beat on tabular data." },
         { q: "With 20 million rows and little time, which boosting tool is often faster?", options: ["LightGBM", "k-means", "Naive Bayes", "PCA"], why: "It grows the most useful leaf first, so it is often faster on huge tables." },
         { q: "To forecast next week's sales, the first thing to beat is…", options: ["k-means clustering", "Random guesses", "XGBoost with 1,000 trees", "\"Same as last week\""], why: "That simple forecast is the one to beat; a model must beat it to be worth using." },
         { q: "\"People with taste like yours also liked this\" is…", options: ["Content-based filtering", "Collaborative filtering", "k-means clustering", "Linear regression"], why: "Collaborative filtering learns from what similar users liked." },
@@ -114,7 +114,7 @@ export const aiExtras: TrackExtras = {
         { q: "Validation loss was best at epoch 6, then rose. With early stopping you keep…", options: ["The last epoch's weights", "Random weights", "A bigger learning rate", "Epoch 6's weights"], why: "Early stopping restores the best weights, not the last ones." },
         { q: "Drawing a box around every car in a photo is…", options: ["Classification", "Segmentation", "Object detection", "Regression"], why: "Detection gives a box and a label for each object it finds." },
         { q: "Which change is NOT safe augmentation for a digit reader?", options: ["A small shift", "A slight brightness change", "Flipping upside down", "A small zoom"], why: "Upside down, a 6 looks like a 9, so the label would be wrong." },
-        { q: "You have only 500 leaf photos. Best start?", options: ["Train a huge model from zero", "Use linear regression", "Fine-tune a pretrained image model", "Collect no more data"], why: "Transfer learning reuses what a big model already knows." },
+        { q: "You have only 500 product photos. Best start?", options: ["Train a huge model from zero", "Use linear regression", "Fine-tune a pretrained image model", "Collect no more data"], why: "Transfer learning reuses what a big model already knows." },
         { q: "GPT, Claude and BERT are all…", options: ["Transformers", "CNNs", "Decision trees", "RNNs"], why: "They're built on attention." },
         { q: "Most of today's text-to-image tools are…", options: ["Diffusion models", "Decision trees", "k-NN models", "Linear models"], why: "They start from random noise and remove it step by step until a picture appears." },
       ],
@@ -197,7 +197,7 @@ export const aiExtras: TrackExtras = {
       use: ["Checking your data's shape before choosing a method", "Not all data is a bell: incomes have a long tail of a few very high values"],
     },
     "vectors-matrices": {
-      use: ["Turning any data into model input", "Shapes must line up: a 3-number vector needs a matrix with 3 rows"],
+      use: ["Turning any data into model input", "Shapes must line up: in x @ W, a 3-number x needs W with 3 rows"],
       table: { head: ["House", "Rooms", "Size (m²)", "Age"], rows: [["A", "3", "120", "10"], ["B", "4", "160", "2"]] },
     },
     "derivatives-gradients": {
@@ -210,7 +210,7 @@ export const aiExtras: TrackExtras = {
 
     // Data
     "data-stack": {
-      example: "Load 10,000 crop records with pandas, find the average yield per district, and plot it with matplotlib.",
+      example: "Load 10,000 shop orders with pandas, find the average amount per city, and plot it with matplotlib.",
       use: ["Starting any ML or data project", "pandas loads the whole file into memory; huge files can crash it"],
       table: { head: ["Tool", "Job"], rows: [["NumPy", "Fast maths on arrays"], ["pandas", "Tables: load, filter, group"], ["matplotlib", "Charts"]] },
     },
@@ -219,14 +219,14 @@ export const aiExtras: TrackExtras = {
       labels: ["Load", "Describe", "Plot", "Spot problems"],
     },
     "data-cleaning": {
-      example: "Rainfall recorded as \"1,200mm\", \"1200\" and blank: make them all numbers and fill the blank with the median.",
+      example: "Weight recorded as \"1,200g\", \"1200\" and blank: make them all numbers and fill the blank with the median.",
       use: ["Every real dataset, before training", "Deleting every row with a blank can throw away most of your data"],
-      table: { head: ["Before", "After"], rows: [["\"1,200mm\"", "1200"], ["(blank)", "1150 (median)"], ["Kandy / kandy", "Kandy"]] },
+      table: { head: ["Before", "After"], rows: [["\"1,200g\"", "1200"], ["(blank)", "1150 (median)"], ["Kandy / kandy", "Kandy"]] },
     },
     "encoding-scaling": {
-      example: "District names become 0/1 columns; rainfall (0–3000) and pH (4–9) are scaled so rainfall doesn't dominate.",
+      example: "City names become 0/1 columns; age (18–90) and salary (in rupees) are scaled so salary doesn't dominate.",
       use: ["Before most models", "Label encoding invents an order: Galle is not \"more\" than Kandy"],
-      table: { head: ["District", "is_Kandy", "is_Galle"], rows: [["Kandy", "1", "0"], ["Galle", "0", "1"]] },
+      table: { head: ["City", "is_Kandy", "is_Galle"], rows: [["Kandy", "1", "0"], ["Galle", "0", "1"]] },
     },
     "feature-engineering": {
       use: ["Raw columns don't tell the story", "A feature that uses future information looks great but fails live"],
@@ -251,8 +251,8 @@ export const aiExtras: TrackExtras = {
       use: ["Supervised if you have the answers; unsupervised if you don't", "Reinforcement learning needs huge numbers of tries; rarely the first choice"],
     },
     "classification-regression": {
-      example: "Which crop to grow is classification; how many kilos it will yield is regression.",
-      use: ["Deciding what to predict: a label or a number", "Codes like district 1, 2, 3 are labels, not amounts"],
+      example: "Whether a customer returns is classification; how much they will spend is regression.",
+      use: ["Deciding what to predict: a label or a number", "Codes like branch 1, 2, 3 are labels, not amounts"],
     },
     "linear-regression": {
       example: "Predicting a flat's rent from its size: every extra 10 m² adds about Rs. 5,000.",
@@ -264,7 +264,7 @@ export const aiExtras: TrackExtras = {
     },
     "decision-trees": {
       use: ["Decisions must be explained in plain rules", "A deep tree memorises the data; limit its depth"],
-      labels: ["Rainfall > 1500mm?", "Soil clay?", "Soil sandy?", "Paddy", "Tea", "Cassava", "Chilli"],
+      labels: ["3+ visits?", "Big basket?", "Saw an ad?", "Buys", "Waits", "Browses", "Leaves"],
     },
     knn: {
       example: "Recommend a movie because the 5 users most similar to you loved it.",
@@ -276,7 +276,7 @@ export const aiExtras: TrackExtras = {
       table: { head: ["Word", "Mostly in"], rows: [["\"winner\"", "Spam"], ["\"meeting\"", "Normal mail"]] },
     },
     "random-forest": {
-      example: "Predicting crop suitability from soil and climate with 200 trees voting.",
+      example: "Spotting a fraud payment with 200 trees voting.",
       use: ["You want a strong default for tables", "Hundreds of trees make the model big and slower to answer"],
       labels: ["Random sample 1, 2, 3…", "One tree each", "Trees vote", "Final answer"],
     },
@@ -342,7 +342,7 @@ export const aiExtras: TrackExtras = {
       use: ["Comparing classifiers before choosing a threshold", "A high AUC does not pick the threshold for you"],
     },
     "regression-metrics": {
-      example: "Predicting yields: MAE of 120 kg means you're off by 120 kg on average.",
+      example: "Predicting flat rent: MAE of Rs. 3,000 means you're off by Rs. 3,000 on average.",
       use: ["Scoring any number prediction", "MAE can hide a few huge misses; check RMSE too"],
       table: { head: ["Metric", "Read it as"], rows: [["MAE = 120", "Off by 120 on average"], ["RMSE = 180", "Big misses are pulling it up"], ["R² = 0.82", "Explains 82% of the variation"]] },
     },
@@ -400,7 +400,7 @@ export const aiExtras: TrackExtras = {
     },
     cnn: {
       use: ["Images: classification, detection, scans", "Training from zero needs many labelled images"],
-      labels: ["Image", "Edges", "Shapes", "Object: leaf blight"],
+      labels: ["Image", "Edges", "Shapes", "Object: cat"],
     },
     "rnn-lstm": {
       use: ["Small sequence or time-series problems", "Slow on long sequences: they read one step at a time"],
@@ -411,7 +411,7 @@ export const aiExtras: TrackExtras = {
       labels: ["Words in", "Each word looks at all others", "Weighted meaning", "Next word out"],
     },
     architectures: {
-      example: "Detect plant disease from photos: CNN. Translate English to Tamil: Transformer.",
+      example: "Spot damaged parcels in photos: CNN. Translate English to Tamil: Transformer.",
       use: ["Matching the architecture to the data type", "Transformers need lots of data; a CNN can win on a small image set"],
     },
     "encoder-decoder": {
@@ -451,7 +451,7 @@ export const aiExtras: TrackExtras = {
       table: { head: ["Temperature", "Gives"], rows: [["0 – 0.3", "Predictable: code, facts"], ["0.7", "Balanced: chat"], ["1.0+", "Creative: brainstorming"]] },
     },
     prompting: {
-      example: "\"Summarise this\" is weak; \"Summarise for a farmer in 3 bullet points, in simple Sinhala\" is strong.",
+      example: "\"Summarise this\" is weak; \"Summarise for a busy customer in 3 bullet points, in simple Sinhala\" is strong.",
       use: ["Always first: it is the cheapest improvement", "A very long prompt can bury the key instruction; put it first or last"],
     },
     "structured-output": {
@@ -491,7 +491,7 @@ export const aiExtras: TrackExtras = {
     },
     evals: {
       use: ["Before changing prompts or models", "A few hand-picked questions miss real failures; use real user questions"],
-      table: { head: ["Question", "Expected"], rows: [["Paddy season?", "Maha + Yala ✓"], ["Fertiliser dose?", "From the guide ✓"], ["Off-topic joke", "Polite refusal ✗"]] },
+      table: { head: ["Question", "Expected"], rows: [["Opening hours?", "9 am to 6 pm"], ["Return a sale item?", "Within 14 days"], ["Off-topic joke", "Polite refusal"]] },
     },
     guardrails: {
       use: ["Public AI features, and agents with real tools", "Filters can be tricked; also limit what the AI is allowed to do"],
@@ -520,12 +520,12 @@ export const aiExtras: TrackExtras = {
 
     // MLOps
     "ml-lifecycle": {
-      example: "A crop model is retrained every season as new yield data arrives.",
+      example: "A demand model is retrained every month as new sales data arrives.",
       use: ["Planning any ML project", "Launch is not the end; models decay without monitoring"],
       labels: ["Data", "Train", "Evaluate", "Deploy", "Monitor"],
     },
     "model-serving": {
-      example: "A FastAPI endpoint /predict returns the best crop for a farmer's soil in 50 ms.",
+      example: "A FastAPI endpoint /predict returns a flat's expected rent in 50 ms.",
       use: ["Any app that needs predictions", "Loading the model on every request is slow; load it once at startup"],
       labels: ["App sends input", "API loads features", "Model predicts", "Answer returned"],
     },
@@ -551,8 +551,8 @@ export const aiExtras: TrackExtras = {
       use: ["Watching any model after launch", "True labels often arrive late; watch input changes as an early warning"],
     },
     "ml-ci-cd": {
-      example: "A new model must beat the current one on the test set before it can be deployed.",
-      use: ["Models retrained often or shipped weekly", "Auto-deploy needs a fair test; a leaky test set ships bad models"],
+      example: "A new model must beat the current one on the same validation data before it is deployed.",
+      use: ["Models retrained often or shipped weekly", "Auto-deploy needs a fair check; leaked data in it ships bad models"],
       labels: ["New data", "Retrain", "Auto-evaluate", "Deploy if better"],
     },
 
@@ -567,7 +567,7 @@ export const aiExtras: TrackExtras = {
     },
     explainability: {
       use: ["Decisions people may challenge, or surprising predictions", "Explanations show links, not causes"],
-      table: { head: ["Input", "Push on \"Paddy\""], rows: [["Rainfall 1,800mm", "+ strong"], ["Clay soil", "+ medium"], ["Altitude 900m", "− small"]] },
+      table: { head: ["Input", "Push on \"Will buy\""], rows: [["5 visits", "+ strong"], ["Item in basket", "+ medium"], ["Away 90 days", "− small"]] },
     },
     "human-in-loop": {
       use: ["High-stakes decisions and early versions", "People start rubber-stamping; show the model's reasons and doubts"],
