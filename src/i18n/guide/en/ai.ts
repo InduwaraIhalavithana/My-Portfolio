@@ -21,7 +21,7 @@ export const aiText: TrackText = {
     },
     "derivatives-gradients": {
       title: "Derivatives & gradients",
-      line: "A derivative says how fast something changes. A gradient points in the direction of steepest change.",
+      line: "A derivative says how fast something changes. A gradient points the way it rises fastest.",
       analogy: "Standing on a hill in fog: feel which way the ground slopes down most, and step that way.",
       example: "If the error rises by 2 when one model number rises by 0.1, the slope is 20, so lower that number.",
     },
@@ -63,7 +63,7 @@ export const aiText: TrackText = {
       title: "Exploratory data analysis (EDA)",
       line: "Looking at data with summaries and charts before modelling, to understand it and spot problems.",
       analogy: "Walking around a house before buying it.",
-      example: "One row says rainfall was 9,999 mm: a typo to fix before any model sees it.",
+      example: "One row says a customer is 999 years old: a typo to fix before any model sees it.",
     },
     "data-cleaning": {
       title: "Data cleaning",
@@ -74,7 +74,7 @@ export const aiText: TrackText = {
       title: "Encoding & scaling",
       line: "Turning text categories into numbers, and putting numbers on similar scales.",
       analogy: "Converting prices from different currencies into one currency before comparing.",
-      compare: ["One 0/1 column per category (district_Kandy, district_Galle…). Safe for most models.", "Each category becomes one number. Only safe when the categories have a real order (small, medium, large).", "Standardise (mean 0, std 1) or normalise (0 to 1) so big numbers don't dominate."],
+      compare: ["One 0/1 column per category (city_Kandy, city_Galle…). Safe for most models.", "Each category becomes one number. Only safe when the categories have a real order (small, medium, large).", "Standardise (mean 0, std 1) or normalise (0 to 1) so big numbers don't dominate."],
     },
     "feature-engineering": {
       title: "Feature engineering",
@@ -115,10 +115,10 @@ export const aiText: TrackText = {
     "classification-regression": {
       title: "Classification vs regression",
       line: "Predict a category, or predict a number.",
-      analogy: "\"Will it rain: yes or no?\" versus \"How many millimetres of rain?\"",
+      analogy: "\"Will it be hot: yes or no?\" versus \"How many degrees?\"",
       compare: [
-        "Output is a class: spam or not, which crop.",
-        "Output is a number: price, yield, temperature.",
+        "Output is a class: spam or not, which product type.",
+        "Output is a number: price, sales, temperature.",
       ],
     },
     "linear-regression": {
@@ -135,7 +135,7 @@ export const aiText: TrackText = {
       title: "Decision trees",
       line: "A flowchart of yes/no questions that ends in a prediction.",
       analogy: "The \"20 questions\" game.",
-      example: "Is rainfall > 1500 mm? → Is the soil clay? → Paddy.",
+      example: "3+ visits? → Big basket? → Buys.",
     },
     "random-forest": {
       title: "Random Forest",
@@ -188,7 +188,7 @@ export const aiText: TrackText = {
       title: "PCA (dimensionality reduction)",
       line: "Squash many features into a few new ones that keep most of the information.",
       analogy: "A 2D shadow of a 3D object that still shows its shape.",
-      example: "Squash 50 soil measurements into 2 new features to plot every farm on one chart.",
+      example: "Squash 50 facts about each customer into 2 new features, to plot everyone on one chart.",
     },
     "anomaly-detection": {
       title: "Anomaly detection",
@@ -362,7 +362,7 @@ export const aiText: TrackText = {
       title: "Convolutional neural networks (CNN)",
       line: "Networks that slide small filters over images to find edges, then shapes, then objects.",
       analogy: "Scanning a photo with a magnifying glass, square by square.",
-      example: "A leaf photo: early layers find edges, later layers find blight patches, the last says \"leaf blight\".",
+      example: "A cat photo: early layers find edges, later layers find ears and eyes, the last says \"cat\".",
     },
     "rnn-lstm": {
       title: "RNNs & LSTMs",
@@ -396,13 +396,13 @@ export const aiText: TrackText = {
       title: "Autoencoders",
       line: "A network that squeezes data into a small code and rebuilds it. Poor rebuilds mean unusual data.",
       analogy: "Summarising a story in one line and retelling it: odd stories are retold badly.",
-      example: "Trained on normal machine sounds, it rebuilds a failing motor's sound badly, so the motor is flagged.",
+      example: "Trained on normal website traffic, it rebuilds a bot attack badly, so the attack is flagged.",
     },
     "transfer-learning": {
       title: "Transfer learning",
       line: "Start from a model already trained on huge data, and adapt it to your smaller task.",
       analogy: "A trained chef learning a new cuisine is faster than someone who has never cooked.",
-      example: "Fine-tune a pretrained image model on 500 leaf photos instead of training from zero.",
+      example: "Fine-tune a pretrained image model on 500 product photos instead of training from zero.",
     },
     "pytorch-tensorflow": {
       title: "PyTorch vs TensorFlow",
@@ -556,14 +556,14 @@ export const aiText: TrackText = {
       title: "Multimodal models",
       line: "Models that understand more than text: images, audio, PDFs and video.",
       analogy: "A person who can read, look at pictures and listen at the same time.",
-      example: "Photograph a diseased leaf and ask what is wrong.",
+      example: "Photograph a cracked phone screen and ask what is wrong.",
     },
 
     // MLOps
     "ml-lifecycle": {
       title: "The ML lifecycle",
       line: "Data → train → evaluate → deploy → monitor → back to data. It is a loop, not a line.",
-      analogy: "Farming: prepare, plant, grow, harvest, check the soil, plant again.",
+      analogy: "Running a café: shop, cook, serve, hear what people say, change the menu.",
     },
     "model-serving": {
       title: "Serving a model",
@@ -583,7 +583,7 @@ export const aiText: TrackText = {
       title: "Experiment tracking",
       line: "Record every training run's settings, data version and scores, so you know what worked.",
       analogy: "A lab notebook for experiments.",
-      example: "You trained 30 crop models last week. MLflow shows run 17 scored best, with its settings and data version.",
+      example: "You trained 30 price models last week. MLflow shows run 17 scored best, with its settings and data version.",
     },
     "model-registry": {
       title: "Model registry",

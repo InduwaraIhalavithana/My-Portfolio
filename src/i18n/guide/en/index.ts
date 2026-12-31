@@ -48,7 +48,7 @@ export const guideEn: GuideText = {
     backToPortfolio: "Back to portfolio",
     browseTopics: "See all decks",
     decksTitle: "The decks, in order",
-    decksIntro: "Start at 1 and work your way up. Each deck takes about 5 to 10 minutes.",
+    decksIntro: "Start at 1 and work your way up. Most decks take 5 to 20 minutes; the longest about 30.",
     slides: "{count} slides",
     start: "Start",
     deck: "Deck",
@@ -101,7 +101,7 @@ export const guideEn: GuideText = {
       ml: {
         name: "ML engineer",
         does: "Trains, tests and runs machine-learning models on real data, and keeps them working in production.",
-        builds: "Recommendation, fraud detection, demand forecasting, crop prediction.",
+        builds: "Recommendation, fraud detection, demand forecasting, price prediction.",
         key: "SQL, scikit-learn, feature engineering, metrics, PyTorch, MLOps.",
       },
       dl: {
@@ -126,7 +126,7 @@ export const guideEn: GuideText = {
       fullstack: {
         beginner: ["A personal website with HTML, CSS and a dark mode", "A weather page that calls a free API"],
         intermediate: ["A notes app with login, a REST API and PostgreSQL", "A chat room with WebSockets"],
-        advanced: ["A marketplace with roles, payments (test mode), tests and CI/CD", "Deploy it with Docker, HTTPS and a custom domain"],
+        advanced: ["An online shop with roles, payments (test mode), tests and CI/CD", "Deploy it with Docker, HTTPS and a custom domain"],
       },
       ai: {
         beginner: ["Predict house prices with linear regression", "Classify flowers or digits with scikit-learn"],

@@ -151,7 +151,7 @@ export const foundationsText: TrackText = {
       compare: [
         "Swaps neighbours again and again. Simple but slow: O(n²).",
         "Split in halves, sort, then merge. Always O(n log n).",
-        "Pick a pivot, put smaller on one side. Usually the fastest in practice.",
+        "Pick a pivot, put smaller on one side. Usually fastest; worst case O(n²).",
       ],
     },
     recursion: {

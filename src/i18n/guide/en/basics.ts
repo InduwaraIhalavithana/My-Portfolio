@@ -514,7 +514,7 @@ export const basicsText: TrackText = {
       line: "An address like /health that answers \"I'm OK\". The host calls it often and restarts the app if it fails.",
       analogy: "A nurse checking a patient's pulse every few minutes.",
       example: "The app freezes at 3 am. /health stops answering, so the platform restarts it and sends traffic only to healthy copies.",
-      use: ["Every app behind a load balancer, Docker or Kubernetes", "Check the database too, but keep it fast and show no details"],
+      use: ["Every app behind a load balancer, Docker or Kubernetes", "Checking the database in /health: one slow database restarts every copy. Use a separate /ready"],
     },
     "error-tracking-logs": {
       title: "Error tracking & structured logs",
@@ -711,7 +711,7 @@ export const basicsText: TrackText = {
       title: "Warehouse, lake & lakehouse",
       line: "Three places to keep a company's data for analysis: tidy tables, raw files, or both together.",
       analogy: "Warehouse: a supermarket with labelled shelves. Lake: a storeroom of unopened boxes. Lakehouse: that storeroom with a catalogue.",
-      example: "Sales tables go to the warehouse for reports; a million crop photos go to the lake to train a model.",
+      example: "Sales tables go to the warehouse for reports; a million product photos go to the lake to train a model.",
       compare: [
         "Clean tables you question with SQL, the language of databases.",
         "Any file, kept raw and cheap: photos, logs, CSVs. Often on Amazon S3.",
@@ -892,7 +892,7 @@ export const basicsText: TrackText = {
       title: "Classification vs detection vs segmentation",
       line: "Three questions about an image: what is it, where is each thing, and which exact pixels are it.",
       analogy: "Naming the fruit in a bowl, pointing to each fruit, then colouring each fruit's outline.",
-      example: "A farm app says \"leaf disease\", draws a box round each spot, then colours the sick area to measure it.",
+      example: "A delivery app says \"damaged parcel\", boxes each dent, then colours the damaged area to measure it.",
       compare: [
         "One label for the whole image.",
         "A box and a label for every object. YOLO.",
@@ -932,7 +932,7 @@ export const basicsText: TrackText = {
       title: "Data augmentation",
       line: "Make extra training examples by changing copies a little: flip, crop, turn or recolour images, keeping the label true.",
       analogy: "Learning a friend's face in sun, shade and from the side, not from one photo.",
-      example: "With 500 leaf photos, random flips, crops and brightness changes give the model new views every epoch, so it overfits less.",
+      example: "With 500 product photos, random flips, crops and brightness changes give the model new views every epoch, so it overfits less.",
       use: ["Small image, audio or text datasets", "Training data only, and never change the meaning: upside down, a 6 is a 9"],
       table: {
         head: ["Change", "Teaches"],

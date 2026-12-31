@@ -271,7 +271,7 @@ export const fullstackText: TrackText = {
       line: "Two ways to decide who may do what.",
       analogy: "RBAC: your job title opens doors. ABAC: rules about you, the thing and the time.",
       compare: [
-        "Role-based: admin, trader, customer. Simple and common.",
+        "Role-based: admin, staff, customer. Simple and common.",
         "Attribute-based: \"owners can edit their own posts, during office hours\". More flexible.",
       ],
     },
@@ -564,7 +564,7 @@ export const fullstackText: TrackText = {
     },
     "design-marketplace": {
       title: "Design: a marketplace",
-      line: "Buyers, sellers, listings, orders and payments. Teaches transactions, search and roles.",
+      line: "Buyers, sellers, products, orders and payments. Teaches transactions, search and roles.",
       analogy: "A weekly fair: stalls, customers, cash boxes and an organiser.",
       example: "Key ideas: SQL for orders and payments, a search index, image storage, stock locked during checkout.",
     },
