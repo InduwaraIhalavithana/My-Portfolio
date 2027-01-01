@@ -1,67 +1,38 @@
 # My Portfolio
 
-Personal portfolio of **Induwara Ihalavithana**: full-stack projects, labs, research, case studies and a free study guide.
-The site is in English, with light and dark themes and the
-"Aurora" look (blue lead colour, drifting colour blobs; all motion is off under reduced motion).
+Projects, labs, research, case studies, my CV and a free study guide. Light and dark themes with a blue "Aurora" look.
 
-**Live:** https://induwara-ihalavithana.vercel.app (deployed on Vercel; every push to `main` redeploys)
+**[Visit the site](https://induwara-ihalavithana.vercel.app)** · **[Study guide](https://induwara-ihalavithana.vercel.app/guide)**
+
+![Next.js](https://img.shields.io/badge/Next.js-1E40AF?style=for-the-badge&logo=nextdotjs&logoColor=white) ![React](https://img.shields.io/badge/React-1E40AF?style=for-the-badge&logo=react&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-1E40AF?style=for-the-badge&logo=typescript&logoColor=white) ![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-1E40AF?style=for-the-badge&logo=tailwindcss&logoColor=white) ![Vitest](https://img.shields.io/badge/Vitest-1E40AF?style=for-the-badge&logo=vitest&logoColor=white) ![Vercel](https://img.shields.io/badge/Vercel-1E40AF?style=for-the-badge&logo=vercel&logoColor=white)
+
+Built with Next.js 16 (App Router, Cache Components), React 19, TypeScript, Tailwind CSS v4, shadcn/ui, Motion, MDX and Vitest.
 
 [![Portfolio home page](docs/home-aurora.png)](https://induwara-ihalavithana.vercel.app)
 
 ## Study guide
 
-A free study guide for students who want to become full-stack, AI, ML or deep learning engineers:
-https://induwara-ihalavithana.vercel.app/guide
+For future full-stack, AI, ML and deep learning engineers: **26 slide decks, 398 topics** in three tracks.
 
-- **26 slide decks, 398 topics** in three tracks: Foundations, Full-stack, and AI / ML / DL
-- Each deck: a guide character, one slide per topic (meaning, analogy, real scenario, when to use it, plus a diagram, chart, table, code or comparison), a toolbox of today's tools with how to choose, a recap and an optional short quiz
-- Role paths (full-stack, AI, ML, DL engineer), practice projects by level and free resources
-- Deep links to a slide (`/guide/backend#12`), arrow keys and swipe
-
-**Stack:** Next.js 16 (App Router, Cache Components) · React 19 · TypeScript · Tailwind CSS v4 · shadcn/ui · Motion · MDX · Vitest · deployed on Vercel
+- One slide per topic: meaning, analogy, real scenario, when to use it and a visual
+- A tool guide, recap and short quiz per deck
+- Role paths, practice projects and free resources
 
 ## Run it locally
 
-Needs Node.js 22.
-
-```bash
-npm install
-npm run dev
-```
-
-Open http://localhost:3000. Old addresses that start with `/en`, `/si` or `/ta` redirect to the same page without that part
-(`next.config.ts`).
-
-## Scripts
+Needs Node.js 22. Then `npm install`, `npm run dev` and open http://localhost:3000.
 
 | Command | What it does |
 |---|---|
-| `npm run dev` | Dev server with hot reload |
-| `npm run build` | Production build (pages are prerendered as static HTML) |
-| `npm run lint` | ESLint |
-| `npm run typecheck` | Generates Next.js route types, then runs `tsc` |
-| `npm test` | Vitest + Testing Library |
-| `npm run cv` | Rebuilds `public/cv/Induwara-Ihalavithana-CV.pdf` from `cv/cv.html` (needs Chrome or Edge) |
+| `npm run build` | Production build, static pages |
+| `npm run lint`, `npm run typecheck`, `npm test` | Checks, also run in CI with the build |
+| `npm run cv` | Rebuilds the CV PDF from `cv/cv.html` (needs Chrome or Edge) |
 
-CI (`.github/workflows/ci.yml`) runs lint, typecheck, tests and build on every push.
-
-## Security and performance notes
-
-- `next.config.ts` sends `X-Content-Type-Options`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy` and
-  `Cross-Origin-Opener-Policy`, and hides `X-Powered-By`. There is no Content-Security-Policy on purpose: a nonce-based
-  one forces dynamic rendering and the pages would stop being static.
-- Inline `style=` only for values worked out in code (animation delays, diagram positions); no `ad-` class names (an ad
-  blocker hides them); external links use `rel="noreferrer"`.
-- `npm audit` is clean. Lighthouse on the live site, phone, median of 3 runs (30 December 2026): performance 85 on the
-  home page, 87 on the guide, 96 on a deck and a case study; accessibility, best practices and SEO 100.
-  Its JavaScript is almost all framework code, and `motion` is loaded only on the guide pages.
-- When running Lighthouse on a PC with Kaspersky, block its injected script (`blockedUrlPatterns: ["*kaspersky*"]`),
-  or the scores read much lower than the site's real ones.
-- Design history, checks and open items: `docs/plans/REDESIGN-PLAN.md`.
+Pushing to `main` deploys to Vercel. Old `/en`, `/si` and `/ta` addresses redirect.
 
 ## Editing content
 
-Wording and facts are kept apart:
+Wording and facts are kept apart, and tests fail if a text is missing.
 
 | File | Holds |
 |---|---|
@@ -77,23 +48,10 @@ Wording and facts are kept apart:
 | `src/data/skills.ts` | Skill groups |
 | `cv/cv.html` | CV source (rebuild the PDF with `npm run cv`) |
 
-Tests fail if a text is empty or missing, or if a list of labels does not match its data.
 
-## Layout
+## Security and performance
 
-```
-src/
-  app/            root layout, home page, global styles (theme tokens), fonts, 404, sitemap
-    guide/        study guide: deck list and the slide player (/guide/[deck])
-    projects/     case-study pages        labs/   lab pages
-  i18n/           all wording: site, case studies, study guide
-  components/     header, footer, project card, hero effects (aurora background, pointer effects, role line, counters)
-    sections/     hero, projects, labs, guide teaser, skills, research, about, contact
-    case-study/   case-study page pieces
-    guide/        slides, charts and diagrams, deck grid, role paths
-    ui/           shadcn/ui components
-  data/           site content
-  lib/, test/     helpers and test setup
-cv/               CV source and build script (cv/private/ is git-ignored)
-docs/             README screenshot
-```
+- Security headers are set in `next.config.ts`. There is no Content-Security-Policy on purpose: a nonce-based one would stop the pages being static.
+- Inline `style=` only for values computed in code; no `ad-` class names (ad blockers hide them).
+- Lighthouse on the live site, phone, median of 3 (30 December 2026): performance 85 home, 87 guide, 96 deck and case study; accessibility, best practices and SEO 100. Kaspersky's injected script lowers local scores; block it with `blockedUrlPatterns: ["*kaspersky*"]`.
+- History and open items: [docs/plans/REDESIGN-PLAN.md](docs/plans/REDESIGN-PLAN.md).
