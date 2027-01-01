@@ -87,7 +87,7 @@ export function Hero({ dict }: { dict: Dictionary }) {
               />
             </div>
             {/* Project names floating around the portrait: decoration, the projects section has the real links. */}
-            {projects.slice(0, 3).map((p, i) => (
+            {projects.map((p, i) => (
               <span
                 key={p.slug}
                 aria-hidden
@@ -96,6 +96,7 @@ export function Hero({ dict }: { dict: Dictionary }) {
                     "bob absolute top-[12%] left-0 xl:-left-[8%]",
                     "bob absolute top-[46%] right-0 xl:-right-[6%] [animation-delay:-1s]",
                     "bob absolute bottom-[2%] left-[6%] [animation-delay:-2s]",
+                    "bob absolute right-0 bottom-[12%] [animation-delay:-3s]",
                   ][i] + " rounded-full border bg-card px-4 py-2 text-sm font-bold shadow-lg"
                 }
               >
